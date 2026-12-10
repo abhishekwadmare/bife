@@ -9,11 +9,17 @@ export function mixedIds(c: ModuleContent): string[] {
 }
 
 /** The hint ladder for one question: nudge, then one keyword per marking point (or first letters for 1-mark terms). */
-export function ladder(h: Hint | undefined): { label: string; text: string }[] {
-  if (!h) return []
-  const steps = [{ label: 'Nudge', text: h.nudge }]
-  if (h.firstLetters) steps.push({ label: 'First letters', text: h.firstLetters })
-  for (const [i, k] of (h.keywords ?? []).entries()) steps.push({ label: `Keyword ${i + 1}`, text: k })
+export type HintStep = { label: string; text: string; audio?: string }
+
+/** Nudge, then first letters or keywords, then (last) the model answer read aloud, if there is a clip. */
+export function ladder(h: Hint | undefined, audio?: string): HintStep[] {
+  const steps: HintStep[] = []
+  if (h) {
+    steps.push({ label: 'Nudge', text: h.nudge })
+    if (h.firstLetters) steps.push({ label: 'First letters', text: h.firstLetters })
+    for (const [i, k] of (h.keywords ?? []).entries()) steps.push({ label: `Keyword ${i + 1}`, text: k })
+  }
+  if (audio) steps.push({ label: 'Listen to the answer', text: '', audio })
   return steps
 }
 

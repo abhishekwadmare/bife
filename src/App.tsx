@@ -15,6 +15,7 @@ const Practice = lazy(() => import('./pages/Practice'))
 const Review = lazy(() => import('./pages/Review'))
 const PaperPage = lazy(() => import('./pages/Paper'))
 const Admin = lazy(() => import('./pages/Admin'))
+const AdminLearner = lazy(() => import('./pages/AdminLearner'))
 
 function RequireSignIn({ children }: { children: ReactNode }) {
   const { loading, signedIn, profile } = useAuth()
@@ -64,6 +65,7 @@ export default function App() {
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/modules" element={<RequireSignIn><MyModules /></RequireSignIn>} />
               <Route path="/admin" element={<RequireSignIn><RequireAdmin><Admin /></RequireAdmin></RequireSignIn>} />
+              <Route path="/admin/learner/:id" element={<RequireSignIn><RequireAdmin><AdminLearner /></RequireAdmin></RequireSignIn>} />
               <Route path="/:module" element={<RequireSignIn><ModulePage /></RequireSignIn>} />
               <Route path="/:module/review/:qid" element={<RequireSignIn><Review /></RequireSignIn>} />
             </Route>

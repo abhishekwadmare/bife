@@ -2,6 +2,7 @@
 // Run: npm run check
 import { existsSync, readFileSync } from 'node:fs'
 import { leakedWords } from './lib/hints.mjs'
+import { spokenText, textHash } from './lib/audio.mjs'
 
 const errors = []
 const warnings = []
@@ -65,6 +66,19 @@ for (const mod of ['csh']) {
     for (const k of h.keywords ?? []) if (k.split(/\s+/).length > 4) warnings.push(`${at}: keyword longer than 4 words: "${k}"`)
   }
   for (const id of Object.keys(hints.hints)) if (!seen.has(id)) errors.push(`${mod}: hint for unknown question ${id}`)
+  // Audio answer clips (the last hint): one per question, made from the current model answer.
+  const audioFile = `src/content/audio_${mod}.json`
+  if (!existsSync(audioFile)) errors.push(`${mod}: no audio clips; run npm run audio`)
+  else {
+    const audio = JSON.parse(readFileSync(audioFile, 'utf8'))
+    for (const q of data.questions) {
+      const hash = audio.clips[q.id]
+      if (!hash) errors.push(`${mod} ${q.id}: no audio clip; run npm run audio`)
+      else if (hash !== textHash(spokenText(q.answer), audio.voice, audio.rate)) errors.push(`${mod} ${q.id}: audio clip is out of date (the model answer changed); run npm run audio`)
+      else if (!existsSync(`public/audio/${mod}/${q.id}.mp3`)) errors.push(`${mod} ${q.id}: audio file missing; run npm run audio`)
+    }
+    for (const id of Object.keys(audio.clips)) if (!seen.has(id)) errors.push(`${mod}: audio clip for unknown question ${id}`)
+  }
   if (!hints.approved) warnings.push(`${mod}: hint list not approved yet: learners won't see hints until Abhi approves (docs/hints-review/${mod}.md)`)
   console.log(`${mod}: ${data.questions.length} questions, ${Object.keys(hints.hints).length} hints${hints.approved ? ' (approved)' : ' (draft)'}`)
 }

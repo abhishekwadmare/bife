@@ -46,4 +46,6 @@ export type ModuleContent = {
 }
 
 export type Hint = { nudge: string; keywords?: string[]; firstLetters?: string }
+/** Audio clips of each model answer (scripts/build-audio.mjs): question id -> hash of the spoken text. */
+export type AudioFile = { module: ModuleId; voice: string; rate: string; clips: Record<string, string> }
 export type HintFile = { module: ModuleId; approved: boolean; approvedBy: string | null; approvedOn: string | null; hints: Record<string, Hint> }

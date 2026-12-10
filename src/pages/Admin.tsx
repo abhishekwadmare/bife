@@ -3,7 +3,9 @@ import { supabase } from '../lib/supabase'
 import { fullName, type Enrolment, type Profile } from '../lib/auth'
 import { MODULE_IDS, MODULES, usualModules } from '../lib/modules'
 import type { GroupCode, ModuleId } from '../content/types'
+import { Link } from 'react-router'
 import { Alert, Button, Card, Spinner, cx } from '../components/ui'
+import { ProgressTable } from './AdminProgress'
 
 type ResetRequest = { id: number; user_id: string; email: string; created_at: string }
 
@@ -209,12 +211,15 @@ export default function Admin() {
         </section>
       )}
 
+      {/* ---------- Progress ---------- */}
+      <ProgressTable learners={learners} enrolments={enrolments} />
+
       {/* ---------- Learners ---------- */}
       <section aria-labelledby="learners">
         <h2 id="learners" className="text-2xl font-bold">
           Learners <span className="text-ink-soft">({learners.length})</span>
         </h2>
-        <p className="text-sm text-ink-soft">Progress per module, most-missed questions and practice papers arrive in Phase 2.</p>
+        <p className="text-sm text-ink-soft">Accounts, module access and passwords. Open a learner for their progress in detail.</p>
         <ul className="mt-3 grid gap-3 md:grid-cols-2">
           {learners.map((p) => (
             <li key={p.id}>
@@ -261,6 +266,9 @@ function LearnerCard({
         {learner.last_name}, {learner.first_name} <span className="font-normal text-ink-soft">· {learner.group_code ?? '–'}</span>
       </p>
       <p className="truncate text-sm text-ink-soft">{learner.email}</p>
+      <Link to={`/admin/learner/${learner.id}`} className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-signal-ink underline-offset-4 hover:underline">
+        📊 See progress in detail →
+      </Link>
       <ul className="mt-2 flex flex-wrap gap-2">
         {enrolments.map((e) => (
           <li key={e.module} className={cx('rounded-full px-3 py-1 text-xs font-semibold', STATUS_STYLE[e.status])}>
