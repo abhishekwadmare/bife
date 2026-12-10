@@ -1,4 +1,4 @@
-import type { GroupCode, HintFile, ModuleContent, ModuleId } from '../content/types'
+import type { AudioFile, GroupCode, HintFile, ModuleContent, ModuleId } from '../content/types'
 
 export type ModuleInfo = {
   id: ModuleId
@@ -60,14 +60,26 @@ export const GROUPS: { id: GroupCode; label: string; modules: ModuleId[] }[] = [
 /** Modules a group usually takes (used to pre-tick sign-up and to flag unusual requests). */
 export const usualModules = (g: GroupCode | null | undefined): ModuleId[] => GROUPS.find((x) => x.id === g)?.modules ?? []
 
-const loaders: Partial<Record<ModuleId, () => Promise<{ content: ModuleContent; hints: HintFile }>>> = {
+export type ModuleData = { content: ModuleContent; hints: HintFile; audio?: AudioFile }
+
+/** URL of a question's audio answer clip (in public/audio), or undefined if it has none. */
+export function audioUrl(d: ModuleData, id: string): string | undefined {
+  const hash = d.audio?.clips[id]
+  return hash ? `${import.meta.env.BASE_URL}audio/${d.audio!.module}/${id}.mp3?v=${hash}` : undefined
+}
+
+const loaders: Partial<Record<ModuleId, () => Promise<ModuleData>>> = {
   csh: async () => {
-    const [c, h] = await Promise.all([import('../content/csh.json'), import('../content/hints_csh.json')])
-    return { content: c.default as unknown as ModuleContent, hints: h.default as unknown as HintFile }
+    const [c, h, a] = await Promise.all([
+      import('../content/csh.json'),
+      import('../content/hints_csh.json'),
+      import('../content/audio_csh.json'),
+    ])
+    return { content: c.default as unknown as ModuleContent, hints: h.default as unknown as HintFile, audio: a.default as unknown as AudioFile }
   },
 }
 
-const cache = new Map<ModuleId, Promise<{ content: ModuleContent; hints: HintFile }>>()
+const cache = new Map<ModuleId, Promise<ModuleData>>()
 export function loadModule(id: ModuleId) {
   const load = loaders[id]
   if (!load) return null

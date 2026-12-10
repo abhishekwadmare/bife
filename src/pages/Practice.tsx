@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { useAuth } from '../lib/auth'
 import { useModuleAccess, useModuleContent } from '../lib/access'
-import { MODULES } from '../lib/modules'
+import { MODULES, audioUrl } from '../lib/modules'
 import {
   clearDraft,
   currentRound,
@@ -89,6 +89,7 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
               key={`${next}:${round}`}
               q={byId.get(next)!}
               hint={showHints ? data.hints.hints[next] : undefined}
+              audio={audioUrl(data, next)}
               draftHints={draftHints}
               userId={profile.id}
               module={module}
@@ -124,6 +125,7 @@ type Draft = { phase: Phase; text: string; hints: number; ticks: boolean[]; show
 function QuestionScreen({
   q,
   hint,
+  audio,
   draftHints,
   userId,
   module,
@@ -135,6 +137,7 @@ function QuestionScreen({
   q: Question
   lessonTitle?: string
   hint: Hint | undefined
+  audio?: string
   draftHints: boolean
   userId: string
   module: ModuleId
@@ -163,7 +166,7 @@ function QuestionScreen({
     heading.current?.focus()
   }, [d.phase])
 
-  const steps = ladder(hint)
+  const steps = ladder(hint, audio)
   const score = d.shown ? 0 : q.points.reduce((s, p, i) => s + (d.ticks[i] ? p.marks : 0), 0)
   const set = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }))
 
@@ -242,10 +245,20 @@ function QuestionScreen({
                   <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
                     💡 Hint {i + 1} of {steps.length}
                   </p>
+                  {s.audio ? (
+                    <>
+                      <p className="mt-0.5 font-semibold">🔊 Listen to the model answer</p>
+                      <audio controls preload="auto" src={s.audio} className="mt-2 w-full">
+                        <a href={s.audio}>Play the answer</a>
+                      </audio>
+                      <p className="mt-1 text-sm text-ink-soft">Listen, then write the answer in your own words. It counts as one hint.</p>
+                    </>
+                  ) : (
                   <p className="mt-0.5">
                     <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
                     <span className={s.label === 'First letters' ? 'font-mono tracking-wider' : 'font-semibold'}>{s.text}</span>
                   </p>
+                  )}
                   {s.label === 'First letters' && <p className="mt-1 text-sm text-ink-soft">Each _ is one missing letter.</p>}
                   {s.label.startsWith('Keyword') && <p className="mt-1 text-sm text-ink-soft">One of the points your answer needs. Say it in your own words.</p>}
                 </div>
@@ -253,7 +266,7 @@ function QuestionScreen({
               {pausing && (
                 <div ref={pauseBox} className="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200" role="status">
                   <p className="flex items-center justify-between gap-3 font-bold text-amber-900">
-                    <span>💡 Hint {d.hints + 1} of {steps.length} is coming…</span>
+                    <span>{steps[d.hints]?.audio ? '🔊 The answer clip' : `💡 Hint ${d.hints + 1} of ${steps.length}`} is coming…</span>
                     <span className="font-mono tabular-nums" aria-hidden="true">{pauseLeft}s</span>
                   </p>
                   <p className="mt-1">Picture the slide or clip where you saw this.</p>
@@ -290,7 +303,9 @@ function QuestionScreen({
                     ? `Hint coming in ${pauseLeft}s…`
                     : d.hints >= steps.length
                       ? 'No more hints'
-                      : `Show a hint (${d.hints + 1} of ${steps.length})`}
+                      : steps[d.hints]?.audio
+                        ? `🔊 Hear the answer (hint ${d.hints + 1} of ${steps.length})`
+                        : `Show a hint (${d.hints + 1} of ${steps.length})`}
                 </Button>
                 <p className="mt-1 text-sm text-ink-soft">Try first. Hints are fine in practice; your result will show you used one.</p>
                 {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './auth'
-import { loadModule, MODULES } from './modules'
+import { loadModule, MODULES, type ModuleData } from './modules'
 import { setLocalOnly } from './store'
-import type { HintFile, ModuleContent, ModuleId } from '../content/types'
+import type { ModuleId } from '../content/types'
 
 export type Access = 'open' | 'preview' | 'pending' | 'rejected' | 'none' | 'not-ready' | 'unknown'
 
@@ -20,7 +20,7 @@ export function useModuleAccess(id: string | undefined): { access: Access; modul
 }
 
 export function useModuleContent(id: ModuleId | null) {
-  const [data, setData] = useState<{ content: ModuleContent; hints: HintFile } | null>(null)
+  const [data, setData] = useState<ModuleData | null>(null)
   useEffect(() => {
     if (!id) return
     const p = loadModule(id)

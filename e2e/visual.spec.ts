@@ -4,7 +4,7 @@ import { ADMIN, LEARNER_PASSWORD, apiSignUp, approve, learnerEmail } from './fix
 import { expect, signIn, test, typeAnswer } from './test'
 
 test('@visual every page', async ({ page, browser }, info) => {
-  test.setTimeout(120_000)
+  test.setTimeout(240_000)
   const dir = `test-results/screens/${info.project.name}`
   const shot = (name: string) => page.screenshot({ path: `${dir}/${name}.png`, fullPage: true })
 
@@ -43,6 +43,11 @@ test('@visual every page', async ({ page, browser }, info) => {
   await expect(page.getByText('Nudge:')).toBeVisible({ timeout: 6000 })
   await typeAnswer(page, 'A copper line that carries signals between the parts')
   await shot('09-hint-shown')
+  await page.getByRole('button', { name: /Show a hint \(2 of/ }).click()
+  await page.waitForTimeout(5500)
+  await page.getByRole('button', { name: /Hear the answer/ }).click()
+  await expect(page.locator('audio')).toBeVisible({ timeout: 7000 })
+  await shot('09b-audio-hint')
   await page.getByRole('button', { name: 'I’m done' }).click()
   await page.locator('input[type=checkbox].accent-emerald-700').first().check()
   await shot('10-mark-step1')
@@ -83,5 +88,10 @@ test('@visual every page', async ({ page, browser }, info) => {
   await admin.goto('#/admin')
   await expect(admin.getByRole('heading', { name: 'Admin' })).toBeVisible()
   await admin.screenshot({ path: `${dir}/15-admin.png`, fullPage: true })
+  await admin.getByLabel('Sort by').selectOption('active')
+  await admin.locator('section[aria-labelledby=progress] tbody tr').first().getByRole('link').click()
+  await expect(admin.getByText('Every answer')).toBeVisible()
+  await admin.locator('details summary').last().click()
+  await admin.screenshot({ path: `${dir}/20-admin-learner.png`, fullPage: true })
   await ctx.close()
 })
