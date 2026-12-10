@@ -1,0 +1,1 @@
+-- Local test database only (npx supabase start). Kept empty: Playwright tests create their own learners.

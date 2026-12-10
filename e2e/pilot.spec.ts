@@ -1,0 +1,171 @@
+// Brief section 10 ("Done means"), run at 390 px and 1366 px against the local Supabase.
+import { ADMIN, LEARNER_PASSWORD, LOCAL_API, apiSignUp, approve, learnerEmail, localAnonKey, sql } from './fixtures'
+import { answerQuestion, expect, signIn, test, typeAnswer } from './test'
+
+/** A learner in group NB who asked for CSH, signed up through the API. */
+async function newLearner(tag: string, approved: boolean) {
+  const email = learnerEmail(tag)
+  const r = await apiSignUp(email, LEARNER_PASSWORD, { first_name: 'Test', last_name: tag, group_code: 'NB', modules: ['csh'] })
+  expect(r.status, JSON.stringify(r.body)).toBeLessThan(300)
+  if (approved) approve(email)
+  return email
+}
+
+test.describe('sign-up', () => {
+  test('the form rejects a non-college email', async ({ page }) => {
+    await page.goto('#/signup')
+    await page.getByLabel('First name').fill('Test')
+    await page.getByLabel('Last name').fill('Gmail')
+    await page.getByText('NB: Level 5 Computer Science').click()
+    await page.getByLabel('College email').fill('someone@gmail.com')
+    await page.getByLabel('Password').fill(LEARNER_PASSWORD)
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByRole('alert')).toContainText('@wicklowvec.ie')
+  })
+
+  test('the database rejects a non-college email even without the form', async () => {
+    const r = await apiSignUp(`e2e.${Date.now()}@gmail.com`, LEARNER_PASSWORD, { first_name: 'X', last_name: 'Y', group_code: 'NB' })
+    expect(r.status).toBeGreaterThanOrEqual(400)
+    expect(sql(`select count(*) from auth.users where email like '%@gmail.com';`)).toBe('0')
+  })
+
+  test('NB pre-ticks CSH; a new learner is pending and cannot open the module', async ({ page }) => {
+    const email = learnerEmail('signup')
+    await page.goto('#/signup')
+    await page.getByLabel('First name').fill('Test')
+    await page.getByLabel('Last name').fill('Signup')
+    await page.getByText('NB: Level 5 Computer Science').click()
+    await expect(page.getByRole('checkbox', { name: /Computer Systems Hardware/ })).toBeChecked()
+    await expect(page.getByRole('checkbox', { name: /IT Administration/ })).not.toBeChecked()
+    await page.getByLabel('College email').fill(email)
+    await page.getByLabel('Password').fill(LEARNER_PASSWORD)
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByRole('heading', { name: 'My modules' })).toBeVisible()
+    await expect(page.getByText('Waiting for approval')).toBeVisible()
+    // Typing the deep link does not open practice.
+    await page.goto('#/csh/lesson/3/A')
+    await expect(page.getByText(/Waiting for approval/)).toBeVisible()
+    await expect(page.getByPlaceholder('Type your answer here')).toHaveCount(0)
+  })
+})
+
+test('admin approval opens the module (and a learner cannot approve themselves)', async ({ page, browser }) => {
+  const email = await newLearner('approve', false)
+  // The learner tries to approve their own request through the API: refused by the database.
+  await signIn(page, email)
+  await expect(page.getByText('Waiting for approval')).toBeVisible()
+  const status = await page.evaluate(
+    async ({ api, apikey }) => {
+      const key = Object.keys(localStorage).find((k) => k.endsWith('-auth-token'))!
+      const token = JSON.parse(localStorage.getItem(key)!).access_token
+      const res = await fetch(`${api}/rest/v1/enrolments?module=eq.csh`, {
+        method: 'PATCH',
+        headers: { apikey, authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ status: 'approved' }),
+      })
+      return res.status
+    },
+    { api: LOCAL_API, apikey: localAnonKey() },
+  )
+  expect([200, 204, 400, 401, 403]).toContain(status)
+  expect(sql(`select status from public.enrolments where user_id = (select id from public.profiles where email = '${email}');`)).toBe('pending')
+
+  // Abhi approves from the admin page, in his own browser session.
+  const adminCtx = await browser.newContext()
+  const admin = await adminCtx.newPage()
+  await signIn(admin, ADMIN.email, ADMIN.password)
+  await admin.getByRole('link', { name: 'Admin', exact: true }).click()
+  const row = admin.getByRole('row').filter({ hasText: email })
+  await expect(row).toBeVisible()
+  await row.getByRole('button', { name: '✓ Approve' }).click()
+  await expect(admin.getByRole('row').filter({ hasText: email })).toHaveCount(0)
+  await adminCtx.close()
+
+  // The learner's module opens; with one module, signing in goes straight to it.
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Computer Systems Hardware' })).toBeVisible()
+})
+
+test('a new learner reaches Lesson 3 question 1 within 2 taps of the module page', async ({ page }) => {
+  const email = await newLearner('taps', true)
+  await signIn(page, email)
+  // Signing in with one module lands on the module page (0 taps).
+  await expect(page.getByRole('heading', { name: 'Computer Systems Hardware', level: 1 })).toBeVisible()
+  await page.getByRole('link', { name: /Part A · Short questions/ }).nth(2).click() // tap 1: Lesson 3 Part A
+  await expect(page.getByText('Question 1 of')).toBeVisible()
+  await expect(page.getByPlaceholder('Type your answer here')).toBeVisible()
+  expect(page.url()).toContain('#/csh/lesson/3/A')
+})
+
+test('hints come one at a time, in order, after a 5-second pause, with no "show all"', async ({ page }) => {
+  const email = await newLearner('hints', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/1/A')
+  const hintBtn = page.getByRole('button', { name: /Show a hint/ })
+  await expect(hintBtn).toHaveText(/\(1 of \d\)/)
+  await expect(page.getByRole('button', { name: /show all/i })).toHaveCount(0)
+
+  const t0 = Date.now()
+  await hintBtn.click()
+  await expect(page.getByText('Picture the slide or clip where you saw this.')).toBeVisible()
+  await expect(hintBtn).toBeDisabled()
+  await expect(page.getByText(/^Nudge:/)).toHaveCount(0)
+  await page.waitForTimeout(3500)
+  await expect(page.getByText('Nudge:')).toHaveCount(0) // still pausing at 3.5 s
+  await expect(page.getByText('Nudge:')).toBeVisible({ timeout: 4000 })
+  expect(Date.now() - t0).toBeGreaterThanOrEqual(4900)
+  await expect(page.locator('li', { hasText: /^(First letters|Keyword)/ })).toHaveCount(0) // only one hint so far
+
+  await page.getByRole('button', { name: /Show a hint \(2 of/ }).click()
+  await expect(page.getByText(/^(First letters|Keyword 1):/)).toBeVisible({ timeout: 7000 })
+})
+
+test('"I\'m stuck" goes straight to marking and shows "Shown answer"', async ({ page }) => {
+  const email = await newLearner('stuck', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/2/A')
+  await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Shown answer' })).toBeVisible()
+  expect(sql(`select shown_answer || ',' || score from public.attempts where user_id = (select id from public.profiles where email = '${email}');`)).toBe('true,0')
+})
+
+test('"I\'m done" locks the answer, and the result is saved', async ({ page }) => {
+  const email = await newLearner('done', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/3/A')
+  await typeAnswer(page, 'A copper line that carries signals')
+  await page.getByRole('button', { name: 'I’m done' }).click()
+  await expect(page.getByPlaceholder('Type your answer here')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Show a hint/ })).toHaveCount(0)
+  await expect(page.locator('mark.spot').first()).toBeVisible() // "we spotted" highlight
+  await page.locator('input[type=checkbox].accent-emerald-700').first().check()
+  await page.getByRole('button', { name: 'Next: see the model answer' }).click()
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('status').filter({ hasText: '1 / 1, no hints' })).toBeVisible()
+  // Closing the tab resumes at the next question.
+  await page.reload()
+  await expect(page.getByText('Question 2 of')).toBeVisible()
+})
+
+test('reset starts a new round and keeps the best', async ({ page }) => {
+  const email = await newLearner('reset', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/1/B')
+  const total = Number((await page.getByText(/Question 1 of \d+/).textContent())!.match(/of (\d+)/)![1])
+  for (let i = 0; i < total; i++) await answerQuestion(page, `round one ${i}`, true)
+  await expect(page.getByRole('heading', { name: 'Part finished' })).toBeVisible()
+  const firstScore = sql(`select sum(score) from public.attempts where user_id = (select id from public.profiles where email = '${email}') and round = 1;`)
+
+  await page.getByRole('button', { name: 'Reset and try again' }).click()
+  await expect(page.getByText(`Question 1 of ${total}`)).toBeVisible()
+  await answerQuestion(page, 'round two', false)
+  expect(sql(`select count(*) from public.attempts where user_id = (select id from public.profiles where email = '${email}') and round = 2;`)).toBe('1')
+  expect(sql(`select count(*) from public.attempts where user_id = (select id from public.profiles where email = '${email}') and round = 1;`)).toBe(String(total))
+
+  await page.getByRole('link', { name: '← Lessons' }).click()
+  const card = page.locator('li', { hasText: 'Computer Basics & Components' })
+  await expect(card).toContainText(`Best: ${firstScore}/`)
+  await expect(card).toContainText(`1 of ${total} done`)
+})
