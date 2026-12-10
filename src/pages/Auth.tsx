@@ -61,10 +61,10 @@ export function Login() {
           Sign in
         </Button>
         <p className="flex flex-wrap justify-between gap-2">
-          <Link to="/signup" className="font-semibold text-brand underline">
+          <Link to="/signup" className="font-semibold text-signal-ink underline">
             Create an account
           </Link>
-          <Link to="/forgot" className="font-semibold text-brand underline">
+          <Link to="/forgot" className="font-semibold text-signal-ink underline">
             Forgot password?
           </Link>
         </p>
@@ -119,7 +119,7 @@ export function Signup() {
     return (
       <Shell title="Account created">
         <Alert kind="ok">Your account was created. Sign in to see your modules.</Alert>
-        <Link to="/login" className="mt-4 inline-block font-semibold text-brand underline">
+        <Link to="/login" className="mt-4 inline-block font-semibold text-signal-ink underline">
           Go to sign in
         </Link>
       </Shell>
@@ -206,14 +206,14 @@ export function Signup() {
         </Button>
         <p className="text-sm text-ink-soft">
           We keep only your name, group, college email and your practice results.{' '}
-          <Link to="/privacy" className="font-semibold text-brand underline">
+          <Link to="/privacy" className="font-semibold text-signal-ink underline">
             Read the privacy notice
           </Link>
           .
         </p>
         <p>
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-brand underline">
+          <Link to="/login" className="font-semibold text-signal-ink underline">
             Sign in
           </Link>
         </p>
@@ -252,7 +252,7 @@ export function Forgot() {
         </form>
       )}
       <p className="mt-6">
-        <Link to="/login" className="font-semibold text-brand underline">
+        <Link to="/login" className="font-semibold text-signal-ink underline">
           Back to sign in
         </Link>
       </p>

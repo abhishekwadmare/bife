@@ -1,15 +1,17 @@
 import type { ButtonHTMLAttributes, CSSProperties, InputHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import type { ModuleInfo } from '../lib/modules'
+import { ChipIcon } from './Icons'
 
 export const cx = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(' ')
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger'
+type Variant = 'primary' | 'signal' | 'secondary' | 'ghost' | 'success' | 'danger'
 type Size = 'md' | 'lg' | 'sm'
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-mod text-white hover:brightness-110 shadow-sm',
   secondary: 'bg-surface text-ink ring-1 ring-line/20 hover:bg-mod-tint',
+  signal: 'bg-signal text-brand hover:brightness-110 shadow-sm shadow-signal/30',
   ghost: 'text-ink-soft hover:bg-line/5 underline-offset-4 hover:underline',
   success: 'bg-emerald-700 text-white hover:bg-emerald-800',
   danger: 'bg-rose-700 text-white hover:bg-rose-800',
@@ -61,7 +63,7 @@ export function FullPageSpinner() {
 
 export function Card({ className, children, style }: { className?: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={cx('rounded-2xl bg-surface p-5 shadow-sm ring-1 ring-line/10', className)} style={style}>
+    <div className={cx('rounded-2xl bg-surface p-5 shadow-sm shadow-line/5 ring-1 ring-line/10', className)} style={style}>
       {children}
     </div>
   )
@@ -87,7 +89,7 @@ export function Field({ label, hint, ...props }: InputHTMLAttributes<HTMLInputEl
       <span className="mb-1 block font-semibold">{label}</span>
       <input
         {...props}
-        className="min-h-12 w-full rounded-xl bg-surface px-4 py-2 outline-none ring-1 ring-line/25 transition focus:ring-2 focus:ring-brand-accent"
+        className="min-h-12 w-full rounded-xl bg-surface px-4 py-2 outline-none ring-1 ring-line/25 transition focus:ring-2 focus:ring-signal-ink"
       />
       {hint && <span className="mt-1 block text-sm text-ink-soft">{hint}</span>}
     </label>
@@ -96,15 +98,27 @@ export function Field({ label, hint, ...props }: InputHTMLAttributes<HTMLInputEl
 
 /** Sets the module colours for everything inside it. */
 export function ModuleTheme({ m, children }: { m: Pick<ModuleInfo, 'colors'>; children: ReactNode }) {
-  const style = { '--mod-dark': m.colors.dark, '--mod-accent': m.colors.accent, '--mod-tint': m.colors.tint } as CSSProperties
+  const style = { '--mod-dark': m.colors.dark, '--mod-accent': m.colors.accent, '--mod-tint': m.colors.tint, '--trace': m.colors.accent } as CSSProperties
   return <div style={style}>{children}</div>
 }
 
 export function Logo({ light }: { light?: boolean }) {
   return (
-    <span className={cx('inline-flex items-center gap-2 font-extrabold tracking-tight', light ? 'text-white' : 'text-brand')}>
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand text-xs text-white ring-2 ring-white/30">BIFE</span>
-      <span className="text-lg">Exam Practice</span>
+    <span className={cx('inline-flex items-center gap-2', light ? 'text-white' : 'text-brand')}>
+      <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-2 text-signal ring-1 ring-signal/40">
+        <ChipIcon className="h-6 w-6" />
+      </span>
+      <span className="leading-none">
+        <span className="block font-mono text-lg font-bold tracking-tight">
+          bife<span className="text-signal">_</span>
+        </span>
+        <span className="block text-xs font-semibold uppercase tracking-[0.18em] opacity-75">Exam practice</span>
+      </span>
     </span>
   )
+}
+
+/** A small monospace label, like a code tag. */
+export function Tag({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={cx('inline-block rounded-md bg-line/5 px-1.5 py-0.5 font-mono text-xs font-semibold tracking-wide text-ink-soft ring-1 ring-line/10', className)}>{children}</span>
 }

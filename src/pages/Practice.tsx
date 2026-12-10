@@ -67,15 +67,15 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
   return (
     <ModuleTheme m={m}>
       <div className="flex min-h-screen flex-col">
-        <header className="bg-mod text-white">
+        <header className="circuit bg-mod text-white">
           <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-1">
             <Link to={`/${module}`} className="flex min-h-12 items-center font-semibold underline-offset-4 hover:underline">
               ← Lessons
             </Link>
-            <span className="text-sm text-white/85">
+            <span className="font-mono text-sm text-white/80">
               {m.short} · {lessonTitle}
             </span>
-            <span className="font-semibold" aria-live="polite">
+            <span className="font-semibold tabular-nums" aria-live="polite">
               {next ? `Question ${answered.size + 1} of ${ids.length}` : 'Finished'}
             </span>
           </div>
@@ -200,9 +200,9 @@ function QuestionScreen({
     <div className="fade-up space-y-5">
       <div>
         <p className="text-sm font-semibold text-ink-soft">
-          {q.pastPaper && <span className="mr-2 rounded bg-amber-100 px-2 py-0.5 text-amber-900">★ Past paper</span>}
+          {q.pastPaper && <span className="mr-2 rounded-md bg-amber-100 px-2 py-0.5 text-amber-900 ring-1 ring-amber-300">★ Past paper</span>}
           {label && <span className="mr-2">{label}</span>}
-          {marksLabel(q)}
+          <span className="rounded-md bg-line/5 px-2 py-0.5 font-mono text-xs ring-1 ring-line/10">{marksLabel(q)}</span>
         </p>
         <h1 ref={heading} tabIndex={-1} className="mt-2 text-xl font-bold leading-snug outline-none sm:text-2xl">
           {q.q}
@@ -220,7 +220,7 @@ function QuestionScreen({
               rows={q.marks <= 1 ? 3 : Math.min(10, 2 + q.marks * 2)}
               maxLength={5000}
               placeholder="Type your answer here"
-              className="w-full rounded-xl bg-surface p-4 outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
+              className="w-full rounded-xl bg-surface p-4 shadow-inner outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
               autoFocus
             />
           </label>
@@ -239,7 +239,7 @@ function QuestionScreen({
                 {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}
                 {pausing && (
                   <div className="mt-3 rounded-xl bg-mod-tint p-3" role="status">
-                    <p>Picture the slide or clip where you saw this.</p>
+                    <p>Picture the slide or clip where you saw this.<span className="cursor-blink ml-1 text-mod" aria-hidden="true">▌</span></p>
                     <div className="mt-2 h-1.5 overflow-hidden rounded bg-white">
                       <div className="pause-bar h-full bg-mod" />
                     </div>

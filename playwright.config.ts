@@ -11,6 +11,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: [['list']],
+  // Screenshot runs only when asked for: npx playwright test --grep @visual
+  grepInvert: process.argv.some((a) => a.includes('@visual')) ? undefined : /@visual/,
   use: {
     baseURL: 'http://localhost:5181/bife/',
     trace: 'retain-on-failure',
