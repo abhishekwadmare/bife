@@ -4302,61 +4302,63 @@
  ],
  "papers": [
   {
-   "id": "p1",
-   "title": "Practice exam 1",
+   "id": "mock1",
+   "title": "Mock paper 1",
+   "source": "Booklet Part 3",
    "minutes": 90,
    "A": [
-    "csh.1.A1",
-    "csh.1.A4",
+    "csh.1.A9",
+    "csh.2.A2",
     "csh.2.A5",
-    "csh.3.A1",
-    "csh.3.A2",
-    "csh.4.A1",
-    "csh.4.A3",
-    "csh.5.A4",
-    "csh.5.A5",
-    "csh.6.A1"
+    "csh.3.A6",
+    "csh.4.A6",
+    "csh.4.A14",
+    "csh.5.A3",
+    "csh.5.A6",
+    "csh.6.A2",
+    "csh.1.A12"
    ],
    "B": [
     [
-     "csh.5.B1a",
-     "csh.5.B1b",
-     "csh.5.B1c"
+     "csh.2.B2a",
+     "csh.2.B2b",
+     "csh.2.B2c"
     ],
     [
-     "csh.1.B1a",
-     "csh.1.B1b",
-     "csh.1.B1c"
+     "csh.4.B1a",
+     "csh.4.B1b",
+     "csh.4.B1c"
     ]
    ],
    "max": 30
   },
   {
-   "id": "p2",
-   "title": "Practice exam 2",
+   "id": "mock2",
+   "title": "Mock paper 2",
+   "source": "Booklet Part 3",
    "minutes": 90,
    "A": [
-    "csh.1.A2",
     "csh.1.A3",
-    "csh.2.A1",
+    "csh.2.A11",
     "csh.3.A3",
-    "csh.3.A4",
+    "csh.3.A13",
     "csh.4.A2",
     "csh.4.A5",
-    "csh.5.A1",
-    "csh.5.A2",
-    "csh.6.A2"
+    "csh.5.A11",
+    "csh.5.A10",
+    "csh.6.A1",
+    "csh.6.A6"
    ],
    "B": [
     [
-     "csh.4.B2a",
-     "csh.4.B2b",
-     "csh.4.B2c"
+     "csh.3.B1a",
+     "csh.3.B1b",
+     "csh.3.B1c"
     ],
     [
-     "csh.2.B1a",
-     "csh.2.B1b",
-     "csh.2.B1c"
+     "csh.5.B2a",
+     "csh.5.B2b",
+     "csh.5.B2c"
     ]
    ],
    "max": 30

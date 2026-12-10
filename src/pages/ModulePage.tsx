@@ -220,9 +220,9 @@ function PapersCard({ module, papers, userId }: { module: ModuleId; papers: Pape
   return (
     <Card className="h-full">
       <h2 className="text-lg font-bold">
-        <span className="mr-2 font-mono text-mod" aria-hidden="true">⏱</span>Practice exams
+        <span className="mr-2 font-mono text-mod" aria-hidden="true">⏱</span>Mock papers
       </h2>
-      <p className="text-ink-soft">The real exam format and timing, with no hints. Best done after all six lessons.</p>
+      <p className="text-ink-soft">The two mock papers from your booklet, timed like the real exam, with no hints. Best done after all six lessons.</p>
       <ul className="mt-3 grid gap-2">
         {papers.map((p) => (
           <li key={p.id}>

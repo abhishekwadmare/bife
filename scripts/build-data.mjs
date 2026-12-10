@@ -127,8 +127,8 @@ function buildCsh() {
     source: 'D:/Projects/csh/source/question_bank/data_aligned.json',
     lessons,
     questions,
-    // Two fixed practice exams in the 2025-26 paper format (scripts/lib/papers.mjs).
-    papers: buildPapers(questions, lessons),
+    // The booklet's two mock papers (Part 3), in the 2025-26 paper format (scripts/lib/papers.mjs).
+    papers: buildPapers(questions),
   }
   writeFileSync(join(OUT, 'csh.json'), JSON.stringify(out, null, 1) + '\n')
   const past = questions.filter((q) => q.pastPaper)
