@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { AuthProvider, useAuth } from './lib/auth'
 import { demoMode, supabaseConfigured } from './lib/supabase'
 import { FullPageSpinner } from './components/ui'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { Layout } from './components/Layout'
 import { Landing } from './pages/Landing'
 import { Login, Signup, Forgot } from './pages/Auth'
@@ -52,6 +53,7 @@ export default function App() {
   return (
     <AuthProvider>
       <HashRouter>
+        <ErrorBoundary>
         <Suspense fallback={<FullPageSpinner />}>
           <Routes>
             <Route element={<Layout />}>
@@ -72,6 +74,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </HashRouter>
     </AuthProvider>
   )

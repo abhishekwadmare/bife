@@ -17,7 +17,7 @@ export default function Review() {
   return (
     <ModuleTheme m={MODULES[module]}>
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-6">
-        <Button variant="ghost" size="sm" onClick={() => nav(-1)}>
+        <Button variant="ghost" size="sm" onClick={() => (window.history.length > 1 ? nav(-1) : nav(`/${module}`))}>
           ← Back
         </Button>
         <p className="text-sm font-semibold text-ink-soft">
