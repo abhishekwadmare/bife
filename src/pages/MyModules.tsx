@@ -4,6 +4,7 @@ import { useAuth } from '../lib/auth'
 import { MODULE_IDS, MODULES } from '../lib/modules'
 import type { ModuleId } from '../content/types'
 import { Alert, Button, Card, cx } from '../components/ui'
+import { ModuleIcon } from '../components/Icons'
 
 export function MyModules() {
   const { profile, enrolments, refresh, requestModule } = useAuth()
@@ -60,17 +61,22 @@ export function MyModules() {
           const m = MODULES[e.module]
           const open = e.status === 'approved' && m.ready
           const body = (
-            <Card className={cx('border-l-8 transition', open ? 'hover:shadow-md' : 'opacity-70')} style={{ borderLeftColor: m.colors.dark }}>
+            <Card className={cx('flex gap-4 transition', open ? 'hover:shadow-md hover:ring-line/25' : 'opacity-70')}>
+              <span className="circuit grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl text-white" style={{ backgroundColor: m.colors.dark, ['--trace' as string]: m.colors.accent }}>
+                <ModuleIcon id={e.module} className="h-8 w-8" />
+              </span>
+              <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-ink-soft">
-                {m.code} · {m.level}
+                <span className="font-mono">{m.code}</span> · {m.level}
               </p>
               <h2 className="text-xl font-bold">{m.title}</h2>
               <p className="mt-1 text-sm text-ink-soft">Theory exam: {m.exam}</p>
               <p className="mt-2 font-semibold">
                 {e.status === 'pending' && '⏳ Waiting for approval'}
                 {e.status === 'rejected' && '✗ Not approved. Ask your lecturer.'}
-                {e.status === 'approved' && (m.ready ? <span className="text-brand">Open →</span> : 'Practice opens soon')}
+                {e.status === 'approved' && (m.ready ? <span className="text-signal-ink">Open →</span> : 'Practice opens soon')}
               </p>
+              </div>
             </Card>
           )
           return <li key={e.module}>{open ? <Link to={`/${e.module}`} className="block rounded-2xl">{body}</Link> : body}</li>
@@ -81,7 +87,7 @@ export function MyModules() {
               <Link to={`/${id}`} className="block rounded-2xl">
                 <Card className="border-l-8" style={{ borderLeftColor: MODULES[id].colors.dark }}>
                   <h2 className="text-xl font-bold">{MODULES[id].title}</h2>
-                  <p className="mt-2 font-semibold text-brand">Preview as admin →</p>
+                  <p className="mt-2 font-semibold text-signal-ink">Preview as admin →</p>
                 </Card>
               </Link>
             </li>

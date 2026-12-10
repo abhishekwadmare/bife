@@ -7,6 +7,7 @@ import { loadAttempts, roundsFor, startNewRound, currentRound, type Attempt, typ
 import { mixedIds } from '../lib/practice'
 import type { Lesson, ModuleId } from '../content/types'
 import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme } from '../components/ui'
+import { ModuleIcon } from '../components/Icons'
 
 export default function ModulePage() {
   const params = useParams()
@@ -40,14 +41,19 @@ export default function ModulePage() {
 
   return (
     <ModuleTheme m={m}>
-      <div className="bg-mod text-white">
+      <div className="circuit bg-mod text-white">
         <div className="mx-auto max-w-5xl px-4 py-6">
           <Link to="/modules" className="inline-flex min-h-12 items-center text-white/85 underline-offset-4 hover:underline">
             ← My modules
           </Link>
-          <h1 className="text-3xl font-extrabold">{m.title}</h1>
-          <p className="text-white/85">
-            {m.code} · {m.level} · Theory exam {m.exam}
+          <div className="mt-1 flex items-center gap-3">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-black/25 text-mod-accent ring-1 ring-white/15">
+              <ModuleIcon id={module} className="h-7 w-7" />
+            </span>
+            <h1 className="text-3xl font-extrabold">{m.title}</h1>
+          </div>
+          <p className="mt-2 text-white/85">
+            <span className="font-mono">{m.code}</span> · {m.level} · Theory exam {m.exam}
           </p>
         </div>
       </div>
@@ -113,24 +119,34 @@ function LessonCard({
     { id: 'B', label: 'Part B · Structured questions', ids: lesson.B },
   ]
   return (
-    <Card className="h-full border-t-8" style={{ borderTopColor: color }}>
-      <p className="text-sm font-semibold text-ink-soft">
-        Lesson {lesson.n} · {lesson.lo}
-      </p>
-      <h2 className="text-xl font-bold">{lesson.title}</h2>
+    <Card className="h-full border-t-4" style={{ borderTopColor: color }}>
+      <div className="flex items-start gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl font-mono text-sm font-bold text-white" style={{ backgroundColor: color }} aria-hidden="true">
+          L{String(lesson.n).padStart(2, '0')}
+        </span>
+        <div>
+          <p className="text-sm font-semibold text-ink-soft">
+            Lesson {lesson.n} · <span className="font-mono">{lesson.lo}</span>
+          </p>
+          <h2 className="text-xl font-bold leading-snug">{lesson.title}</h2>
+        </div>
+      </div>
       <div className="mt-3 grid gap-3">
         {parts.map((p) => {
           const rounds = attempts ? roundsFor(attempts, lesson.n, p.id, p.ids.length) : []
           const round = attempts ? currentRound(attempts, userId, module, lesson.n, p.id) : 1
           const started = rounds.some((r) => r.round === round && r.answered > 0)
           return (
-            <div key={p.id} className="rounded-xl bg-page p-3">
+            <div key={p.id} className="rounded-xl bg-page p-3 ring-1 ring-line/5">
               <Link
                 to={`/${module}/lesson/${lesson.n}/${p.id}`}
                 className="flex min-h-12 items-center justify-between gap-2 rounded-lg px-1 font-semibold text-mod underline-offset-4 hover:underline"
               >
-                <span>{p.label}</span>
-                <span aria-hidden="true">→</span>
+                <span className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 place-items-center rounded-md bg-mod font-mono text-sm text-white" aria-hidden="true">{p.id}</span>
+                  {p.label}
+                </span>
+                <span aria-hidden="true" className="font-mono">→</span>
               </Link>
               <p className="px-1 text-sm text-ink-soft">
                 {progressText(attempts, lesson.n, p.id, p.ids.length)}
@@ -161,8 +177,8 @@ function LessonCard({
 function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: Attempt[] | null; total: number }) {
   return (
     <Link to={`/${module}/mixed`} className="block rounded-2xl">
-      <Card className="h-full hover:shadow-md">
-        <h2 className="text-lg font-bold">Mixed: all lessons</h2>
+      <Card className="h-full transition hover:shadow-md hover:ring-mod/30">
+        <h2 className="text-lg font-bold"><span className="mr-2 font-mono text-mod" aria-hidden="true">⇄</span>Mixed: all lessons</h2>
         <p className="text-ink-soft">Part A questions from every lesson, mixed together. Good for revision.</p>
         <p className="mt-1 text-sm text-ink-soft">{progressText(attempts, 0, 'M', total)}</p>
       </Card>
