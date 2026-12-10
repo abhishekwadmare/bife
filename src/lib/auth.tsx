@@ -87,6 +87,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(() => load(session), [load, session])
 
+  // A learner waiting for approval sees it open as soon as they come back to the tab (no reload needed).
+  const waiting = enrolments.some((e) => e.status === 'pending')
+  useEffect(() => {
+    if (!waiting || !session) return
+    const again = () => document.visibilityState === 'visible' && void load(session)
+    window.addEventListener('focus', again)
+    document.addEventListener('visibilitychange', again)
+    const t = setInterval(again, 30_000)
+    return () => {
+      window.removeEventListener('focus', again)
+      document.removeEventListener('visibilitychange', again)
+      clearInterval(t)
+    }
+  }, [waiting, session, load])
+
   const requestModule = async (m: ModuleId) => {
     if (demoMode || !session) return
     const { error } = await supabase.from('enrolments').insert({ user_id: session.user.id, module: m })

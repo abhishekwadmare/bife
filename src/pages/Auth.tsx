@@ -99,10 +99,14 @@ export function Signup() {
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError(null)
-    if (!staff && !isCollegeEmail(email)) return setError(`Use your college email: it ends in ${COLLEGE_DOMAIN}.`)
-    if (!staff && !group) return setError('Choose your group (NA, NB or NC).')
-    if (!staff && (!first.trim() || !last.trim())) return setError('Enter your first name and last name.')
-    if (password.length < 8) return setError('Use at least 8 characters for your password.')
+    // Show every problem at once, so the learner can fix them in one go.
+    const problems = [
+      !staff && (!first.trim() || !last.trim()) && 'Enter your first name and last name.',
+      !staff && !group && 'Choose your group (NA, NB or NC).',
+      !staff && !isCollegeEmail(email) && `Use your college email: it ends in ${COLLEGE_DOMAIN}.`,
+      password.length < 8 && 'Use at least 8 characters for your password.',
+    ].filter(Boolean)
+    if (problems.length) return setError(problems.join(' '))
     setLoading(true)
     const { data, error } = await supabase.auth.signUp({
       email: email.trim().toLowerCase(),

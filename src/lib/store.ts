@@ -117,3 +117,83 @@ export const prefs = {
     localStorage.setItem('bife-timer', v ? 'on' : 'off')
   },
 }
+
+// ---- Practice exams --------------------------------------------------------------------------
+// One row in `papers` per sitting. answers = { paper, text, finishedAt }: which paper, the typed answers,
+// and when the learner stopped writing (then they self-mark). Submitting saves ticks + score and locks the row.
+
+export type PaperAnswers = {
+  paper: string
+  text: Record<string, string>
+  finishedAt?: string | null
+  /** A draft replaced by a submitted copy (only before migration 0003 is run). Hidden everywhere. */
+  closed?: boolean
+}
+export type PaperRow = {
+  id: number
+  answers: PaperAnswers
+  ticks: Record<string, number[]>
+  score: number | null
+  max_score: number | null
+  started_at: string
+  submitted_at: string | null
+  admin_comment?: string
+}
+
+const paperKey = (m: ModuleId) => `bife-demo-papers:${m}`
+const localPapers = (m: ModuleId): PaperRow[] => JSON.parse(localStorage.getItem(paperKey(m)) ?? '[]')
+const putLocalPaper = (m: ModuleId, row: PaperRow) =>
+  localStorage.setItem(paperKey(m), JSON.stringify([...localPapers(m).filter((r) => r.id !== row.id), row]))
+const PAPER_COLS = 'id,answers,ticks,score,max_score,started_at,submitted_at,admin_comment'
+
+export async function loadPapers(userId: string, module: ModuleId): Promise<PaperRow[]> {
+  if (local()) return localPapers(module)
+  const { data, error } = await supabase.from('papers').select(PAPER_COLS).eq('user_id', userId).eq('module', module).order('started_at')
+  if (error) throw error
+  return (data as PaperRow[]).filter((r) => !r.answers?.closed)
+}
+
+export async function startPaper(userId: string, module: ModuleId, paper: string): Promise<PaperRow> {
+  const answers: PaperAnswers = { paper, text: {}, finishedAt: null }
+  if (local()) {
+    const row: PaperRow = { id: Date.now(), answers, ticks: {}, score: null, max_score: null, started_at: new Date().toISOString(), submitted_at: null }
+    putLocalPaper(module, row)
+    return row
+  }
+  const { data, error } = await supabase.from('papers').insert({ user_id: userId, module, kind: 'full', answers }).select(PAPER_COLS).single()
+  if (error) throw error
+  return data as PaperRow
+}
+
+/** Saves typed answers (and finishedAt) while the paper is open. */
+export async function savePaperAnswers(module: ModuleId, row: PaperRow): Promise<void> {
+  if (local()) return putLocalPaper(module, row)
+  const { error } = await supabase.from('papers').update({ answers: row.answers }).eq('id', row.id)
+  if (error) throw error
+}
+
+/** Saves the learner's ticks and score; the row is locked after this. */
+export async function submitPaper(module: ModuleId, row: PaperRow, ticks: Record<string, number[]>, score: number, max: number): Promise<PaperRow> {
+  const done: PaperRow = { ...row, ticks, score, max_score: max, submitted_at: new Date().toISOString() }
+  if (local()) {
+    putLocalPaper(module, done)
+    return done
+  }
+  const { data, error } = await supabase
+    .from('papers')
+    .update({ answers: row.answers, ticks, score, max_score: max, submitted_at: done.submitted_at })
+    .eq('id', row.id)
+    .select('id')
+  if (!error && data?.length) return done
+  // Before migration 0003 the database refuses this update (42501). Save a complete, submitted copy
+  // instead (learners may add their own rows), then close the draft so it no longer shows as open.
+  if (error && error.code !== '42501') throw error
+  const { data: copy, error: e2 } = await supabase
+    .from('papers')
+    .insert({ user_id: (await supabase.auth.getUser()).data.user?.id, module, kind: 'full', answers: row.answers, ticks, score, max_score: max, started_at: row.started_at, submitted_at: done.submitted_at })
+    .select(PAPER_COLS)
+    .single()
+  if (e2) throw e2
+  await supabase.from('papers').update({ answers: { ...row.answers, closed: true } }).eq('id', row.id)
+  return copy as PaperRow
+}

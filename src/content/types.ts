@@ -32,6 +32,9 @@ export type Lesson = {
   B: string[]
 }
 
+/** A fixed practice exam: Section A question IDs, Section B questions as their parts (a, b, c). */
+export type Paper = { id: string; title: string; minutes: number; A: string[]; B: string[][]; max: number }
+
 export type ModuleContent = {
   module: ModuleId
   code: string
@@ -39,6 +42,7 @@ export type ModuleContent = {
   level: string
   lessons: Lesson[]
   questions: Question[]
+  papers?: Paper[]
 }
 
 export type Hint = { nudge: string; keywords?: string[]; firstLetters?: string }

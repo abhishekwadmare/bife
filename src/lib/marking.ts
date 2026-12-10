@@ -4,10 +4,17 @@
 const STOP = new Set(
   `a an and are as at be been but by can for from has have how if in into is it its of on or so than that the their them then
   there these they this those to was were what when where which while who why will with would you your e.g eg etc any each one
-  two three four also accept both all more most very used use uses using such like only not no does do did same other`.split(/\s+/),
+  also accept both all more most very used use uses using such like only not no does do did same other`.split(/\s+/),
 )
 
-const norm = (w: string) => w.toLowerCase().replace(/[’']/g, '').replace(/\./g, '')
+// Number words match digits ("four cores" = "4 cores"). "one" stays a stop word: it is usually "one example".
+const NUMBERS: Record<string, string> = {
+  two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', twelve: '12', sixteen: '16',
+}
+const norm = (w: string) => {
+  const x = w.toLowerCase().replace(/[’']/g, '').replace(/\./g, '')
+  return NUMBERS[x] ?? x
+}
 
 /** Words worth looking for in a marking point: numbers, acronyms and content words of 3+ letters. */
 export function keyWords(point: string): string[] {

@@ -24,3 +24,8 @@ test('highlight marks matching words in the answer', () => {
     ['PSU', 'powers'],
   )
 })
+
+test('number words match digits', () => {
+  assert.deepEqual(spotted('The CPU has four cores in one chip', 'it has 4 cores'), ['4', 'cores'])
+  assert.deepEqual(spotted('Uses 8 bits', 'eight bits'), ['8', 'bits'])
+})
