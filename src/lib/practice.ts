@@ -33,3 +33,16 @@ export function questionLabel(q: Question) {
   if (q.type === 'structured' && q.group) return `Question ${q.group.replace(/^.*B/, '')} (${q.partLabel})`
   return null
 }
+
+/** QQI result bands (CSH descriptor and theory paper): Distinction 80%+, Merit 65–79%, Pass 50–64%. */
+export function band(score: number, max: number): { pct: number; name: 'Distinction' | 'Merit' | 'Pass' | 'Not yet a pass' } {
+  const pct = max ? Math.round((score / max) * 100) : 0
+  const name = pct >= 80 ? 'Distinction' : pct >= 65 ? 'Merit' : pct >= 50 ? 'Pass' : 'Not yet a pass'
+  return { pct, name }
+}
+
+/** True when the model answer only repeats the marking points (most 1-mark terms): no need to show it twice. */
+export function answerIsPoints(q: Question) {
+  const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  return n(q.answer) === n(q.points.map((p) => p.text).join(' '))
+}

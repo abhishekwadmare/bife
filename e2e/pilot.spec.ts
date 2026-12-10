@@ -114,7 +114,11 @@ test('hints come one at a time, in order, after a 5-second pause, with no "show 
   await expect(page.getByText('Nudge:')).toHaveCount(0) // still pausing at 3.5 s
   await expect(page.getByText('Nudge:')).toBeVisible({ timeout: 4000 })
   expect(Date.now() - t0).toBeGreaterThanOrEqual(4900)
-  await expect(page.locator('li', { hasText: /^(First letters|Keyword)/ })).toHaveCount(0) // only one hint so far
+  await expect(page.getByText(/^(First letters|Keyword)/)).toHaveCount(0) // only one hint so far
+  // Hints sit above the answer box, next to the question.
+  const hintBox = await page.getByText('Nudge:').boundingBox()
+  const answerBox = await page.getByPlaceholder('Type your answer here').boundingBox()
+  expect(hintBox!.y).toBeLessThan(answerBox!.y)
 
   await page.getByRole('button', { name: /Show a hint \(2 of/ }).click()
   await expect(page.getByText(/^(First letters|Keyword 1):/)).toBeVisible({ timeout: 7000 })
@@ -141,7 +145,9 @@ test('"I\'m done" locks the answer, and the result is saved', async ({ page }) =
   await expect(page.getByRole('button', { name: /Show a hint/ })).toHaveCount(0)
   await expect(page.locator('mark.spot').first()).toBeVisible() // "we spotted" highlight
   await page.locator('input[type=checkbox].accent-emerald-700').first().check()
-  await page.getByRole('button', { name: 'Next: see the model answer' }).click()
+  // A 1-mark term whose model answer is the marking point is marked in one step.
+  await expect(page.getByRole('heading', { name: /Mark it/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next: see the model answer' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Save my result' }).click()
   await expect(page.getByRole('status').filter({ hasText: '1 / 1, no hints' })).toBeVisible()
   // Closing the tab resumes at the next question.
@@ -168,4 +174,59 @@ test('reset starts a new round and keeps the best', async ({ page }) => {
   const card = page.locator('li', { hasText: 'Computer Basics & Components' })
   await expect(card).toContainText(`Best: ${firstScore}/`)
   await expect(card).toContainText(`1 of ${total} done`)
+})
+
+test('a structured question is marked point by point, and the model answer stays after a miss', async ({ page }) => {
+  const email = await newLearner('steps', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/1/B')
+  await typeAnswer(page, 'firmware is software on a chip')
+  await page.getByRole('button', { name: 'I’m done' }).click()
+  // CSH model answers are the marking points, so marking is one step.
+  await expect(page.getByRole('heading', { name: 'Mark it: tick each point you made' })).toBeVisible()
+  await expect(page.locator('input[type=checkbox].accent-emerald-700')).toHaveCount(4)
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('status').filter({ hasText: '0 / 4' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+})
+
+test('a waiting learner sees the module open after approval, without signing out', async ({ page }) => {
+  const email = await newLearner('wait', false)
+  await signIn(page, email)
+  await page.goto('#/csh')
+  await expect(page.getByText(/Waiting for approval/)).toBeVisible()
+  approve(email)
+  await page.getByRole('button', { name: 'Check again' }).click()
+  await expect(page.getByRole('heading', { name: 'Computer Systems Hardware', level: 1 })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Part A · Short questions/ }).first()).toBeVisible()
+})
+
+test('practice exam: timed, autosaved, self-marked, then a band', async ({ page }) => {
+  const email = await newLearner('paper', true)
+  await signIn(page, email)
+  await page.goto('#/csh')
+  await page.getByRole('link', { name: /Practice exam 1/ }).click()
+  await page.getByRole('button', { name: 'Start the paper' }).click()
+  await expect(page.getByRole('timer')).toContainText(/89:5d|90:00/)
+  await expect(page.locator('textarea')).toHaveCount(16)
+  await expect(page.getByRole('button', { name: /hint/i })).toHaveCount(0)
+
+  await page.locator('textarea').first().fill('Power Supply Unit')
+  await expect(page.getByText('✓ Saved')).toBeVisible({ timeout: 5000 })
+  await page.reload() // closing the page keeps the answers and the clock
+  await expect(page.locator('textarea').first()).toHaveValue('Power Supply Unit')
+
+  await page.getByRole('button', { name: 'I’ve finished: mark my paper' }).click()
+  await expect(page.getByText('15 questions are still blank')).toBeVisible()
+  await page.getByRole('button', { name: 'Finish and mark' }).click()
+  await expect(page.getByRole('heading', { name: 'Mark your paper: tick each point you made' })).toBeVisible()
+  await expect(page.locator('input[type=checkbox]:not([disabled])')).toHaveCount(1) // blank answers can't earn ticks
+  await page.locator('input[type=checkbox]:not([disabled])').first().check()
+  await page.getByRole('button', { name: 'Save my marks: 1 / 30' }).click()
+  await expect(page.getByRole('status').filter({ hasText: '1 / 30' })).toBeVisible()
+  await expect(page.getByText('Not yet a pass').first()).toBeVisible()
+  expect(sql(`select score || '/' || max_score || ',' || (submitted_at is not null) from public.papers where user_id = (select id from public.profiles where email = '${email}') and not coalesce((answers->>'closed')::boolean, false);`)).toBe('1/30,true')
+
+  await page.getByRole('link', { name: 'Back to the module' }).click()
+  await expect(page.getByText('Best: 1/30 · 3% · Not yet a pass')).toBeVisible()
 })

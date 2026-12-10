@@ -3,9 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../lib/auth'
 import { ACCESS_TEXT, useModuleAccess, useModuleContent } from '../lib/access'
 import { MODULES } from '../lib/modules'
-import { loadAttempts, roundsFor, startNewRound, currentRound, type Attempt, type PartKey } from '../lib/store'
+import { loadAttempts, loadPapers, type PaperRow, roundsFor, startNewRound, currentRound, type Attempt, type PartKey } from '../lib/store'
 import { mixedIds } from '../lib/practice'
-import type { Lesson, ModuleId } from '../content/types'
+import type { Lesson, ModuleId, Paper } from '../content/types'
+import { band } from '../lib/practice'
 import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme } from '../components/ui'
 import { ModuleIcon } from '../components/Icons'
 
@@ -13,7 +14,8 @@ export default function ModulePage() {
   const params = useParams()
   const { access, module } = useModuleAccess(params.module)
   const data = useModuleContent(access === 'open' || access === 'preview' ? module : null)
-  const { profile } = useAuth()
+  const { profile, refresh } = useAuth()
+  const [checking, setChecking] = useState(false)
   const [attempts, setAttempts] = useState<Attempt[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -31,9 +33,23 @@ export default function ModulePage() {
         <div className="mt-4">
           <Alert kind="info">{ACCESS_TEXT[access]}</Alert>
         </div>
-        <ButtonLink to="/modules" variant="secondary" className="mt-6">
-          ← My modules
-        </ButtonLink>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {access === 'pending' && (
+            <Button
+              loading={checking}
+              onClick={async () => {
+                setChecking(true)
+                await refresh()
+                setChecking(false)
+              }}
+            >
+              Check again
+            </Button>
+          )}
+          <ButtonLink to="/modules" variant="secondary">
+            ← My modules
+          </ButtonLink>
+        </div>
       </div>
     )
   if (!data || !module || !profile) return error ? <div className="p-6"><Alert kind="error">{error}</Alert></div> : <FullPageSpinner />
@@ -74,10 +90,7 @@ export default function ModulePage() {
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <MixedCard module={module} attempts={attempts} total={mixedIds(data.content).length} />
-          <Card className="opacity-75">
-            <h2 className="text-lg font-bold">Practice paper</h2>
-            <p className="text-ink-soft">The full paper in exam conditions opens on Sunday 13 December.</p>
-          </Card>
+          <PapersCard module={module} papers={data.content.papers ?? []} userId={profile.id} />
         </div>
       </div>
     </ModuleTheme>
@@ -183,5 +196,49 @@ function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: At
         <p className="mt-1 text-sm text-ink-soft">{progressText(attempts, 0, 'M', total)}</p>
       </Card>
     </Link>
+  )
+}
+
+/** The practice exams, with each one's status: not started, in progress, or the best result so far. */
+function PapersCard({ module, papers, userId }: { module: ModuleId; papers: Paper[]; userId: string }) {
+  const [rows, setRows] = useState<PaperRow[] | null>(null)
+  useEffect(() => {
+    loadPapers(userId, module)
+      .then(setRows)
+      .catch(() => setRows([]))
+  }, [userId, module])
+  if (!papers.length) return null
+  const status = (p: Paper) => {
+    if (!rows) return '…'
+    const mine = rows.filter((r) => r.answers?.paper === p.id)
+    if (mine.some((r) => !r.submitted_at)) return 'In progress: open it to carry on'
+    const best = mine.filter((r) => r.submitted_at).reduce<PaperRow | null>((b, r) => (!b || (r.score ?? 0) > (b.score ?? 0) ? r : b), null)
+    if (!best) return `Not started · ${p.minutes} min · ${p.max} marks`
+    const b = band(best.score ?? 0, best.max_score ?? p.max)
+    return `Best: ${best.score}/${best.max_score} · ${b.pct}% · ${b.name}`
+  }
+  return (
+    <Card className="h-full">
+      <h2 className="text-lg font-bold">
+        <span className="mr-2 font-mono text-mod" aria-hidden="true">⏱</span>Practice exams
+      </h2>
+      <p className="text-ink-soft">The real exam format and timing, with no hints. Best done after all six lessons.</p>
+      <ul className="mt-3 grid gap-2">
+        {papers.map((p) => (
+          <li key={p.id}>
+            <Link
+              to={`/${module}/paper/${p.id}`}
+              className="flex min-h-12 items-center justify-between gap-2 rounded-xl bg-page px-3 py-2 ring-1 ring-line/5 hover:ring-mod/30"
+            >
+              <span>
+                <span className="block font-semibold text-mod">{p.title}</span>
+                <span className="block text-sm text-ink-soft">{status(p)}</span>
+              </span>
+              <span aria-hidden="true" className="font-mono">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Card>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { useAuth } from '../lib/auth'
 import { MODULE_IDS, MODULES } from '../lib/modules'
@@ -7,21 +7,13 @@ import { Alert, Button, Card, cx } from '../components/ui'
 import { ModuleIcon } from '../components/Icons'
 
 export function MyModules() {
-  const { profile, enrolments, refresh, requestModule } = useAuth()
+  const { profile, enrolments, requestModule } = useAuth()
   const [params] = useSearchParams()
   const [joining, setJoining] = useState(false)
   const [busy, setBusy] = useState<ModuleId | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const pending = enrolments.some((e) => e.status === 'pending')
 
-  // Check for approval every 20 seconds while something is pending and the tab is visible.
-  useEffect(() => {
-    if (!pending) return
-    const t = setInterval(() => {
-      if (document.visibilityState === 'visible') void refresh()
-    }, 20_000)
-    return () => clearInterval(t)
-  }, [pending, refresh])
+  // Approval is re-checked by AuthProvider (on return to the tab and every 30 s) while a request is pending.
 
   if (!profile) return null
   const approved = enrolments.filter((e) => e.status === 'approved')
@@ -47,7 +39,14 @@ export function MyModules() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
       <h1 className="text-3xl font-extrabold">My modules</h1>
-      <p className="mt-1 text-ink-soft">Hi {profile.first_name || 'there'}. Choose a module to practise.</p>
+      <p className="mt-1 text-ink-soft">
+        Hi {profile.first_name || 'there'}.{' '}
+        {mine.some((e) => e.status === 'approved' && MODULES[e.module].ready)
+          ? 'Choose a module to practise.'
+          : mine.some((e) => e.status === 'pending')
+            ? 'Your lecturer approves each module request, usually before your next class. This page updates by itself when they do.'
+            : 'Join a module below to start.'}
+      </p>
 
       {profile.is_admin && (
         <Alert kind="info">

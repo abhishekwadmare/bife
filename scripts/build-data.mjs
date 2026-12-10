@@ -2,6 +2,7 @@
 // Run: npm run data
 // In CI the bank folders are not there: the script then only confirms the committed JSON exists.
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { buildPapers } from './lib/papers.mjs'
 import { join } from 'node:path'
 import { overlap } from './lib/text.mjs'
 
@@ -126,11 +127,14 @@ function buildCsh() {
     source: 'D:/Projects/csh/source/question_bank/data_aligned.json',
     lessons,
     questions,
+    // Two fixed practice exams in the 2025-26 paper format (scripts/lib/papers.mjs).
+    papers: buildPapers(questions, lessons),
   }
   writeFileSync(join(OUT, 'csh.json'), JSON.stringify(out, null, 1) + '\n')
   const past = questions.filter((q) => q.pastPaper)
   console.log(`csh: ${lessons.length} lessons, ${questions.length} questions (${past.length} ★ past paper)`)
   for (const q of past) console.log(`  ★ ${q.id}  ${q.q}`)
+  for (const p of out.papers) console.log(`${p.title}: A ${p.A.join(' ')} | B ${p.B.map((g) => g[0].replace(/a$/, '')).join(' ')} | ${p.max} marks`)
 }
 
 buildCsh()

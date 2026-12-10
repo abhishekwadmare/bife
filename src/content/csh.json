@@ -4299,5 +4299,67 @@
    "answer": "Open Task Manager (Ctrl+Shift+Esc) and go to the Performance tab\nWatch CPU, memory, disk and GPU use while doing normal tasks\nThe part that stays near 100% is the bottleneck, so that is the one to upgrade",
    "pastPaper": false
   }
+ ],
+ "papers": [
+  {
+   "id": "p1",
+   "title": "Practice exam 1",
+   "minutes": 90,
+   "A": [
+    "csh.1.A1",
+    "csh.1.A4",
+    "csh.2.A5",
+    "csh.3.A1",
+    "csh.3.A2",
+    "csh.4.A1",
+    "csh.4.A3",
+    "csh.5.A4",
+    "csh.5.A5",
+    "csh.6.A1"
+   ],
+   "B": [
+    [
+     "csh.5.B1a",
+     "csh.5.B1b",
+     "csh.5.B1c"
+    ],
+    [
+     "csh.1.B1a",
+     "csh.1.B1b",
+     "csh.1.B1c"
+    ]
+   ],
+   "max": 30
+  },
+  {
+   "id": "p2",
+   "title": "Practice exam 2",
+   "minutes": 90,
+   "A": [
+    "csh.1.A2",
+    "csh.1.A3",
+    "csh.2.A1",
+    "csh.3.A3",
+    "csh.3.A4",
+    "csh.4.A2",
+    "csh.4.A5",
+    "csh.5.A1",
+    "csh.5.A2",
+    "csh.6.A2"
+   ],
+   "B": [
+    [
+     "csh.4.B2a",
+     "csh.4.B2b",
+     "csh.4.B2c"
+    ],
+    [
+     "csh.2.B1a",
+     "csh.2.B1b",
+     "csh.2.B1c"
+    ]
+   ],
+   "max": 30
+  }
  ]
 }

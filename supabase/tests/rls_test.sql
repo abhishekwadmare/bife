@@ -1,4 +1,4 @@
--- RLS tests (brief section 10). Run in Supabase SQL Editor AFTER 0001 and 0002.
+-- RLS tests (brief section 10). Run in Supabase SQL Editor AFTER 0001, 0002 and 0003.
 -- Everything runs inside a transaction that is rolled back, so no test data is left behind.
 -- Expected result: one row "ALL RLS TESTS PASSED". Any failure stops with an error saying which test.
 begin;
@@ -68,6 +68,34 @@ end $$;
 -- 6. Once approved, A can save practice.
 insert into public.attempts (user_id, module, question_id, lesson, part, score, max_score)
 values ('00000000-0000-0000-0000-00000000000a', 'csh', 'csh.1.A1', 1, 'A', 1, 1);
+
+-- 8. A can start a practice exam and submit it (needs 0003).
+insert into public.papers (user_id, module, kind, answers)
+values ('00000000-0000-0000-0000-00000000000a', 'csh', 'full', '{"paper":"p1","text":{}}');
+update public.papers set score = 3, max_score = 30, submitted_at = now() where user_id = auth.uid();
+do $$ begin
+  if not exists (select 1 from public.papers where user_id = auth.uid() and submitted_at is not null) then
+    raise exception 'TEST 8 FAILED: learner could not submit their paper';
+  end if;
+end $$;
+
+-- 9. A submitted paper is locked: A cannot change the score afterwards, or write the lecturer's comment.
+update public.papers set score = 30 where user_id = auth.uid();
+do $$ begin
+  if exists (select 1 from public.papers where user_id = auth.uid() and score = 30) then raise exception 'TEST 9 FAILED: learner changed a submitted paper'; end if;
+end $$;
+do $$ begin
+  insert into public.papers (user_id, module, kind, admin_comment) values ('00000000-0000-0000-0000-00000000000a', 'csh', 'full', 'Great!');
+  raise exception 'TEST 9 FAILED: learner wrote an admin comment';
+exception when raise_exception then
+  if sqlerrm like 'TEST 9%' then raise; end if;
+end $$;
+
+-- 10. A cannot submit a paper as learner B.
+do $$ begin
+  insert into public.papers (user_id, module, kind) values ('00000000-0000-0000-0000-00000000000b', 'csh', 'full');
+  raise exception 'TEST 10 FAILED: A saved a paper as B';
+exception when insufficient_privilege then null; end $$;
 
 -- 7. Anonymous visitors get nothing.
 reset role;

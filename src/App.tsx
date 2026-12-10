@@ -12,6 +12,7 @@ import { MyModules } from './pages/MyModules'
 const ModulePage = lazy(() => import('./pages/ModulePage'))
 const Practice = lazy(() => import('./pages/Practice'))
 const Review = lazy(() => import('./pages/Review'))
+const PaperPage = lazy(() => import('./pages/Paper'))
 const Admin = lazy(() => import('./pages/Admin'))
 
 function RequireSignIn({ children }: { children: ReactNode }) {
@@ -67,6 +68,7 @@ export default function App() {
             {/* Practice screens have their own slim header: question count, module name, back to lessons. */}
             <Route path="/:module/lesson/:lesson/:part" element={<RequireSignIn><Practice /></RequireSignIn>} />
             <Route path="/:module/mixed" element={<RequireSignIn><Practice mixed /></RequireSignIn>} />
+            <Route path="/:module/paper/:paperId" element={<RequireSignIn><PaperPage /></RequireSignIn>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

@@ -7,7 +7,8 @@ A **new, separate** free project, not the Study IELTS one.
 3. **Run the SQL**, in order, in SQL Editor → New query → paste → Run:
    1. `supabase/migrations/0001_init.sql`
    2. `supabase/migrations/0002_grants.sql`
-   3. Add your staff email to the allow-list (lower case):
+   3. `supabase/migrations/0003_paper_submit.sql` (lets learners submit a practice exam; added 11 Dec 2026)
+   4. Add your staff email to the allow-list (lower case):
       ```sql
       insert into public.admin_emails (email) values ('your.staff.email@example.ie') on conflict do nothing;
       ```
@@ -21,3 +22,6 @@ Free projects pause after a week with no activity. In January: supabase.com → 
 
 ## End of the academic year
 Delete all learner accounts (Authentication → Users → select all learners → Delete), or remove them one by one from the site's Admin page. Deleting a user deletes all their data.
+
+## Already set up before 11 Dec 2026?
+Run `supabase/migrations/0003_paper_submit.sql` once in SQL Editor (New query → paste → Run). It fixes a rule that stopped learners submitting a practice exam. Until it is run the site still works: it saves a submitted copy of the paper instead.

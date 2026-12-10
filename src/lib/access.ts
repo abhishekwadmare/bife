@@ -30,7 +30,7 @@ export function useModuleContent(id: ModuleId | null) {
 }
 
 export const ACCESS_TEXT: Record<Exclude<Access, 'open' | 'preview'>, string> = {
-  pending: 'Waiting for approval. Your lecturer will open this module for you soon.',
+  pending: 'Waiting for approval. Your lecturer will open this module for you soon. This page checks again by itself, so you can leave it open.',
   rejected: 'This module request was not approved. Ask your lecturer if you think this is a mistake.',
   none: 'You have not joined this module yet. Go to My modules and choose “Join another module”.',
   'not-ready': 'Practice for this module opens soon.',

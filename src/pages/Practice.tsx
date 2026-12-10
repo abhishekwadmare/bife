@@ -16,7 +16,7 @@ import {
   type Attempt,
   type PartKey,
 } from '../lib/store'
-import { ladder, marksLabel, mixedIds, questionLabel, resultText, timerSeconds } from '../lib/practice'
+import { answerIsPoints, ladder, marksLabel, mixedIds, questionLabel, resultText, timerSeconds } from '../lib/practice'
 import { highlight, spotted } from '../lib/marking'
 import type { Hint, ModuleId, Question } from '../content/types'
 import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme, cx } from '../components/ui'
@@ -94,6 +94,7 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
               module={module}
               part={part}
               round={round}
+              lessonTitle={data.content.lessons.find((l) => l.n === byId.get(next)!.lesson)?.title}
               onSaved={(a) => setAttempts((xs) => [...(xs ?? []), a])}
             />
           ) : (
@@ -128,9 +129,11 @@ function QuestionScreen({
   module,
   part,
   round,
+  lessonTitle,
   onSaved,
 }: {
   q: Question
+  lessonTitle?: string
   hint: Hint | undefined
   draftHints: boolean
   userId: string
@@ -169,7 +172,10 @@ function QuestionScreen({
     }, 5000)
   }
 
+  const savingRef = useRef(false)
   const save = async () => {
+    if (savingRef.current) return // a double tap must not save twice
+    savingRef.current = true
     setSaving(true)
     setError(null)
     try {
@@ -191,18 +197,27 @@ function QuestionScreen({
     } catch {
       setError('Could not save. Check your connection and press the button again.')
     }
+    savingRef.current = false
     setSaving(false)
   }
 
   const label = questionLabel(q)
+  // When the model answer is just the marking point(s) (most 1-mark terms), step 2 would repeat step 1: mark in one step.
+  const oneStep = !d.shown && answerIsPoints(q)
+  const canSave = d.phase === 'model' || (d.phase === 'tick' && oneStep)
+  const pauseBox = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (pausing) pauseBox.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [pausing])
 
   return (
     <div className="fade-up space-y-5">
       <div>
-        <p className="text-sm font-semibold text-ink-soft">
-          {q.pastPaper && <span className="mr-2 rounded-md bg-amber-100 px-2 py-0.5 text-amber-900 ring-1 ring-amber-300">★ Past paper</span>}
-          {label && <span className="mr-2">{label}</span>}
+        <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
+          {q.pastPaper && <span className="rounded-md bg-amber-100 px-2 py-0.5 text-amber-900 ring-1 ring-amber-300">★ Past paper</span>}
+          {label && <span>{label}</span>}
           <span className="rounded-md bg-line/5 px-2 py-0.5 font-mono text-xs ring-1 ring-line/10">{marksLabel(q)}</span>
+          {lessonTitle && <span className="font-normal">{lessonTitle}</span>}
         </p>
         <h1 ref={heading} tabIndex={-1} className="mt-2 text-xl font-bold leading-snug outline-none sm:text-2xl">
           {q.q}
@@ -212,6 +227,27 @@ function QuestionScreen({
 
       {d.phase === 'answer' && (
         <>
+          {/* Hints sit right under the question, where the learner is looking while they type. */}
+          {(pausing || d.hints > 0) && (
+            <div className="space-y-2" aria-live="polite">
+              {steps.slice(0, d.hints).map((s, i) => (
+                <p key={i} className="fade-up rounded-xl bg-surface p-3 ring-1 ring-mod-accent/50">
+                  <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
+                  <span className={s.label === 'First letters' ? 'font-mono tracking-wider' : 'font-semibold'}>{s.text}</span>
+                </p>
+              ))}
+              {pausing && (
+                <div ref={pauseBox} className="rounded-xl bg-mod-tint p-3" role="status">
+                  <p>
+                    Picture the slide or clip where you saw this.<span className="cursor-blink ml-1 text-mod" aria-hidden="true">▌</span>
+                  </p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded bg-white">
+                    <div className="pause-bar h-full bg-mod" />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
           <label className="block">
             <span className="sr-only">Your answer</span>
             <textarea
@@ -219,15 +255,15 @@ function QuestionScreen({
               onChange={(e) => set({ text: e.target.value })}
               rows={q.marks <= 1 ? 3 : Math.min(10, 2 + q.marks * 2)}
               maxLength={5000}
-              placeholder="Type your answer here"
+              placeholder={q.marks <= 1 ? 'Type your answer here' : `Type your answer here: aim for ${q.marks} separate points`}
               className="w-full rounded-xl bg-surface p-4 shadow-inner outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
               autoFocus
             />
           </label>
-          <Timer seconds={timerSeconds(q)} />
           <Button size="lg" className="w-full sm:w-auto" disabled={!d.text.trim()} onClick={() => set({ phase: 'tick' })}>
             I’m done
           </Button>
+          {!d.text.trim() && <p className="-mt-3 text-sm text-ink-soft">Type something first, even a guess. Guessing helps you remember.</p>}
 
           <div className="space-y-3 border-t border-line/10 pt-4">
             {steps.length > 0 && (
@@ -237,29 +273,12 @@ function QuestionScreen({
                 </Button>
                 <p className="mt-1 text-sm text-ink-soft">Try first. Hints are fine in practice; your result will show you used one.</p>
                 {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}
-                {pausing && (
-                  <div className="mt-3 rounded-xl bg-mod-tint p-3" role="status">
-                    <p>Picture the slide or clip where you saw this.<span className="cursor-blink ml-1 text-mod" aria-hidden="true">▌</span></p>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded bg-white">
-                      <div className="pause-bar h-full bg-mod" />
-                    </div>
-                  </div>
-                )}
-                {d.hints > 0 && (
-                  <ul className="mt-3 space-y-2" aria-live="polite">
-                    {steps.slice(0, d.hints).map((s, i) => (
-                      <li key={i} className="fade-up rounded-xl bg-surface p-3 ring-1 ring-mod-accent/40">
-                        <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
-                        <span className={s.label === 'First letters' ? 'font-mono tracking-widest' : 'font-semibold'}>{s.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             )}
             <Button variant="ghost" size="sm" onClick={() => set({ phase: 'model', shown: true })}>
               I’m stuck, show me
             </Button>
+            <Timer seconds={timerSeconds(q)} />
           </div>
         </>
       )}
@@ -269,7 +288,7 @@ function QuestionScreen({
           <p className="text-sm font-semibold text-ink-soft">Your answer {d.shown && '(you chose “I’m stuck”)'}</p>
           <p className="mt-1 whitespace-pre-wrap">
             {d.text.trim()
-              ? highlight(d.text, d.phase === 'tick' || d.phase === 'model' ? q.points.map((p) => p.text) : []).map((t, i) =>
+              ? highlight(d.text, d.phase === 'result' ? [] : q.points.map((p) => p.text)).map((t, i) =>
                   t.hit ? <mark key={i} className="spot">{t.text}</mark> : <span key={i}>{t.text}</span>,
                 )
               : <em className="text-ink-soft">No answer typed</em>}
@@ -280,9 +299,23 @@ function QuestionScreen({
       {(d.phase === 'tick' || d.phase === 'model') && (
         <section>
           <h2 className="text-lg font-bold">
-            {d.shown ? 'The marking points' : d.phase === 'tick' ? 'Step 1: tick each point you made' : 'Step 2: check with the model answer'}
+            {d.shown
+              ? 'The marking points'
+              : oneStep
+                ? q.points.length === 1
+                  ? 'Mark it: tick the point if you made it'
+                  : 'Mark it: tick each point you made'
+                : d.phase === 'tick'
+                  ? 'Step 1: tick each point you made'
+                  : 'Step 2: check with the model answer'}
           </h2>
-          {!d.shown && <p className="text-sm text-ink-soft">1 point = 1 mark; vague answers don’t earn it. Highlighted words are only a guide: you decide.</p>}
+          {!d.shown && (
+            <ul className="mt-1 space-y-0.5 text-sm text-ink-soft">
+              <li>✓ Tick it if your answer gives the same idea, even in different words.</li>
+              <li>✗ Don’t tick it for a matching word on its own, or an answer that is too vague.</li>
+              <li>Words from your answer are <mark className="spot">highlighted</mark> to help you look. You decide.</li>
+            </ul>
+          )}
           <ul className="mt-3 space-y-2">
             {q.points.map((p, i) => {
               const spots = spotted(p.text, d.text)
@@ -304,15 +337,14 @@ function QuestionScreen({
                       />
                     )}
                     <span className="flex-1">
-                      {/* Step 1 shows each point as the thing to look for; step 2 adds the full model answer below. */}
-                      <span className="block">{p.text}</span>
+                      <span className="block">
+                        {d.shown
+                          ? p.text
+                          : highlight(p.text, [d.text]).map((t, k) => (t.hit ? <mark key={k} className="spot">{t.text}</mark> : <span key={k}>{t.text}</span>))}
+                      </span>
                       <span className="text-sm text-ink-soft">
                         {p.marks} mark{p.marks === 1 ? '' : 's'}
-                        {spots.length > 0 && !d.shown && (
-                          <>
-                            {' '}· we spotted: <em>{spots.join(', ')}</em>
-                          </>
-                        )}
+                        {!d.shown && (spots.length > 0 ? <> · we spotted: <em>{spots.join(', ')}</em></> : ' · no matching words: check the idea carefully')}
                       </span>
                     </span>
                     {!d.shown && <span aria-hidden="true" className="text-xl">{d.ticks[i] ? '✓' : ''}</span>}
@@ -324,13 +356,17 @@ function QuestionScreen({
         </section>
       )}
 
-      {d.phase === 'model' && (
+      {(d.phase === 'model' || (canSave && q.accept.length > 0)) && (
         <Card className="fade-up border-l-8 border-mod">
-          <h2 className="text-lg font-bold">Model answer</h2>
-          <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+          {!oneStep && (
+            <>
+              <h2 className="text-lg font-bold">Model answer</h2>
+              <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+            </>
+          )}
           {q.accept.length > 0 && (
             <>
-              <h3 className="mt-3 font-semibold">Also accept</h3>
+              <h3 className={cx('font-semibold', !oneStep && 'mt-3')}>Also accept</h3>
               <ul className="list-disc pl-6">
                 {q.accept.map((a) => (
                   <li key={a}>{a}</li>
@@ -338,16 +374,16 @@ function QuestionScreen({
               </ul>
             </>
           )}
-          {!d.shown && <p className="mt-3 text-sm text-ink-soft">You can change your ticks now, once, before saving.</p>}
+          {!d.shown && !oneStep && <p className="mt-3 text-sm text-ink-soft">You can change your ticks now, once, before saving.</p>}
         </Card>
       )}
 
-      {d.phase === 'tick' && (
+      {d.phase === 'tick' && !oneStep && (
         <Button size="lg" className="w-full sm:w-auto" onClick={() => set({ phase: 'model' })}>
           Next: see the model answer
         </Button>
       )}
-      {d.phase === 'model' && (
+      {canSave && (
         <>
           {!d.shown && (
             <p className="text-lg font-bold">
@@ -363,16 +399,35 @@ function QuestionScreen({
 
       {d.phase === 'result' && (
         <div className="fade-up space-y-4">
-          {d.shown && (
-            <Card className="border-l-8 border-mod">
-              <h2 className="text-lg font-bold">Model answer</h2>
-              <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
-            </Card>
-          )}
-          <p className={cx('rounded-xl p-4 text-xl font-bold', d.shown ? 'bg-amber-50 text-amber-900' : 'bg-emerald-50 text-emerald-900')} role="status">
+          <p
+            className={cx(
+              'rounded-xl p-4 text-xl font-bold ring-1',
+              d.shown
+                ? 'bg-amber-50 text-amber-900 ring-amber-200'
+                : score === q.marks
+                  ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
+                  : 'bg-surface text-ink ring-line/15',
+            )}
+            role="status"
+          >
             {d.shown ? '📖 ' : score === q.marks ? '✓ ' : ''}
             {resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}
           </p>
+          {/* The model answer stays on screen: the moment after a miss is the best time to learn it. */}
+          {score < q.marks || d.shown ? (
+            <Card className="border-l-8 border-mod">
+              <h2 className="text-lg font-bold">Model answer</h2>
+              <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+              <p className="mt-3 text-sm text-ink-soft">
+                Tip: read it once, look away, and say it in your own words. Then press Next.
+              </p>
+            </Card>
+          ) : (
+            <details className="rounded-xl bg-surface p-3 ring-1 ring-line/10">
+              <summary className="cursor-pointer font-semibold">See the model answer</summary>
+              <p className="mt-2 whitespace-pre-wrap">{q.answer}</p>
+            </details>
+          )}
           <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus>
             Next question
           </Button>
@@ -438,6 +493,10 @@ function Summary({
   const best = all.reduce((b, x) => Math.max(b, x.score), 0)
   const shown = done.filter((a) => a.shown_answer)
   const withHints = done.filter((a) => a.hints_used > 0 && !a.shown_answer)
+  // Everything that lost marks, worst first: these are the ones to go over before the exam.
+  const review = done
+    .filter((a) => a.shown_answer || a.score < a.max_score)
+    .sort((x, y) => Number(y.shown_answer) - Number(x.shown_answer) || x.score / x.max_score - y.score / y.max_score)
   return (
     <div className="fade-up space-y-5">
       <h1 className="text-3xl font-extrabold">Part finished</h1>
@@ -451,19 +510,26 @@ function Summary({
           {all.length > 1 && ` · Best so far: ${best}/${r?.max ?? 0}`}
         </p>
       </Card>
-      {shown.length > 0 && (
+      {review.length > 0 ? (
         <section>
-          <h2 className="text-lg font-bold">Go over these: shown answers</h2>
+          <h2 className="text-lg font-bold">Go over these ({review.length})</h2>
+          <p className="text-sm text-ink-soft">Questions where you lost marks or chose “I’m stuck”. Read each model answer, then try the part again.</p>
           <ul className="mt-2 space-y-2">
-            {shown.map((a) => (
+            {review.map((a) => (
               <li key={a.question_id}>
-                <Link to={`/${module}/review/${a.question_id}`} className="block rounded-xl bg-surface p-3 ring-1 ring-line/15 hover:bg-mod-tint">
-                  {byId.get(a.question_id)?.q} <span className="text-sm font-semibold text-mod">Model answer →</span>
+                <Link to={`/${module}/review/${a.question_id}`} className="flex items-start justify-between gap-3 rounded-xl bg-surface p-3 ring-1 ring-line/15 hover:bg-mod-tint">
+                  <span>{byId.get(a.question_id)?.q}</span>
+                  <span className="shrink-0 text-right text-sm font-semibold text-mod">
+                    {a.shown_answer ? 'Shown answer' : `${a.score} / ${a.max_score}`}
+                    <span className="block font-normal">Model answer →</span>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
+      ) : (
+        r?.complete && <Alert kind="ok">Full marks on every question. Try the next lesson, or Mixed: all lessons.</Alert>
       )}
       {withHints.length > 0 && (
         <p className="text-ink-soft">

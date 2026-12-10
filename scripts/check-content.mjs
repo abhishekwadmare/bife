@@ -26,6 +26,23 @@ for (const mod of ['csh']) {
   for (const l of data.lessons)
     for (const id of [...l.A, ...l.B]) if (!seen.has(id)) errors.push(`${mod} lesson ${l.n}: lists unknown question ${id}`)
 
+  // Practice exams: real format (Section A 10 × 1 mark, Section B 2 × 10 marks), 30 marks, no question in two papers.
+  const byId = new Map(data.questions.map((q) => [q.id, q]))
+  const inPapers = new Set()
+  for (const p of data.papers ?? []) {
+    const at = `${mod} ${p.id}`
+    const ids = [...p.A, ...p.B.flat()]
+    for (const id of ids) {
+      if (!byId.has(id)) errors.push(`${at}: unknown question ${id}`)
+      if (inPapers.has(id)) errors.push(`${at}: ${id} is in more than one paper`)
+      inPapers.add(id)
+    }
+    if (p.A.length !== 10 || p.A.some((id) => byId.get(id)?.marks !== 1)) errors.push(`${at}: Section A needs 10 one-mark questions`)
+    if (p.B.length !== 2 || p.B.some((g) => g.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0) !== 10)) errors.push(`${at}: Section B needs 2 ten-mark questions`)
+    const max = ids.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0)
+    if (max !== p.max) errors.push(`${at}: max ${p.max} but questions add up to ${max}`)
+  }
+
   const hintFile = `src/content/hints_${mod}.json`
   if (!existsSync(hintFile)) {
     errors.push(`${mod}: no ${hintFile} (run npm run hints)`)

@@ -32,7 +32,9 @@ export async function answerQuestion(page: Page, text: string, tickFirst: boolea
   await typeAnswer(page, text)
   await page.getByRole('button', { name: 'I’m done' }).click()
   if (tickFirst) await page.locator('input[type=checkbox].accent-emerald-700').first().check()
-  await page.getByRole('button', { name: 'Next: see the model answer' }).click()
+  // 1-mark terms are marked in one step (the model answer is the point); others have step 2.
+  const next = page.getByRole('button', { name: 'Next: see the model answer' })
+  if (await next.isVisible()) await next.click()
   await page.getByRole('button', { name: 'Save my result' }).click()
   await page.getByRole('button', { name: 'Next question' }).click()
 }
