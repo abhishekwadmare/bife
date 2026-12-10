@@ -553,6 +553,7 @@ function Summary({
   const review = done
     .filter((a) => a.shown_answer || a.score < a.max_score)
     .sort((x, y) => Number(y.shown_answer) - Number(x.shown_answer) || x.score / x.max_score - y.score / y.max_score)
+  const right = done.filter((a) => !a.shown_answer && a.score >= a.max_score)
   return (
     <div className="fade-up space-y-5">
       <h1 className="text-3xl font-extrabold">Part finished</h1>
@@ -569,23 +570,29 @@ function Summary({
       {review.length > 0 ? (
         <section>
           <h2 className="text-lg font-bold">Go over these ({review.length})</h2>
-          <p className="text-sm text-ink-soft">Questions where you lost marks or chose “I’m stuck”. Read each model answer, then try the part again.</p>
+          <p className="text-sm text-ink-soft">Questions where you lost marks or chose “I’m stuck”. Tap one to see your answer and the model answer.</p>
           <ul className="mt-2 space-y-2">
             {review.map((a) => (
               <li key={a.question_id}>
-                <Link to={`/${module}/review/${a.question_id}`} className="flex items-start justify-between gap-3 rounded-xl bg-surface p-3 ring-1 ring-line/15 hover:bg-mod-tint">
-                  <span>{byId.get(a.question_id)?.q}</span>
-                  <span className="shrink-0 text-right text-sm font-semibold text-mod">
-                    {a.shown_answer ? 'Shown answer' : `${a.score} / ${a.max_score}`}
-                    <span className="block font-normal">Model answer →</span>
-                  </span>
-                </Link>
+                <AnswerCard a={a} q={byId.get(a.question_id)} />
               </li>
             ))}
           </ul>
         </section>
       ) : (
         r?.complete && <Alert kind="ok">Full marks on every question. Try the next lesson, or Mixed: all lessons.</Alert>
+      )}
+      {right.length > 0 && review.length > 0 && (
+        <details className="rounded-xl bg-surface p-3 ring-1 ring-line/10">
+          <summary className="flex min-h-10 cursor-pointer items-center font-semibold">Questions you got right ({right.length})</summary>
+          <ul className="mt-2 space-y-2">
+            {right.map((a) => (
+              <li key={a.question_id}>
+                <AnswerCard a={a} q={byId.get(a.question_id)} />
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       {withHints.length > 0 && (
         <p className="text-ink-soft">
@@ -601,5 +608,34 @@ function Summary({
         </Button>
       </div>
     </div>
+  )
+}
+
+/** One question on the end-of-part list: tap to open your answer and the model answer, right here. */
+function AnswerCard({ a, q }: { a: Attempt; q: Question | undefined }) {
+  if (!q) return null
+  return (
+    <details className="group rounded-xl bg-surface ring-1 ring-line/15 open:ring-mod-accent">
+      <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-3 p-3 hover:bg-mod-tint">
+        <span>{q.q}</span>
+        <span className="shrink-0 text-right text-sm font-semibold text-mod">
+          {a.shown_answer ? 'Shown answer' : `${a.score} / ${a.max_score}`}
+          <span className="block font-normal">
+            <span className="group-open:hidden">Model answer ▾</span>
+            <span className="hidden group-open:inline">Hide ▴</span>
+          </span>
+        </span>
+      </summary>
+      <div className="space-y-3 border-t border-line/10 p-3">
+        <div>
+          <p className="text-sm font-semibold text-ink-soft">Your answer</p>
+          <p className="whitespace-pre-wrap">{a.answer?.trim() ? a.answer : <em className="text-ink-soft">No answer typed</em>}</p>
+        </div>
+        <div className="rounded-lg border-l-4 border-mod bg-page p-3">
+          <p className="text-sm font-semibold text-ink-soft">Model answer</p>
+          <p className="whitespace-pre-wrap">{q.answer}</p>
+        </div>
+      </div>
+    </details>
   )
 }
