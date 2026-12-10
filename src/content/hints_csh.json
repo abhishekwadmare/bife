@@ -1,8 +1,8 @@
 {
  "module": "csh",
- "approved": false,
- "approvedBy": null,
- "approvedOn": null,
+ "approved": true,
+ "approvedBy": "Claude (hand review of all 177, at Abhishek Wadmare's request)",
+ "approvedOn": "2026-12-10",
  "hints": {
   "csh.1.A1": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
@@ -13,168 +13,168 @@
    "firstLetters": "G_______ P_________ U___"
   },
   "csh.1.A3": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "S_______ s_____"
+   "nudge": "It is a kind of program, but it is not kept on the disk.",
+   "firstLetters": "S_______ s_____ on a h_______ c___"
   },
   "csh.1.A4": {
-   "nudge": "Picture the slide or clip in “Computer Basics & Components” where this came up.",
-   "firstLetters": "A_ e________ s___"
+   "nudge": "Sound cards are add-on cards. What kind of slot takes add-on cards?",
+   "firstLetters": "an e________ s___ (P___)"
   },
   "csh.1.A5": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "I_ c_______ A_ m____ …"
+   "nudge": "Think about what comes out of the wall socket, and what the parts inside need.",
+   "firstLetters": "c_______ A_ m____ to l__-v______ D_"
   },
   "csh.1.A6": {
-   "nudge": "Picture the slide or clip in “Computer Basics & Components” where this came up.",
-   "firstLetters": "A__ o__"
+   "nudge": "Think of the yellow, red and orange wires coming out of the PSU.",
+   "firstLetters": "+1_ V (or +_ V, +_._ V)"
   },
   "csh.1.A7": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ m___ c______ b____ …"
+   "nudge": "Everything inside the case plugs into this one thing.",
+   "firstLetters": "the m___ c______ b____"
   },
   "csh.1.A8": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
-   "firstLetters": "T__ 2_-___ A__ p____ …"
+   "nudge": "It is the widest plug from the PSU. Count its pins.",
+   "firstLetters": "2_-p__ A__"
   },
   "csh.1.A9": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ s_______ s___, s____ …"
+   "nudge": "Think about why any ATX motherboard fits any ATX case.",
+   "firstLetters": "s_______ s___, s____ and l_____"
   },
   "csh.1.A10": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
    "firstLetters": "A_______ T_________ e_______"
   },
   "csh.1.A11": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A d_____ c________ t_ …"
+   "nudge": "Think of the things you plug into the back of the PC.",
+   "firstLetters": "a d_____ c________ from o______"
   },
   "csh.1.A12": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
    "firstLetters": "N______ I________ C___"
   },
   "csh.1.A13": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
-   "firstLetters": "H_______ i_ t__ p_______ …"
+   "nudge": "One you can pick up and hold; the other you install.",
+   "firstLetters": "H_______ = p_______ p____; s_______ = p_______"
   },
   "csh.1.A14": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
-   "firstLetters": "A d____ t___ u___ …"
+   "nudge": "Think about how a DVD player reads the shiny side of a disc.",
+   "firstLetters": "uses a l____ to read d____"
   },
   "csh.1.A15": {
-   "nudge": "Picture the slide or clip in “Computer Basics & Components” where this came up.",
+   "nudge": "It is the older video plug, not HDMI.",
    "firstLetters": "V__"
   },
   "csh.1.S1": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
+   "nudge": "Follow one key press from your finger to the screen, and then to a saved file.",
    "keywords": [
-    "Input keyboard mouse",
-    "Processing CPU",
-    "Output monitor printer",
-    "Storage SSD hard"
+    "keys and mouse",
+    "the CPU's job",
+    "screen or printer",
+    "kept for later"
    ]
   },
   "csh.1.S2": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
+   "nudge": "Think about what the CPU works from right now, and what holds your files overnight.",
    "keywords": [
-    "directly CPU mostly",
-    "keeps data long-term"
+    "RAM, volatile",
+    "SSD, long-term"
    ]
   },
   "csh.1.S3": {
-   "nudge": "Say what it does, and why the computer needs it.",
+   "nudge": "Think of a traffic controller on the board.",
    "keywords": [
-    "set chips controls",
-    "decides board’s features"
+    "controls data flow",
+    "decides supported CPUs"
    ]
   },
   "csh.1.S4": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Picture the bundle of cables coming out of the PSU and follow each one.",
    "keywords": [
-    "24-pin ATX",
-    "4/8-pin EPS (CPU)",
-    "SATA power"
+    "widest plug → motherboard",
+    "4/8-pin → processor",
+    "flat plug → drives"
    ]
   },
   "csh.1.S5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about light bouncing off the bottom of a disc.",
    "keywords": [
-    "laser shines spinning",
-    "CD DVD Blu-ray"
+    "laser and reflections",
+    "CD, DVD, …"
    ]
   },
   "csh.1.S6": {
-   "nudge": "Think back to the lesson. Which slide or clip covered this?",
+   "nudge": "Think of the add-ons you could fit inside a PC, and what each one gives you.",
    "keywords": [
-    "creates improves picture",
-    "Sound card"
+    "graphics → picture",
+    "sound or network"
    ]
   },
   "csh.1.S7": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about new kit you have seen in the news or in shops this year.",
    "keywords": [
-    "powerful computers touch",
-    "AI PCs NPU"
+    "fast storage (NVMe)",
+    "AI PCs, Wi-Fi 7"
    ]
   },
   "csh.1.S8": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about old versus new plugs, and whether sound goes along the cable.",
    "keywords": [
-    "digital carries video",
-    "older analogue carries"
+    "digital, video + audio",
+    "analogue, video only"
    ]
   },
   "csh.1.B1a": {
-   "nudge": "Take the terms one at a time. For each one, say what it is and what it does.",
+   "nudge": "Take the terms one at a time: what each one is, with an example.",
    "keywords": [
-    "software stored hardware",
-    "external device connected",
-    "motherboard adding cards",
-    "standard size shape"
+    "software on a chip",
+    "plugged in outside",
+    "slot for cards",
+    "standard size (ATX)"
    ]
   },
   "csh.1.B1b": {
-   "nudge": "Say what it does, and why the computer needs it.",
+   "nudge": "Think about what comes out of the wall socket, then follow the cables out.",
    "keywords": [
-    "Converts AC mains",
-    "e.g. 24-pin ATX",
-    "e.g. SATA power"
+    "AC in, DC out",
+    "24-pin → motherboard",
+    "SATA → drives"
    ]
   },
   "csh.1.B1c": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Picture a motherboard from above and go round it.",
    "keywords": [
-    "CPU socket",
-    "Chipset"
+    "socket → processor",
+    "chipset → data flow"
    ]
   },
   "csh.1.B2a": {
-   "nudge": "Say what it does, and why the computer needs it.",
+   "nudge": "Follow one key press from your finger to the screen, and then to a saved file.",
    "keywords": [
-    "Input",
-    "Processing",
-    "Output",
-    "Storage"
+    "in: keyboard",
+    "worked on: CPU",
+    "out: monitor",
+    "kept: SSD"
    ]
   },
   "csh.1.B2b": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Which one can you hold, which one do you install, and which one is there before you install anything?",
    "keywords": [
-    "physical computer",
-    "programs instructions run",
-    "built chip BIOS"
+    "physical parts",
+    "programs, e.g. Windows",
+    "on a chip, e.g. BIOS"
    ]
   },
   "csh.1.B2c": {
-   "nudge": "Picture the slide or clip in “Computer Basics & Components” where this came up.",
+   "nudge": "Watch a 3D printer in your mind. Then think: what could the fourth D be?",
    "keywords": [
-    "builds solid object",
-    "3D-printed objects smart",
-    "prototypes replacement medical"
+    "layer by layer",
+    "changes shape over time",
+    "prototypes or parts"
    ]
   },
   "csh.2.A5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ C__ h__ f___ …"
+   "nudge": "Think about what 'quad' means, and what a core does.",
+   "firstLetters": "f___ c____ in one c___"
   },
   "csh.2.A1": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
@@ -185,204 +185,204 @@
    "firstLetters": "A_________ L____ U___"
   },
   "csh.2.A3": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "I_ c______ o__ a_________"
+   "nudge": "Its name tells you its two jobs.",
+   "firstLetters": "a_________ and l____"
   },
   "csh.2.A4": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "I_ f______ a__ d______ …"
+   "nudge": "Think of the conductor of an orchestra, or a manager.",
+   "firstLetters": "f______ and d______ i___________"
   },
   "csh.2.A6": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A s____ p___ o_ …"
+   "nudge": "Big programs are broken into smaller pieces. What are the pieces for?",
+   "firstLetters": "a s____ p___ of a t___"
   },
   "csh.2.A7": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A v___ s____, v___ …"
+   "nudge": "Think of the tiniest, quickest scratch space the processor has.",
+   "firstLetters": "v___ s____, f___ s______ in the C__"
   },
   "csh.2.A8": {
-   "nudge": "Picture the slide or clip in “The CPU” where this came up.",
-   "firstLetters": "T__ m_____ a______ o_ …"
+   "nudge": "Its job is to remember where to look after this step.",
+   "firstLetters": "the a______ of the n___ i__________"
   },
   "csh.2.A9": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A s____ a_____ o_ …"
+   "nudge": "Think about keeping things you use a lot close at hand.",
+   "firstLetters": "s____, f___ m_____ in the C__"
   },
   "csh.2.A10": {
-   "nudge": "Picture the slide or clip in “The CPU” where this came up.",
-   "firstLetters": "G________"
+   "nudge": "Think about the number on a CPU box, like 3.6 something.",
+   "firstLetters": "G________ (G__)"
   },
   "csh.2.A11": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "R______ a C__"
+   "nudge": "Think about pushing a CPU past what the box says.",
+   "firstLetters": "r______ it f_____ than its r____ s____"
   },
   "csh.2.A12": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ n_____ t___ t__ …"
+   "nudge": "Think about how a 100 MHz bus can give a 4 GHz processor.",
+   "firstLetters": "the n_____ the b___ c____ is m_________ by"
   },
   "csh.2.A13": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "I_ f____ t__ t___ …"
+   "nudge": "Look closely at where the cooler sits on the processor. Is the contact perfect?",
+   "firstLetters": "f____ g___ so h___ m____ to the h_______"
   },
   "csh.2.A14": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
    "firstLetters": "T______ D_____ P____"
   },
   "csh.2.A15": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ c________ o_ t__ …"
+   "nudge": "Where does the processor sit when you fit it?",
+   "firstLetters": "the c________ on the m__________ that h____ the C__"
   },
   "csh.2.S1": {
-   "nudge": "Think back to the lesson. Which slide or clip covered this?",
+   "nudge": "Three stages, in order: get it, understand it, do it.",
    "keywords": [
-    "next instruction copied",
-    "Control Unit works",
-    "instruction carried out"
+    "copied from RAM",
+    "CU works it out",
+    "carried out (ALU)"
    ]
   },
   "csh.2.S2": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "One is about where; the other is about what.",
    "keywords": [
-    "Memory Address Register",
-    "Memory Data Register"
+    "address to use",
+    "data just read"
    ]
   },
   "csh.2.S3": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Multiply the two numbers, then turn MHz into GHz.",
    "keywords": [
-    "× = 4",
-    "= GHz"
+    "100 × 42",
+    "÷ 1,000 for GHz"
    ]
   },
   "csh.2.S4": {
-   "nudge": "Think about what the newer option lets you do that the older one could not.",
+   "nudge": "Think about what you gain, and what the extra speed costs you.",
    "keywords": [
-    "performance faster processing",
-    "heat instability crashes"
+    "faster, no new parts",
+    "more heat, crashes"
    ]
   },
   "csh.2.S5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about a team doing a job instead of one person.",
    "keywords": [
-    "cores work tasks",
-    "multitasking programs threads"
+    "tasks at once",
+    "multitasking faster"
    ]
   },
   "csh.2.S6": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Compare them on size, speed and who shares them.",
    "keywords": [
-    "smallest fastest inside",
-    "larger little slower",
-    "largest slowest shared"
+    "smallest, fastest",
+    "larger, per core",
+    "largest, shared"
    ]
   },
   "csh.2.S7": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Think about what is printed on a CPU's spec sheet.",
    "keywords": [
-    "Clock speed",
-    "Number cores threads",
-    "Cache size"
+    "speed in GHz",
+    "how many cores",
+    "cache size"
    ]
   },
   "csh.2.S8": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about the size of each chunk, and the memory limit.",
    "keywords": [
-    "64-bit CPU handles",
-    "32-bit system 4"
+    "bits at a time",
+    "4 GB limit"
    ]
   },
   "csh.2.B1a": {
-   "nudge": "Take the terms one at a time. For each one, say what it is and what it does.",
+   "nudge": "Take the terms one at a time: say what each one is.",
    "keywords": [
-    "processing cores CPU",
-    "small task run",
-    "small fast memory",
-    "number cycles per"
+    "four cores, one chip",
+    "part of a task",
+    "fast memory in CPU",
+    "cycles per second"
    ]
   },
   "csh.2.B1b": {
-   "nudge": "Take the terms one at a time. For each one, say what it is and what it does.",
+   "nudge": "Take the parts one at a time: what job does each do?",
    "keywords": [
-    "performs arithmetic logic",
-    "fetches decodes instructions",
+    "maths and logic",
+    "fetch, decode, control",
     "tiny fast storage"
    ]
   },
   "csh.2.B1c": {
-   "nudge": "Think about what the newer option lets you do that the older one could not.",
+   "nudge": "Think about pushing the processor past what the box says, then the gain and the danger.",
    "keywords": [
-    "Running CPU faster",
-    "better performance extra",
-    "overheating instability reduced"
+    "faster than rated",
+    "more performance, free",
+    "heat, crashes, warranty"
    ]
   },
   "csh.2.B2a": {
-   "nudge": "Think back to the lesson. Which slide or clip covered this?",
+   "nudge": "Go round the cycle in order and name the register used at each step.",
    "keywords": [
-    "PC holds address",
-    "instruction address fetched",
-    "CU decodes instruction",
-    "instruction executed ALU"
+    "PC → MAR",
+    "RAM → MDR → CIR",
+    "CU decodes",
+    "ALU executes"
    ]
   },
   "csh.2.B2b": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Multiply, turn MHz into GHz, then say what one cycle is.",
    "keywords": [
-    "× = 3",
-    "= GHz",
-    "completes billion cycles"
+    "100 × 36",
+    "÷ 1,000 for GHz",
+    "billion cycles a second"
    ]
   },
   "csh.2.B2c": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about what happens to a chip that gets very hot, then look at what sits on top of it.",
    "keywords": [
-    "produces lot heat",
-    "heatsink fan thermal"
+    "slows or damaged",
+    "heatsink, fan, paste"
    ]
   },
   "csh.3.A1": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "A c_____"
+   "nudge": "Look at the thin lines printed all over a motherboard.",
+   "firstLetters": "a c_____ l___ that c______ s______"
   },
   "csh.3.A3": {
-   "nudge": "Picture the slide or clip in “Buses & the Motherboard” where this came up.",
-   "firstLetters": "T__ b__ w____ O_ …"
+   "nudge": "Think of a road: how many lanes, and how fast the traffic goes.",
+   "firstLetters": "bus w____ or bus s____"
   },
   "csh.3.A2": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A s__ o_ w____/_____ …"
+   "nudge": "Think of a shared road that every part uses to send things to each other.",
+   "firstLetters": "a set of w____ that c______ d___"
   },
   "csh.3.A4": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "F____-____ B__"
+   "nudge": "Think about the link between the processor and the RAM on older boards.",
+   "firstLetters": "F____-S___ B__ (C__ to n__________)"
   },
   "csh.3.A5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ b__ t___ c_______ …"
+   "nudge": "This bus stays inside the processor package.",
+   "firstLetters": "c_______ the C__ to its L_ c____"
   },
   "csh.3.A6": {
-   "nudge": "Picture the slide or clip in “Buses & the Motherboard” where this came up.",
-   "firstLetters": "T__ m_____ a______"
+   "nudge": "It says where to look, not what is there.",
+   "firstLetters": "the m_____ a______"
   },
   "csh.3.A7": {
-   "nudge": "Picture the slide or clip in “Buses & the Motherboard” where this came up.",
-   "firstLetters": "T__ d___ b__"
+   "nudge": "Which one needs to go both ways: reading AND writing?",
+   "firstLetters": "the d___ b__"
   },
   "csh.3.A8": {
-   "nudge": "Picture the slide or clip in “Buses & the Motherboard” where this came up.",
-   "firstLetters": "C______ s______,"
+   "nudge": "Think about the orders the processor gives to memory and devices.",
+   "firstLetters": "c______ s______ (r___, w____)"
   },
   "csh.3.A9": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ n_____ o_ b___ …"
+   "nudge": "Think about how many lanes a road has.",
+   "firstLetters": "the n_____ of b___ sent at o___"
   },
   "csh.3.A10": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "I_ s____ r______ p_____ …"
+   "nudge": "Think about a drummer keeping a band in time.",
+   "firstLetters": "sends r______ p_____ to s__________"
   },
   "csh.3.A11": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ a_____ o_ d___ …"
+   "nudge": "Think about how much water a pipe can carry.",
+   "firstLetters": "a_____ of d___ per s_____"
   },
   "csh.3.A12": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
@@ -397,117 +397,117 @@
    "firstLetters": "S_____ A__"
   },
   "csh.3.A15": {
-   "nudge": "Say what it does, and why the computer needs it.",
-   "firstLetters": "I_ c________ t__ C__"
+   "nudge": "Think about the top half of an old board, near the processor.",
+   "firstLetters": "c________ the C__ to R__ and g_______"
   },
   "csh.3.A16": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
-   "firstLetters": "T__ b__ f________ i_ …"
+   "nudge": "One number is on the board; the other is that number times something.",
+   "firstLetters": "b___ c____ × m_________ = C__ s____"
   },
   "csh.3.S1": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Think about what a processor sends to fetch something: where, what, and when.",
    "keywords": [
-    "Data bus",
-    "Address bus",
-    "Control bus"
+    "two-way, the data",
+    "one-way, locations",
+    "read, write, clock"
    ]
   },
   "csh.3.S2": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Change the bus width into 8-bit chunks first, then multiply.",
    "keywords": [
-    "bits = 8",
-    "8 × 000"
+    "64 ÷ 8",
+    "8 × 200 million"
    ]
   },
   "csh.3.S3": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
+   "nudge": "Think of one lane versus many lanes side by side.",
    "keywords": [
-    "several bits sent",
-    "USB SATA PCIe"
+    "one vs many at once",
+    "USB, SATA, PCIe"
    ]
   },
   "csh.3.S4": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "What does the little x-figure count?",
    "keywords": [
-    "= 1 lane",
-    "sound network card"
+    "number of lanes",
+    "x16 → graphics"
    ]
   },
   "csh.3.S5": {
-   "nudge": "Picture the slide or clip in “Buses & the Motherboard” where this came up.",
+   "nudge": "Think about the top and bottom halves of an old motherboard.",
    "keywords": [
-    "connected CPU fast",
-    "handled slower O"
+    "north: RAM, graphics",
+    "south: USB, SATA"
    ]
   },
   "csh.3.S6": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about how electricity can mean 1 or 0.",
    "keywords": [
-    "As a voltage",
-    "receiving device checks"
+    "high = 1, low = 0",
+    "checked each tick"
    ]
   },
   "csh.3.S7": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Each extra line doubles the number of places you can reach.",
    "keywords": [
-    "2²⁴",
-    "= 16 777"
+    "2 to the 24",
+    "about 16 million"
    ]
   },
   "csh.3.S8": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
+   "nudge": "Think about what is at the heart of the system versus what you plug in.",
    "keywords": [
-    "connect CPU memory",
-    "connect cards external"
+    "CPU to memory (FSB)",
+    "cards, devices (USB)"
    ]
   },
   "csh.3.B1a": {
-   "nudge": "Say what it does, and why the computer needs it.",
+   "nudge": "Look at the thin printed lines first, then take each bus in turn.",
    "keywords": [
-    "copper line board",
-    "carries two-way",
-    "carries memory addresses",
-    "carries signals read"
+    "copper line, signals",
+    "data, two-way",
+    "addresses, from CPU",
+    "read, write, clock"
    ]
   },
   "csh.3.B1b": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Front and back of the processor: what does each link to?",
    "keywords": [
-    "connects CPU northbridge",
-    "connects CPU L2",
-    "data CPU RAM"
+    "CPU to northbridge",
+    "CPU to L2 cache",
+    "bottleneck"
    ]
   },
   "csh.3.B1c": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Think about a road: how wide and how fast? Then divide by 8 and multiply.",
    "keywords": [
-    "width speed clock",
-    "bits = 4",
-    "= 400 000"
+    "width and speed",
+    "32 ÷ 8 = 4",
+    "4 × 100 million"
    ]
   },
   "csh.3.B2a": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Picture the long sockets on the board. What goes in them, and what improves with each new release?",
    "keywords": [
-    "modern expansion bus",
-    "graphics cards NVMe",
+    "expansion slot",
+    "graphics, NVMe",
     "serial data path",
-    "new version 3.0"
+    "speed doubles"
    ]
   },
   "csh.3.B2b": {
-   "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
+   "nudge": "Each letter stands for one word. Then think why nearly every gadget uses it.",
    "keywords": [
-    "Universal Serial Bus",
-    "plug play hot-swappable"
+    "U________ S_____ B__",
+    "plug and play, power"
    ]
   },
   "csh.3.B2c": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think of a drummer keeping time, then how a 100 MHz beat can drive a 3.6 GHz processor.",
    "keywords": [
-    "sends regular pulses",
-    "runs base speed",
-    "multiplies base multiplier"
+    "regular pulses",
+    "bus = base clock",
+    "× multiplier"
    ]
   },
   "csh.4.A1": {
@@ -519,16 +519,16 @@
    "firstLetters": "S____ O______ D___ I_____ …"
   },
   "csh.4.A3": {
-   "nudge": "Picture the slide or clip in “Memory, Storage & Binary” where this came up.",
+   "nudge": "One type leaks its charge and has to be topped up.",
    "firstLetters": "D___"
   },
   "csh.4.A5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "M_____ t___ l____ i__ …"
+   "nudge": "Think about what happens to RAM when you pull the plug.",
+   "firstLetters": "l____ its c_______ when p____ is off"
   },
   "csh.4.A6": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A g____ o_ 8 …"
+   "nudge": "Think about how much space one letter on screen needs.",
+   "firstLetters": "a g____ of 8 b___"
   },
   "csh.4.A10": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
@@ -536,48 +536,48 @@
   },
   "csh.4.A11": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
-   "firstLetters": "E___________"
+   "firstLetters": "E___________ E_______ P___________ R___ O___ M_____"
   },
   "csh.4.A14": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A l_______ w____ d___ …"
+   "nudge": "Think about a video that loads a bit ahead before it plays.",
+   "firstLetters": "t________ s______ for d___ being m____"
   },
   "csh.4.S1": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about what is inside each one, and what that means for speed, price and noise.",
    "keywords": [
-    "moving platters arm",
-    "faster cheaper per"
+    "moving parts or not",
+    "speed or price"
    ]
   },
   "csh.4.S2": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about the two ways an SSD connects: one with leads, one that screws flat onto the board.",
    "keywords": [
-    "SATA",
-    "M.2 NVMe"
+    "2.5-inch, cables",
+    "small stick, PCIe"
    ]
   },
   "csh.4.S3": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "Take the three in turn: say what each one does.",
    "keywords": [
-    "small low-profile RAM",
-    "chip stores BIOS",
-    "re-writable non-volatile flash"
+    "small laptop RAM",
+    "keeps BIOS settings",
+    "flash, non-volatile"
    ]
   },
   "csh.4.S7": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about which one needs topping up, which is quicker, and where each is used.",
    "keywords": [
-    "must constantly refreshed",
-    "faster expensive main"
+    "refresh or not",
+    "faster, dearer, cache"
    ]
   },
   "csh.4.A4": {
-   "nudge": "Picture the slide or clip in “Memory, Storage & Binary” where this came up.",
+   "nudge": "Cache must be very fast. Which type is the faster one?",
    "firstLetters": "S___"
   },
   "csh.4.A7": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A b_____ d____"
+   "nudge": "It is the smallest piece of data a computer has.",
+   "firstLetters": "a b_____ d____ (0 or 1)"
   },
   "csh.4.A8": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
@@ -588,110 +588,110 @@
    "firstLetters": "R___ O___ M_____"
   },
   "csh.4.A12": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
-   "firstLetters": "1_"
+   "nudge": "Write 8 4 2 1 above the digits and add the ones under a 1.",
+   "firstLetters": "1_ (8 + _)"
   },
   "csh.4.A13": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
-   "firstLetters": "1,___ b____"
+   "nudge": "It is not quite 1,000. Think powers of 2.",
+   "firstLetters": "1,0__ bytes"
   },
   "csh.4.A15": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
    "firstLetters": "N__-________ M_____ E______"
   },
   "csh.4.A16": {
-   "nudge": "Think about what would go wrong if this did not happen.",
-   "firstLetters": "B______ t____ e_________ s_______"
+   "nudge": "Think about a light switch: how many positions does it have?",
+   "firstLetters": "t__________ have t__ s_____"
   },
   "csh.4.A17": {
-   "nudge": "Picture the slide or clip in “Memory, Storage & Binary” where this came up.",
+   "nudge": "His computer is known by three letters, after him and his student.",
    "firstLetters": "J___ A________"
   },
   "csh.4.S4": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Write 128 64 32 16 8 4 2 1 above the digits, then add.",
    "keywords": [
-    "128 + 64",
-    "= 202"
+    "128 + 64 + …",
+    "total = 2__"
    ]
   },
   "csh.4.S5": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Use the 128 64 32 16 8 4 2 1 table: take the biggest value that fits, then the next.",
    "keywords": [
-    "= 64 +",
-    "= 01100100"
+    "64 + 32 + 4",
+    "8 digits: 0110…"
    ]
   },
   "csh.4.S6": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Each extra wire doubles how many places you can reach.",
    "keywords": [
-    "line carries bit",
-    "=",
-    "2³² = 4"
+    "one bit per line",
+    "more lines, more memory",
+    "2 to the 32"
    ]
   },
   "csh.4.S8": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Take each term in turn: where it lives and why it is useful.",
    "keywords": [
-    "disk extra RAM",
-    "temporary storage data"
+    "disk used as RAM",
+    "temporary holding area"
    ]
   },
   "csh.4.S9": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Picture the inside of an open hard drive, like a record player.",
    "keywords": [
-    "Platters",
-    "Read/write head",
-    "Actuator arm"
+    "spinning disks",
+    "read/write head",
+    "arm that swings"
    ]
   },
   "csh.4.B2a": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about what is inside each drive, then the two ways an SSD connects.",
    "keywords": [
-    "1 HDD moving",
-    "2 SSD faster",
-    "SATA",
-    "M.2 NVMe PCIe"
+    "moving parts",
+    "speed or price",
+    "cable connection",
+    "M.2 slot"
    ]
   },
   "csh.4.B2b": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "Think about desktop versus laptop, then look at where the gap is on the gold edge.",
    "keywords": [
-    "full-size RAM module",
-    "smaller RAM module",
-    "notch key different"
+    "desktop size",
+    "laptop size",
+    "notch moved"
    ]
   },
   "csh.4.B2c": {
-   "nudge": "Think about how the two are different: how they work, how fast they are, or what they cost.",
+   "nudge": "Think about which one forgets when the power goes, and which keeps the start-up program.",
    "keywords": [
-    "volatile read write",
-    "non-volatile mostly read-only",
-    "stores BIOS settings"
+    "volatile, read/write",
+    "non-volatile, firmware",
+    "date, time, boot order"
    ]
   },
   "csh.4.B1a": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Take each term in turn, from smallest to biggest, then think about a light switch.",
    "keywords": [
-    "single digit 0",
-    "8 bits enough",
-    "1 024 bytes",
-    "transistors switches states"
+    "0 or 1",
+    "8 bits",
+    "1,024 bytes",
+    "on/off transistors"
    ]
   },
   "csh.4.B1b": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Use the 128 64 32 16 8 4 2 1 table both ways.",
    "keywords": [
-    "64 + 32",
-    "= 32 +",
-    "= 00100101"
+    "64 + 32 + …",
+    "37 = 32 + …",
+    "8 digits"
    ]
   },
   "csh.4.B1c": {
-   "nudge": "Write your working out one step at a time, starting from the place values.",
+   "nudge": "Each extra wire doubles how many places you can reach.",
    "keywords": [
-    "line 1 bit",
-    "2¹⁶",
-    "= 65 536"
+    "1 bit per line",
+    "2 to the 16",
+    "about 65 thousand"
    ]
   },
   "csh.5.A1": {
@@ -707,325 +707,325 @@
    "firstLetters": "P____-__ S___-____"
   },
   "csh.5.A4": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "S_______ t__ c_______ f___ …"
+   "nudge": "Think about a PC that was totally switched off. How do you get it going?",
+   "firstLetters": "s_______ from c_________ o__"
   },
   "csh.5.A5": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
-   "firstLetters": "R_________ t__ c_______ w____ …"
+   "nudge": "Think about the Windows menu option that does not cut the electricity.",
+   "firstLetters": "r_________ while still p______ o_"
   },
   "csh.5.S1": {
    "nudge": "Think about what the newer option lets you do that the older one could not.",
    "keywords": [
-    "user-friendly graphical interface",
-    "Supports boot drives"
+    "graphics and mouse",
+    "big drives, Secure Boot"
    ]
   },
   "csh.5.S2": {
-   "nudge": "Say what it does, and why the computer needs it.",
+   "nudge": "Think about checks that run before anything else starts.",
    "keywords": [
-    "runs series tests",
-    "RAM CPU video"
+    "tests at start-up",
+    "RAM, CPU, video"
    ]
   },
   "csh.5.S3": {
-   "nudge": "Take the terms one at a time. For each one, say what it is and what it does.",
+   "nudge": "Take each in turn: does the electricity go all the way off?",
    "keywords": [
-    "powering computer fully",
-    "restarting computer without"
+    "fully off then on",
+    "restart, stays on"
    ]
   },
   "csh.5.A6": {
-   "nudge": "Picture the slide or clip in “Boot to Shutdown” where this came up.",
-   "firstLetters": "F___ \"b____________\""
+   "nudge": "Think of an old saying about people lifting themselves by their own boots.",
+   "firstLetters": "b____________"
   },
   "csh.5.A7": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
-   "firstLetters": "A__ o__"
+   "nudge": "Which parts must work before anything else can start?",
+   "firstLetters": "R__ (or C__, v____ c___)"
   },
   "csh.5.A8": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "A p______ o_ b____ …"
+   "nudge": "Think about how a PC tells you something is wrong before the screen works.",
+   "firstLetters": "a p______ of b____ that r______ an e____"
   },
   "csh.5.A9": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
-   "firstLetters": "T__ l___ o_ d______"
+   "nudge": "Think about which drive the PC tries first, second and third.",
+   "firstLetters": "the l___ of d______ the BIOS c_____"
   },
   "csh.5.A10": {
-   "nudge": "Picture the slide or clip in “Boot to Shutdown” where this came up.",
-   "firstLetters": "T__ C___ b______"
+   "nudge": "It is small, round and silver, like a watch's.",
+   "firstLetters": "the C___ b______"
   },
   "csh.5.A11": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about the very beginning of a disk.",
    "firstLetters": "M_____ B___ R_____"
   },
   "csh.5.A12": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ p________ m_____ a_ …"
+   "nudge": "A drive can have several partitions. Which one does the computer start from?",
+   "firstLetters": "the p________ m_____ as b_______"
   },
   "csh.5.A13": {
    "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
    "firstLetters": "G___ P________ T____"
   },
   "csh.5.A14": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
-   "firstLetters": "A s_____ f___ t__ …"
+   "nudge": "Think about how the PSU says 'I'm ready' to the board.",
+   "firstLetters": "a s_____ from the P__: v_______ are s_____"
   },
   "csh.5.A15": {
-   "nudge": "Picture the slide or clip in “Boot to Shutdown” where this came up.",
-   "firstLetters": "D_____"
+   "nudge": "Look at the start-up screen: it usually tells you which key to press.",
+   "firstLetters": "D_____ or F_"
   },
   "csh.5.S4": {
    "nudge": "Go in order: what happens first, then next, then last?",
    "keywords": [
-    "PSU sends Good",
-    "BIOS runs POST",
-    "BIOS reads CMOS",
-    "MBR loader read"
+    "Power Good",
+    "POST",
+    "boot order",
+    "boot loader → RAM"
    ]
   },
   "csh.5.S5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about the very beginning of the disk, then which partition the PC boots from.",
    "keywords": [
-    "BIOS reads first",
-    "boot code finds"
+    "first sector, boot code",
+    "bootable partition"
    ]
   },
   "csh.5.S6": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "Think about what you change in the set-up screen, and what happens if a watch battery dies.",
    "keywords": [
-    "BIOS settings date",
-    "wrong date time"
+    "date, time, boot order",
+    "settings lost"
    ]
   },
   "csh.5.S7": {
-   "nudge": "Think back to the lesson. Which slide or clip covered this?",
+   "nudge": "Think about what happens to your open windows in each case.",
    "keywords": [
-    "work kept RAM",
-    "contents RAM saved",
-    "programs close power"
+    "RAM, low power",
+    "RAM to disk",
+    "all closed, off"
    ]
   },
   "csh.5.S8": {
    "nudge": "Think about what would go wrong if this did not happen.",
    "keywords": [
-    "open files data",
-    "Otherwise files operating"
+    "unsaved data saved",
+    "corrupted files"
    ]
   },
   "csh.5.B1a": {
    "nudge": "Go in order: what happens first, then next, then last?",
    "keywords": [
-    "PSU starts voltages",
-    "system clock starts",
-    "CPU goes fixed",
-    "BIOS runs testing"
+    "Power Good",
+    "clock starts, CPU resets",
+    "fixed address, BIOS",
+    "POST, beep codes"
    ]
   },
   "csh.5.B1b": {
-   "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
+   "nudge": "Each letter stands for one word. Then think what the newer one lets you do.",
    "keywords": [
-    "Basic Input Output",
-    "Advantage 1 graphical",
-    "Advantage 2 features"
+    "B____ I____ O_____ S_____",
+    "graphical, mouse",
+    "Secure Boot, big drives"
    ]
   },
   "csh.5.B1c": {
-   "nudge": "Each letter stands for one word. Picture the label on the slide where you first met it.",
+   "nudge": "Each letter stands for one word. Then think about what is checked at switch-on.",
    "keywords": [
-    "Power-On Self-Test",
-    "Runs tests vital",
-    "RAM video card"
+    "P____-O_ S___-T___",
+    "tests vital parts",
+    "RAM, video card"
    ]
   },
   "csh.5.B2a": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "Think about whether the PC goes all the way off, and when you would choose each.",
    "keywords": [
-    "starting PC fully",
-    "PC frozen respond",
-    "restarting power stays",
-    "after installing updates"
+    "from fully off",
+    "frozen PC",
+    "restart, stays on",
+    "after updates"
    ]
   },
   "csh.5.B2b": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Follow the start-up program step by step, from choosing a disk to Windows loading.",
    "keywords": [
-    "checks devices until",
-    "reads first sector",
-    "code loads loader"
+    "checks boot order",
+    "reads the MBR",
+    "active partition → loader"
    ]
   },
   "csh.5.B2c": {
    "nudge": "Go in order: what happens first, then next, then last?",
    "keywords": [
-    "Programs closed user",
-    "Data RAM cache",
-    "files lost corrupted"
+    "programs close, save",
+    "RAM written to disk",
+    "no lost files"
    ]
   },
   "csh.6.A1": {
-   "nudge": "Think of a real job you would do, or a real part you could hold, in the computer lab.",
-   "firstLetters": "A__ r_________ e______,"
+   "nudge": "Think of a job you might do to keep a lab PC healthy every few months.",
+   "firstLetters": "c____ d___ (or d_________ the HDD)"
   },
   "csh.6.A2": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "T__ s______ c________, w____ …"
+   "nudge": "Think about the neck of a bottle and how fast water comes out.",
+   "firstLetters": "the s______ part that l_____ the w____ s_____"
   },
   "csh.6.A3": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Ctrl + Shift + Esc opens it.",
    "firstLetters": "T___ M______"
   },
   "csh.6.A4": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "S_______ t___ l___ t__ …"
+   "nudge": "Think about why a new printer needs a small program before it works.",
+   "firstLetters": "s_______ that lets the O_ t___ to a d_____"
   },
   "csh.6.A5": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "I_ k____ t__ C__ …"
+   "nudge": "Think about what a hot processor does to stay safe.",
+   "firstLetters": "s____ c____, so it does not t_______"
   },
   "csh.6.A6": {
-   "nudge": "Think about what would go wrong if this did not happen.",
-   "firstLetters": "I_ g____ n_ s____ …"
+   "nudge": "Think about what defragmenting fixes on a spinning disk, and whether an SSD has that problem.",
+   "firstLetters": "n_ s____ b______ and e____ w_____ w___ it"
   },
   "csh.6.A7": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "A__ o__"
+   "nudge": "Think about adding a power-hungry new part.",
+   "firstLetters": "new parts need m___ w____"
   },
   "csh.6.A8": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
-   "firstLetters": "R______ m__________, f____ r_____, …"
+   "nudge": "Think of three reasons: before it breaks, after it breaks, or to make it better.",
+   "firstLetters": "r______ m__________, f____ r_____ or u______"
   },
   "csh.6.A9": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "M_____ a_ e____ c___ …"
+   "nudge": "Think about swapping to a new drive without reinstalling anything.",
+   "firstLetters": "an e____ c___ of a w____ d____"
   },
   "csh.6.A10": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "W___ R__ i_ n__ …"
+   "nudge": "An upgrade only helps the part that is holding the PC back.",
+   "firstLetters": "when R__ is n__ the b_________"
   },
   "csh.6.A11": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "T__ m__________"
+   "nudge": "Where does the CPU plug in?",
+   "firstLetters": "the m__________"
   },
   "csh.6.A12": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
-   "firstLetters": "R________ a c________ t___ …"
+   "nudge": "Think about the word 'fault': something has gone wrong.",
+   "firstLetters": "r________ a part that has f_____"
   },
   "csh.6.A13": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "A__ o__"
+   "nudge": "Think about money and the planet.",
+   "firstLetters": "c______ (or l___ w____)"
   },
   "csh.6.A14": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
-   "firstLetters": "R________ t__ h___ d___"
+   "nudge": "Which part of an old PC is slowest at loading things?",
+   "firstLetters": "H__ → S__"
   },
   "csh.6.S1": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "Planned, after a breakdown, or to make it better.",
    "keywords": [
-    "Routine maintenance",
-    "Fault repair",
-    "Upgrade"
+    "before it fails",
+    "after it fails",
+    "better performance"
    ]
   },
   "csh.6.S2": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
+   "nudge": "Look at what Task Manager says is nearly full.",
    "keywords": [
-    "Add RAM 8",
-    "programs data held"
+    "add more RAM",
+    "avoids virtual memory"
    ]
   },
   "csh.6.S3": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Think about what the board and the system will accept.",
    "keywords": [
-    "Type supported DDR4",
-    "Maximum motherboard supports",
-    "Speed 64-bit OS"
+    "DDR4 or DDR5",
+    "maximum and free slots",
+    "speed, 64-bit OS"
    ]
   },
   "csh.6.S4": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Think about where it plugs in, what feeds it, and how big it is.",
    "keywords": [
-    "free PCIe x16",
-    "PSU enough watts",
-    "fits case length"
+    "PCIe x16 slot",
+    "PSU watts, connectors",
+    "length, case"
    ]
   },
   "csh.6.S5": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about what a hot processor does to stay safe.",
    "keywords": [
-    "gets too hot",
-    "better keeps temperature"
+    "hot → throttles",
+    "cooler → full speed"
    ]
   },
   "csh.6.S6": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "An upgrade only speeds up the PC if it fixes whatever is holding it back.",
    "keywords": [
-    "games video editing",
-    "help another CPU"
+    "GPU is the bottleneck",
+    "CPU/RAM/HDD is"
    ]
   },
   "csh.6.S7": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
+   "nudge": "Think about a big new upgrade, and signs the old supply is dying.",
    "keywords": [
-    "New power-hungry graphics",
-    "random shutdowns noise"
+    "more watts needed",
+    "failing: shutdowns"
    ]
   },
   "csh.6.S8": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about everything else on the board that has to suit the new processor.",
    "keywords": [
-    "new must match",
-    "new motherboard needed"
+    "socket and chipset",
+    "new motherboard too"
    ]
   },
   "csh.6.B1a": {
-   "nudge": "Picture the slide or clip where you saw this. What was it next to?",
+   "nudge": "For each upgrade: what symptom does it fix, and why?",
    "keywords": [
-    "helps memory high",
-    "avoids slow virtual",
-    "helps start-up loading",
-    "moving reads data"
+    "memory near 100%",
+    "no virtual memory",
+    "slow start-up",
+    "no moving parts"
    ]
   },
   "csh.6.B1b": {
-   "nudge": "There is more than one thing to name. Picture the diagram from the lesson and go round it.",
+   "nudge": "Think about whether it fits, whether the board knows it, and whether the PSU can feed it.",
    "keywords": [
-    "Physical fit",
-    "Motherboard chipset BIOS",
-    "Enough power PSU"
+    "socket, slot, size",
+    "chipset or BIOS",
+    "PSU watts"
    ]
   },
   "csh.6.B1c": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about how much memory email really needs.",
    "keywords": [
-    "upgrade helps bottleneck",
-    "less GB extra",
-    "better choice target"
+    "only fix the bottleneck",
+    "under 8 GB used",
+    "SSD instead"
    ]
   },
   "csh.6.B2a": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Define it first, then match each symptom to one component.",
    "keywords": [
-    "slowest limits whole",
-    "hard disk upgrade",
-    "enough RAM",
-    "graphics card GPU"
+    "slowest part limits",
+    "start-up → disk",
+    "tabs → RAM",
+    "games → GPU"
    ]
   },
   "csh.6.B2b": {
-   "nudge": "Picture the slide or clip in “Upgrades & Performance” where this came up.",
+   "nudge": "With €100, which two upgrades give the biggest change on an old PC?",
    "keywords": [
-    "faster start-up loading",
-    "GB too little",
-    "target likely bottlenecks"
+    "HDD → SSD",
+    "4 GB → 8–16 GB",
+    "cheaper than new"
    ]
   },
   "csh.6.B2c": {
-   "nudge": "Start with what it is, then say what it does or where you find it.",
+   "nudge": "Think about which tab shows the graphs, and what a reading stuck at the top means.",
    "keywords": [
-    "Open Ctrl+Shift+Esc go",
-    "Watch CPU memory",
-    "stays near 100%"
+    "Ctrl+Shift+Esc, Performance",
+    "watch during normal use",
+    "stuck near 100%"
    ]
   }
  }
