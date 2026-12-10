@@ -147,8 +147,12 @@ function QuestionScreen({
     () => loadDraft<Draft>(userId, q.id, round) ?? { phase: 'answer', text: '', hints: 0, ticks: q.points.map(() => false), shown: false },
   )
   const [pausing, setPausing] = useState(false)
+  const [pauseLeft, setPauseLeft] = useState(0) // seconds until the hint appears (shown as a countdown)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState<Attempt | null>(null)
+  // After help (a shown answer or a miss): the learner writes it in their own words before moving on.
+  const [ownWords, setOwnWords] = useState('')
+  const [covered, setCovered] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
@@ -166,7 +170,10 @@ function QuestionScreen({
   const askHint = () => {
     if (pausing || d.hints >= steps.length) return
     setPausing(true)
+    setPauseLeft(5)
+    const tick = setInterval(() => setPauseLeft((s) => Math.max(1, s - 1)), 1000)
     setTimeout(() => {
+      clearInterval(tick)
       setPausing(false)
       setD((x) => ({ ...x, hints: Math.min(x.hints + 1, steps.length) }))
     }, 5000)
@@ -231,18 +238,28 @@ function QuestionScreen({
           {(pausing || d.hints > 0) && (
             <div className="space-y-2" aria-live="polite">
               {steps.slice(0, d.hints).map((s, i) => (
-                <p key={i} className="fade-up rounded-xl bg-surface p-3 ring-1 ring-mod-accent/50">
-                  <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
-                  <span className={s.label === 'First letters' ? 'font-mono tracking-wider' : 'font-semibold'}>{s.text}</span>
-                </p>
+                <div key={i} className="fade-up rounded-xl bg-surface p-3 ring-1 ring-mod-accent/50">
+                  <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+                    💡 Hint {i + 1} of {steps.length}
+                  </p>
+                  <p className="mt-0.5">
+                    <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
+                    <span className={s.label === 'First letters' ? 'font-mono tracking-wider' : 'font-semibold'}>{s.text}</span>
+                  </p>
+                  {s.label === 'First letters' && <p className="mt-1 text-sm text-ink-soft">Each _ is one missing letter.</p>}
+                  {s.label.startsWith('Keyword') && <p className="mt-1 text-sm text-ink-soft">One of the points your answer needs. Say it in your own words.</p>}
+                </div>
               ))}
               {pausing && (
-                <div ref={pauseBox} className="rounded-xl bg-mod-tint p-3" role="status">
-                  <p>
-                    Picture the slide or clip where you saw this.<span className="cursor-blink ml-1 text-mod" aria-hidden="true">▌</span>
+                <div ref={pauseBox} className="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200" role="status">
+                  <p className="flex items-center justify-between gap-3 font-bold text-amber-900">
+                    <span>💡 Hint {d.hints + 1} of {steps.length} is coming…</span>
+                    <span className="font-mono tabular-nums" aria-hidden="true">{pauseLeft}s</span>
                   </p>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded bg-white">
-                    <div className="pause-bar h-full bg-mod" />
+                  <p className="mt-1">Picture the slide or clip where you saw this.</p>
+                  <p className="mt-1 text-sm text-ink-soft">This short wait helps you remember it yourself. You can keep typing.</p>
+                  <div className="mt-2 h-2 overflow-hidden rounded bg-white ring-1 ring-amber-200">
+                    <div className="pause-bar h-full bg-amber-500" />
                   </div>
                 </div>
               )}
@@ -269,7 +286,11 @@ function QuestionScreen({
             {steps.length > 0 && (
               <div>
                 <Button variant="secondary" size="sm" onClick={askHint} disabled={pausing || d.hints >= steps.length}>
-                  {d.hints >= steps.length ? 'No more hints' : `Show a hint (${d.hints + 1} of ${steps.length})`}
+                  {pausing
+                    ? `Hint coming in ${pauseLeft}s…`
+                    : d.hints >= steps.length
+                      ? 'No more hints'
+                      : `Show a hint (${d.hints + 1} of ${steps.length})`}
                 </Button>
                 <p className="mt-1 text-sm text-ink-soft">Try first. Hints are fine in practice; your result will show you used one.</p>
                 {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}
@@ -415,20 +436,55 @@ function QuestionScreen({
           </p>
           {/* The model answer stays on screen: the moment after a miss is the best time to learn it. */}
           {score < q.marks || d.shown ? (
-            <Card className="border-l-8 border-mod">
-              <h2 className="text-lg font-bold">Model answer</h2>
-              <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
-              <p className="mt-3 text-sm text-ink-soft">
-                Tip: read it once, look away, and say it in your own words. Then press Next.
-              </p>
-            </Card>
+            <>
+              {covered ? (
+                <Card className="border-l-8 border-mod bg-page">
+                  <p className="font-semibold">Model answer covered. Write it from memory.</p>
+                  <Button variant="ghost" size="sm" onClick={() => setCovered(false)}>
+                    Show the model answer
+                  </Button>
+                </Card>
+              ) : (
+                <Card className="border-l-8 border-mod">
+                  <h2 className="text-lg font-bold">Model answer</h2>
+                  <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+                </Card>
+              )}
+              <section className="space-y-2">
+                <label htmlFor={`own-${q.id}`} className="block">
+                  <span className="block text-lg font-bold">Now write it in your own words</span>
+                  <span className="block text-sm text-ink-soft">
+                    Read the model answer once, cover it, then write it your way. It isn’t marked: writing it once helps it stick.
+                  </span>
+                </label>
+                <textarea
+                  id={`own-${q.id}`}
+                  value={ownWords}
+                  onChange={(e) => setOwnWords(e.target.value)}
+                  rows={q.marks <= 1 ? 2 : Math.min(8, 2 + q.marks)}
+                  maxLength={5000}
+                  placeholder="Write the answer in your own words"
+                  className="w-full rounded-xl bg-surface p-4 shadow-inner outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
+                />
+                {!covered && (
+                  <Button variant="secondary" size="sm" onClick={() => setCovered(true)}>
+                    Cover the model answer
+                  </Button>
+                )}
+                {ownWords.trim() && (
+                  <p className="text-sm font-semibold text-emerald-800" role="status">
+                    ✓ Well done. {covered ? 'Show the model answer to check it, or go on.' : 'Press Next question when you’re ready.'}
+                  </p>
+                )}
+              </section>
+            </>
           ) : (
             <details className="rounded-xl bg-surface p-3 ring-1 ring-line/10">
               <summary className="cursor-pointer font-semibold">See the model answer</summary>
               <p className="mt-2 whitespace-pre-wrap">{q.answer}</p>
             </details>
           )}
-          <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus>
+          <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus={score === q.marks && !d.shown}>
             Next question
           </Button>
         </div>

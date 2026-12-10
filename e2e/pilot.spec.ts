@@ -108,7 +108,10 @@ test('hints come one at a time, in order, after a 5-second pause, with no "show 
   const t0 = Date.now()
   await hintBtn.click()
   await expect(page.getByText('Picture the slide or clip where you saw this.')).toBeVisible()
-  await expect(hintBtn).toBeDisabled()
+  // While waiting, the student is told a hint is coming and how long: the button counts down too.
+  await expect(page.getByText(/Hint 1 of \d is coming/)).toBeVisible()
+  const waitBtn = page.getByRole('button', { name: /Hint coming in \ds/ })
+  await expect(waitBtn).toBeDisabled()
   await expect(page.getByText(/^Nudge:/)).toHaveCount(0)
   await page.waitForTimeout(3500)
   await expect(page.getByText('Nudge:')).toHaveCount(0) // still pausing at 3.5 s
@@ -229,4 +232,37 @@ test('practice exam: timed, autosaved, self-marked, then a band', async ({ page 
 
   await page.getByRole('link', { name: 'Back to the module' }).click()
   await expect(page.getByText('Best: 1/30 · 3% · Not yet a pass')).toBeVisible()
+})
+
+test('after a hint, the learner still types their own answer and moves on', async ({ page }) => {
+  const email = await newLearner('ownhint', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/1/A')
+  await page.getByRole('button', { name: /Show a hint/ }).click()
+  await typeAnswer(page, 'Power Supply Unit') // typing works during the 5-second pause
+  await expect(page.getByText('Nudge:')).toBeVisible({ timeout: 7000 })
+  await expect(page.getByPlaceholder('Type your answer here')).toHaveValue('Power Supply Unit')
+  await page.getByRole('button', { name: 'I’m done' }).click()
+  await page.locator('input[type=checkbox].accent-emerald-700').first().check()
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('status').filter({ hasText: '1 / 1 with 1 hint' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next question' }).click()
+  await expect(page.getByText('Question 2 of')).toBeVisible()
+})
+
+test('after "I\'m stuck", the learner writes the answer in their own words, then goes on', async ({ page }) => {
+  const email = await newLearner('ownwords', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/1/A')
+  await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  await page.getByRole('button', { name: 'Cover the model answer' }).click()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toHaveCount(0)
+  await page.getByLabel('Now write it in your own words').fill('It is the power supply unit')
+  await expect(page.getByText('✓ Well done.')).toBeVisible()
+  await page.getByRole('button', { name: 'Show the model answer' }).click()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next question' }).click()
+  await expect(page.getByText('Question 2 of')).toBeVisible()
 })
