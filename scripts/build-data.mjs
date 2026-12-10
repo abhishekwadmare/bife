@@ -1,0 +1,136 @@
+// Reads the module question banks (read-only, on Abhi's PC) and writes src/content/<module>.json.
+// Run: npm run data
+// In CI the bank folders are not there: the script then only confirms the committed JSON exists.
+import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { overlap } from './lib/text.mjs'
+
+const CSH_DIR = process.env.CSH_DIR ?? 'D:/Projects/csh'
+const OUT = 'src/content'
+
+function buildCsh() {
+  const bankFile = join(CSH_DIR, 'source/question_bank/data_aligned.json')
+  if (!existsSync(bankFile)) {
+    if (!existsSync(join(OUT, 'csh.json'))) throw new Error(`CSH bank not found at ${bankFile} and no src/content/csh.json`)
+    console.log('csh: bank folder not here (CI?); keeping the committed src/content/csh.json')
+    return
+  }
+  const bank = JSON.parse(readFileSync(bankFile, 'utf8'))
+
+  // Past paper chunks: the text between answer boxes in the 2025-26 paper.
+  const paperFile = join(CSH_DIR, 'source/module/Computer_System_Hardware_1_-_Theory_Exam_2025-26.txt')
+  const chunks = existsSync(paperFile)
+    ? readFileSync(paperFile, 'utf8')
+        .split(/Section A/)
+        .slice(1)
+        .join(' ')
+        .split(/Click or tap here to enter text\./)
+        .map((c) =>
+          c
+            .replace(/Section B[^\n]*/g, ' ')
+            .replace(/\(\d+ Marks?\)/gi, ' ')
+            .replace(/^\s*(\d+\.|\([a-z]\))/gm, ' ')
+            .replace(/\s+/g, ' ')
+            .trim(),
+        )
+        .filter((c) => c.length > 10)
+    : []
+  const PAST = 0.6
+  const isPast = (q) => chunks.some((c) => overlap(q, c) >= PAST)
+
+  // Lesson colours and the quiz ID scheme come from quizzes/specs/quizN.yaml.
+  const specDir = join(CSH_DIR, 'quizzes/specs')
+  const themes = {}
+  if (existsSync(specDir))
+    for (const f of readdirSync(specDir)) {
+      const m = /quiz(\d+)\.yaml$/.exec(f)
+      if (!m) continue
+      const t = /theme:\s*\{dark:\s*"(\w+)",\s*accent:\s*"(\w+)",\s*tint:\s*"(\w+)"/.exec(readFileSync(join(specDir, f), 'utf8'))
+      if (t) themes[m[1]] = { dark: `#${t[1]}`, accent: `#${t[2]}`, tint: `#${t[3]}` }
+    }
+
+  const questions = []
+  const lessons = bank.map((s, i) => {
+    const n = i + 1
+    const A = s.A.map(([q, answer, lo], j) => ({
+      id: `csh.${n}.A${j + 1}`,
+      module: 'csh',
+      lesson: n,
+      part: 'A',
+      lo,
+      type: 'term',
+      marks: 1,
+      q,
+      points: [{ text: answer, marks: 1 }],
+      accept: [],
+      answer,
+      pastPaper: isPast(q),
+    }))
+    const S = s.S.map((x, j) => ({
+      id: `csh.${n}.S${j + 1}`,
+      module: 'csh',
+      lesson: n,
+      part: 'A',
+      lo: x.lo,
+      type: 'short',
+      marks: x.m,
+      q: x.q,
+      points: x.a.map(([text, marks]) => ({ text, marks })),
+      accept: [],
+      answer: x.a.map(([t]) => t).join('\n'),
+      pastPaper: isPast(x.q),
+    }))
+    const B = s.B.flatMap((b, j) =>
+      b.parts.map((p, k) => ({
+        id: `csh.${n}.B${j + 1}${'abcdef'[k]}`,
+        module: 'csh',
+        lesson: n,
+        part: 'B',
+        lo: p.lo,
+        type: 'structured',
+        marks: p.m,
+        q: p.q,
+        group: `csh.${n}.B${j + 1}`,
+        partLabel: 'abcdef'[k],
+        points: p.a.map(([text, marks]) => ({ text, marks })),
+        accept: [],
+        answer: p.a.map(([t]) => t).join('\n'),
+        pastPaper: isPast(p.q),
+      })),
+    )
+    // ★ past-paper questions first (stable within each group); Part B keeps each question's parts together.
+    const starFirst = (xs) => [...xs.filter((x) => x.pastPaper), ...xs.filter((x) => !x.pastPaper)]
+    const groups = [...new Set(B.map((x) => x.group))]
+    const groupPast = (g) => B.some((x) => x.group === g && x.pastPaper)
+    const orderedB = [...groups.filter(groupPast), ...groups.filter((g) => !groupPast(g))].flatMap((g) => B.filter((x) => x.group === g))
+    const partA = starFirst([...A, ...S])
+    questions.push(...partA, ...orderedB)
+    return {
+      n,
+      title: s.title,
+      lo: s.lo,
+      intro: s.intro,
+      theme: themes[n] ?? null,
+      A: partA.map((x) => x.id),
+      B: orderedB.map((x) => x.id),
+    }
+  })
+
+  const out = {
+    module: 'csh',
+    code: '5N0548',
+    title: 'Computer Systems Hardware',
+    level: 'Level 5',
+    group: 'NB',
+    exam: { date: '2026-12-17', time: '11:00–13:00', room: 'E3-07' },
+    source: 'D:/Projects/csh/source/question_bank/data_aligned.json',
+    lessons,
+    questions,
+  }
+  writeFileSync(join(OUT, 'csh.json'), JSON.stringify(out, null, 1) + '\n')
+  const past = questions.filter((q) => q.pastPaper)
+  console.log(`csh: ${lessons.length} lessons, ${questions.length} questions (${past.length} ★ past paper)`)
+  for (const q of past) console.log(`  ★ ${q.id}  ${q.q}`)
+}
+
+buildCsh()

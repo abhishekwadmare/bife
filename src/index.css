@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* BIFE design tokens. System fonts only: no third-party requests (privacy, brief section 5).
+   Module colours are set per page through --mod-dark / --mod-accent / --mod-tint. */
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-ink: #10201a;
+  --color-ink-soft: #3b4a44;
+  --color-page: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-line: #10201a;
+  --color-brand: #0b3d2e;
+  --color-brand-accent: #d9702a;
+
+  --color-mod: var(--mod-dark, #0b3d2e);
+  --color-mod-accent: var(--mod-accent, #d9702a);
+  --color-mod-tint: var(--mod-tint, #e6f0ea);
+}
+
+html {
+  /* 18px body text on every screen. */
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-page text-ink antialiased;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+mark.spot {
+  background: #fff1c2;
+  color: inherit;
+  border-radius: 0.25rem;
+  padding: 0 0.1rem;
+  box-shadow: inset 0 -2px 0 #e0b432;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.25s ease-out both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.pause-bar {
+  transform-origin: left;
+  animation: fill 5s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* The 5-second hint pause still lasts 5 seconds; only the bar stops moving. */
+  .pause-bar {
+    transform: scaleX(1);
+  }
+}

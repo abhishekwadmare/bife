@@ -1,0 +1,483 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router'
+import { useAuth } from '../lib/auth'
+import { useModuleAccess, useModuleContent } from '../lib/access'
+import { MODULES } from '../lib/modules'
+import {
+  clearDraft,
+  currentRound,
+  loadAttempts,
+  loadDraft,
+  prefs,
+  roundsFor,
+  saveAttempt,
+  saveDraft,
+  startNewRound,
+  type Attempt,
+  type PartKey,
+} from '../lib/store'
+import { ladder, marksLabel, mixedIds, questionLabel, resultText, timerSeconds } from '../lib/practice'
+import { highlight, spotted } from '../lib/marking'
+import type { Hint, ModuleId, Question } from '../content/types'
+import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme, cx } from '../components/ui'
+
+export default function Practice({ mixed }: { mixed?: boolean }) {
+  const params = useParams()
+  const { access, module } = useModuleAccess(params.module)
+  const data = useModuleContent(access === 'open' || access === 'preview' ? module : null)
+  const { profile } = useAuth()
+  const [attempts, setAttempts] = useState<Attempt[] | null>(null)
+  const [roundBump, setRoundBump] = useState(0)
+  const [error, setError] = useState<string | null>(null)
+
+  const part: PartKey = mixed ? 'M' : params.part === 'B' ? 'B' : 'A'
+  const lessonN = mixed ? 0 : Number(params.lesson)
+
+  useEffect(() => {
+    if (!module || !profile || !(access === 'open' || access === 'preview')) return
+    loadAttempts(profile.id, module)
+      .then(setAttempts)
+      .catch(() => setError('Could not load your progress. Check your connection and reload the page.'))
+  }, [module, profile, access])
+
+  const ids = useMemo(() => {
+    if (!data) return []
+    if (mixed) return mixedIds(data.content)
+    const l = data.content.lessons.find((x) => x.n === lessonN)
+    return l ? (part === 'B' ? l.B : l.A) : []
+  }, [data, mixed, lessonN, part])
+
+  if (access !== 'open' && access !== 'preview') return <Navigate to={module ? `/${module}` : '/modules'} replace />
+  if (error) return <div className="p-6"><Alert kind="error">{error}</Alert></div>
+  if (!data || !attempts || !profile || !module) return <FullPageSpinner />
+  if (!ids.length) return <Navigate to={`/${module}`} replace />
+
+  const m = MODULES[module]
+  void roundBump
+  const round = currentRound(attempts, profile.id, module, lessonN, part)
+  const inThisPart = (a: Attempt) => a.part === part && (part === 'M' || a.lesson === lessonN) && a.round === round
+  const done = attempts.filter(inThisPart)
+  const answered = new Set(done.map((a) => a.question_id))
+  const next = ids.find((id) => !answered.has(id))
+  const byId = new Map(data.content.questions.map((q) => [q.id, q]))
+  const showHints = data.hints.approved || profile.is_admin || access === 'preview' || import.meta.env.DEV
+  const draftHints = !data.hints.approved
+  const lessonTitle = mixed ? 'Mixed: all lessons' : `Lesson ${lessonN} · Part ${part}`
+
+  return (
+    <ModuleTheme m={m}>
+      <div className="flex min-h-screen flex-col">
+        <header className="bg-mod text-white">
+          <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-1">
+            <Link to={`/${module}`} className="flex min-h-12 items-center font-semibold underline-offset-4 hover:underline">
+              ← Lessons
+            </Link>
+            <span className="text-sm text-white/85">
+              {m.short} · {lessonTitle}
+            </span>
+            <span className="font-semibold" aria-live="polite">
+              {next ? `Question ${answered.size + 1} of ${ids.length}` : 'Finished'}
+            </span>
+          </div>
+          <div className="h-1.5 bg-white/20" aria-hidden="true">
+            <div className="h-full bg-mod-accent transition-all" style={{ width: `${(answered.size / ids.length) * 100}%` }} />
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">
+          {next ? (
+            <QuestionScreen
+              key={`${next}:${round}`}
+              q={byId.get(next)!}
+              hint={showHints ? data.hints.hints[next] : undefined}
+              draftHints={draftHints}
+              userId={profile.id}
+              module={module}
+              part={part}
+              round={round}
+              onSaved={(a) => setAttempts((xs) => [...(xs ?? []), a])}
+            />
+          ) : (
+            <Summary
+              module={module}
+              attempts={attempts}
+              done={done}
+              total={ids.length}
+              lesson={lessonN}
+              part={part}
+              byId={byId}
+              onReset={() => {
+                startNewRound(attempts, profile.id, module, lessonN, part)
+                setRoundBump((n) => n + 1)
+              }}
+            />
+          )}
+        </main>
+      </div>
+    </ModuleTheme>
+  )
+}
+
+type Phase = 'answer' | 'tick' | 'model' | 'result'
+type Draft = { phase: Phase; text: string; hints: number; ticks: boolean[]; shown: boolean }
+
+function QuestionScreen({
+  q,
+  hint,
+  draftHints,
+  userId,
+  module,
+  part,
+  round,
+  onSaved,
+}: {
+  q: Question
+  hint: Hint | undefined
+  draftHints: boolean
+  userId: string
+  module: ModuleId
+  part: PartKey
+  round: number
+  onSaved: (a: Attempt) => void
+}) {
+  // Closing the tab resumes at the same question, in the same step.
+  const [d, setD] = useState<Draft>(
+    () => loadDraft<Draft>(userId, q.id, round) ?? { phase: 'answer', text: '', hints: 0, ticks: q.points.map(() => false), shown: false },
+  )
+  const [pausing, setPausing] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState<Attempt | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (d.phase !== 'result') saveDraft(userId, q.id, round, d)
+  }, [d, userId, q.id, round])
+  useEffect(() => {
+    heading.current?.focus()
+  }, [d.phase])
+
+  const steps = ladder(hint)
+  const score = d.shown ? 0 : q.points.reduce((s, p, i) => s + (d.ticks[i] ? p.marks : 0), 0)
+  const set = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }))
+
+  const askHint = () => {
+    if (pausing || d.hints >= steps.length) return
+    setPausing(true)
+    setTimeout(() => {
+      setPausing(false)
+      setD((x) => ({ ...x, hints: Math.min(x.hints + 1, steps.length) }))
+    }, 5000)
+  }
+
+  const save = async () => {
+    setSaving(true)
+    setError(null)
+    try {
+      const a = await saveAttempt(userId, module, {
+        question_id: q.id,
+        lesson: q.lesson,
+        part,
+        round,
+        answer: d.text,
+        ticks: d.shown ? [] : d.ticks.flatMap((t, i) => (t ? [i] : [])),
+        score,
+        max_score: q.marks,
+        hints_used: d.hints,
+        shown_answer: d.shown,
+      })
+      clearDraft(userId, q.id, round)
+      setSaved(a)
+      set({ phase: 'result' })
+    } catch {
+      setError('Could not save. Check your connection and press the button again.')
+    }
+    setSaving(false)
+  }
+
+  const label = questionLabel(q)
+
+  return (
+    <div className="fade-up space-y-5">
+      <div>
+        <p className="text-sm font-semibold text-ink-soft">
+          {q.pastPaper && <span className="mr-2 rounded bg-amber-100 px-2 py-0.5 text-amber-900">★ Past paper</span>}
+          {label && <span className="mr-2">{label}</span>}
+          {marksLabel(q)}
+        </p>
+        <h1 ref={heading} tabIndex={-1} className="mt-2 text-xl font-bold leading-snug outline-none sm:text-2xl">
+          {q.q}
+        </h1>
+        {q.scenario && <p className="mt-2 rounded-xl bg-mod-tint p-3">{q.scenario}</p>}
+      </div>
+
+      {d.phase === 'answer' && (
+        <>
+          <label className="block">
+            <span className="sr-only">Your answer</span>
+            <textarea
+              value={d.text}
+              onChange={(e) => set({ text: e.target.value })}
+              rows={q.marks <= 1 ? 3 : Math.min(10, 2 + q.marks * 2)}
+              maxLength={5000}
+              placeholder="Type your answer here"
+              className="w-full rounded-xl bg-surface p-4 outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
+              autoFocus
+            />
+          </label>
+          <Timer seconds={timerSeconds(q)} />
+          <Button size="lg" className="w-full sm:w-auto" disabled={!d.text.trim()} onClick={() => set({ phase: 'tick' })}>
+            I’m done
+          </Button>
+
+          <div className="space-y-3 border-t border-line/10 pt-4">
+            {steps.length > 0 && (
+              <div>
+                <Button variant="secondary" size="sm" onClick={askHint} disabled={pausing || d.hints >= steps.length}>
+                  {d.hints >= steps.length ? 'No more hints' : `Show a hint (${d.hints + 1} of ${steps.length})`}
+                </Button>
+                <p className="mt-1 text-sm text-ink-soft">Try first. Hints are fine in practice; your result will show you used one.</p>
+                {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}
+                {pausing && (
+                  <div className="mt-3 rounded-xl bg-mod-tint p-3" role="status">
+                    <p>Picture the slide or clip where you saw this.</p>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded bg-white">
+                      <div className="pause-bar h-full bg-mod" />
+                    </div>
+                  </div>
+                )}
+                {d.hints > 0 && (
+                  <ul className="mt-3 space-y-2" aria-live="polite">
+                    {steps.slice(0, d.hints).map((s, i) => (
+                      <li key={i} className="fade-up rounded-xl bg-surface p-3 ring-1 ring-mod-accent/40">
+                        <span className="text-sm font-semibold text-ink-soft">{s.label}: </span>
+                        <span className={s.label === 'First letters' ? 'font-mono tracking-widest' : 'font-semibold'}>{s.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            <Button variant="ghost" size="sm" onClick={() => set({ phase: 'model', shown: true })}>
+              I’m stuck, show me
+            </Button>
+          </div>
+        </>
+      )}
+
+      {d.phase !== 'answer' && (
+        <Card className="bg-page">
+          <p className="text-sm font-semibold text-ink-soft">Your answer {d.shown && '(you chose “I’m stuck”)'}</p>
+          <p className="mt-1 whitespace-pre-wrap">
+            {d.text.trim()
+              ? highlight(d.text, d.phase === 'tick' || d.phase === 'model' ? q.points.map((p) => p.text) : []).map((t, i) =>
+                  t.hit ? <mark key={i} className="spot">{t.text}</mark> : <span key={i}>{t.text}</span>,
+                )
+              : <em className="text-ink-soft">No answer typed</em>}
+          </p>
+        </Card>
+      )}
+
+      {(d.phase === 'tick' || d.phase === 'model') && (
+        <section>
+          <h2 className="text-lg font-bold">
+            {d.shown ? 'The marking points' : d.phase === 'tick' ? 'Step 1: tick each point you made' : 'Step 2: check with the model answer'}
+          </h2>
+          {!d.shown && <p className="text-sm text-ink-soft">1 point = 1 mark; vague answers don’t earn it. Highlighted words are only a guide: you decide.</p>}
+          <ul className="mt-3 space-y-2">
+            {q.points.map((p, i) => {
+              const spots = spotted(p.text, d.text)
+              return (
+                <li key={i}>
+                  <label
+                    className={cx(
+                      'flex min-h-12 items-start gap-3 rounded-xl p-3 ring-1',
+                      d.ticks[i] && !d.shown ? 'bg-emerald-50 ring-emerald-300' : 'bg-surface ring-line/15',
+                      !d.shown && 'cursor-pointer',
+                    )}
+                  >
+                    {!d.shown && (
+                      <input
+                        type="checkbox"
+                        className="mt-1 h-6 w-6 shrink-0 accent-emerald-700"
+                        checked={d.ticks[i]}
+                        onChange={(e) => set({ ticks: d.ticks.map((t, j) => (j === i ? e.target.checked : t)) })}
+                      />
+                    )}
+                    <span className="flex-1">
+                      {/* Step 1 shows each point as the thing to look for; step 2 adds the full model answer below. */}
+                      <span className="block">{p.text}</span>
+                      <span className="text-sm text-ink-soft">
+                        {p.marks} mark{p.marks === 1 ? '' : 's'}
+                        {spots.length > 0 && !d.shown && (
+                          <>
+                            {' '}· we spotted: <em>{spots.join(', ')}</em>
+                          </>
+                        )}
+                      </span>
+                    </span>
+                    {!d.shown && <span aria-hidden="true" className="text-xl">{d.ticks[i] ? '✓' : ''}</span>}
+                  </label>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
+      {d.phase === 'model' && (
+        <Card className="fade-up border-l-8 border-mod">
+          <h2 className="text-lg font-bold">Model answer</h2>
+          <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+          {q.accept.length > 0 && (
+            <>
+              <h3 className="mt-3 font-semibold">Also accept</h3>
+              <ul className="list-disc pl-6">
+                {q.accept.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {!d.shown && <p className="mt-3 text-sm text-ink-soft">You can change your ticks now, once, before saving.</p>}
+        </Card>
+      )}
+
+      {d.phase === 'tick' && (
+        <Button size="lg" className="w-full sm:w-auto" onClick={() => set({ phase: 'model' })}>
+          Next: see the model answer
+        </Button>
+      )}
+      {d.phase === 'model' && (
+        <>
+          {!d.shown && (
+            <p className="text-lg font-bold">
+              Your mark: {score} / {q.marks}
+            </p>
+          )}
+          {error && <Alert kind="error">{error}</Alert>}
+          <Button size="lg" className="w-full sm:w-auto" loading={saving} onClick={save}>
+            Save my result
+          </Button>
+        </>
+      )}
+
+      {d.phase === 'result' && (
+        <div className="fade-up space-y-4">
+          {d.shown && (
+            <Card className="border-l-8 border-mod">
+              <h2 className="text-lg font-bold">Model answer</h2>
+              <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+            </Card>
+          )}
+          <p className={cx('rounded-xl p-4 text-xl font-bold', d.shown ? 'bg-amber-50 text-amber-900' : 'bg-emerald-50 text-emerald-900')} role="status">
+            {d.shown ? '📖 ' : score === q.marks ? '✓ ' : ''}
+            {resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}
+          </p>
+          <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus>
+            Next question
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Timer({ seconds }: { seconds: number }) {
+  const [on, setOn] = useState(prefs.timer)
+  const [left, setLeft] = useState(seconds)
+  useEffect(() => {
+    if (!on) return
+    setLeft(seconds)
+    const t = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(t)
+  }, [on, seconds])
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm">
+      <label className="flex min-h-12 cursor-pointer items-center gap-2">
+        <input
+          type="checkbox"
+          className="h-5 w-5 accent-brand"
+          checked={on}
+          onChange={(e) => {
+            prefs.timer = e.target.checked
+            setOn(e.target.checked)
+          }}
+        />
+        Timer (about 1 minute per mark)
+      </label>
+      {on && (
+        <span className={cx('font-mono text-base font-bold', left === 0 && 'text-rose-700')} aria-live={left === 0 ? 'polite' : 'off'}>
+          {left === 0 ? 'Time’s up: finish your sentence, then press I’m done.' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function Summary({
+  module,
+  attempts,
+  done,
+  total,
+  lesson,
+  part,
+  byId,
+  onReset,
+}: {
+  module: ModuleId
+  attempts: Attempt[]
+  done: Attempt[]
+  total: number
+  lesson: number
+  part: PartKey
+  byId: Map<string, Question>
+  onReset: () => void
+}) {
+  const r =roundsFor(done, lesson, part, total)[0]
+  const all = roundsFor(attempts, lesson, part, total).filter((x) => x.complete)
+  const best = all.reduce((b, x) => Math.max(b, x.score), 0)
+  const shown = done.filter((a) => a.shown_answer)
+  const withHints = done.filter((a) => a.hints_used > 0 && !a.shown_answer)
+  return (
+    <div className="fade-up space-y-5">
+      <h1 className="text-3xl font-extrabold">Part finished</h1>
+      <Card>
+        <p className="text-4xl font-extrabold text-mod">
+          {r?.score ?? 0} / {r?.max ?? 0}
+        </p>
+        <p className="mt-1 text-ink-soft">
+          {r?.hints ? `${r.hints} hint${r.hints === 1 ? '' : 's'} used` : 'No hints used'}
+          {shown.length > 0 && ` · ${shown.length} shown answer${shown.length === 1 ? '' : 's'}`}
+          {all.length > 1 && ` · Best so far: ${best}/${r?.max ?? 0}`}
+        </p>
+      </Card>
+      {shown.length > 0 && (
+        <section>
+          <h2 className="text-lg font-bold">Go over these: shown answers</h2>
+          <ul className="mt-2 space-y-2">
+            {shown.map((a) => (
+              <li key={a.question_id}>
+                <Link to={`/${module}/review/${a.question_id}`} className="block rounded-xl bg-surface p-3 ring-1 ring-line/15 hover:bg-mod-tint">
+                  {byId.get(a.question_id)?.q} <span className="text-sm font-semibold text-mod">Model answer →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {withHints.length > 0 && (
+        <p className="text-ink-soft">
+          You used hints on {withHints.length} question{withHints.length === 1 ? '' : 's'}. Try those again without hints next time.
+        </p>
+      )}
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink to={`/${module}`} size="lg">
+          Back to lessons
+        </ButtonLink>
+        <Button size="lg" variant="secondary" onClick={onReset}>
+          Reset and try again
+        </Button>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,4303 @@
+{
+ "module": "csh",
+ "code": "5N0548",
+ "title": "Computer Systems Hardware",
+ "level": "Level 5",
+ "group": "NB",
+ "exam": {
+  "date": "2026-12-17",
+  "time": "11:00–13:00",
+  "room": "E3-07"
+ },
+ "source": "D:/Projects/csh/source/question_bank/data_aligned.json",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Computer Basics & Components",
+   "lo": "LO1",
+   "intro": "Key terms, the parts inside a PC, the PSU, storage types, expansion cards, ports and current technologies.",
+   "theme": {
+    "dark": "#0B3D2E",
+    "accent": "#D9702A",
+    "tint": "#E6F0EA"
+   },
+   "A": [
+    "csh.1.A1",
+    "csh.1.A2",
+    "csh.1.A3",
+    "csh.1.A4",
+    "csh.1.A5",
+    "csh.1.A6",
+    "csh.1.A7",
+    "csh.1.A8",
+    "csh.1.A9",
+    "csh.1.A10",
+    "csh.1.A11",
+    "csh.1.A12",
+    "csh.1.A13",
+    "csh.1.A14",
+    "csh.1.A15",
+    "csh.1.S1",
+    "csh.1.S2",
+    "csh.1.S3",
+    "csh.1.S4",
+    "csh.1.S5",
+    "csh.1.S6",
+    "csh.1.S7",
+    "csh.1.S8"
+   ],
+   "B": [
+    "csh.1.B1a",
+    "csh.1.B1b",
+    "csh.1.B1c",
+    "csh.1.B2a",
+    "csh.1.B2b",
+    "csh.1.B2c"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The CPU",
+   "lo": "LO5, LO1, LO2",
+   "intro": "CU, ALU, registers, the fetch-decode-execute cycle, clock speed, multiplier, overclocking, cores, threads and cache.",
+   "theme": {
+    "dark": "#17456E",
+    "accent": "#E07A1F",
+    "tint": "#E4ECF4"
+   },
+   "A": [
+    "csh.2.A5",
+    "csh.2.A1",
+    "csh.2.A2",
+    "csh.2.A3",
+    "csh.2.A4",
+    "csh.2.A6",
+    "csh.2.A7",
+    "csh.2.A8",
+    "csh.2.A9",
+    "csh.2.A10",
+    "csh.2.A11",
+    "csh.2.A12",
+    "csh.2.A13",
+    "csh.2.A14",
+    "csh.2.A15",
+    "csh.2.S1",
+    "csh.2.S2",
+    "csh.2.S3",
+    "csh.2.S4",
+    "csh.2.S5",
+    "csh.2.S6",
+    "csh.2.S7",
+    "csh.2.S8"
+   ],
+   "B": [
+    "csh.2.B1a",
+    "csh.2.B1b",
+    "csh.2.B1c",
+    "csh.2.B2a",
+    "csh.2.B2b",
+    "csh.2.B2c"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Buses & the Motherboard",
+   "lo": "LO2",
+   "intro": "Traces, data/address/control buses, bus width, speed and bandwidth, the system clock, FSB/BSB, the chipset, PCIe, USB and SATA.",
+   "theme": {
+    "dark": "#4A2F7A",
+    "accent": "#B83B7A",
+    "tint": "#ECE6F4"
+   },
+   "A": [
+    "csh.3.A1",
+    "csh.3.A3",
+    "csh.3.A2",
+    "csh.3.A4",
+    "csh.3.A5",
+    "csh.3.A6",
+    "csh.3.A7",
+    "csh.3.A8",
+    "csh.3.A9",
+    "csh.3.A10",
+    "csh.3.A11",
+    "csh.3.A12",
+    "csh.3.A13",
+    "csh.3.A14",
+    "csh.3.A15",
+    "csh.3.A16",
+    "csh.3.S1",
+    "csh.3.S2",
+    "csh.3.S3",
+    "csh.3.S4",
+    "csh.3.S5",
+    "csh.3.S6",
+    "csh.3.S7",
+    "csh.3.S8"
+   ],
+   "B": [
+    "csh.3.B1a",
+    "csh.3.B1b",
+    "csh.3.B1c",
+    "csh.3.B2a",
+    "csh.3.B2b",
+    "csh.3.B2c"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Memory, Storage & Binary",
+   "lo": "LO1, LO5",
+   "intro": "Binary, bits and bytes, conversions, memory capacity, RAM types and modules, ROM/EEPROM/CMOS, buffers, HDDs, SSDs and interfaces.",
+   "theme": {
+    "dark": "#7A2A1F",
+    "accent": "#D9562B",
+    "tint": "#F5E6E3"
+   },
+   "A": [
+    "csh.4.A1",
+    "csh.4.A2",
+    "csh.4.A3",
+    "csh.4.A5",
+    "csh.4.A6",
+    "csh.4.A10",
+    "csh.4.A11",
+    "csh.4.A14",
+    "csh.4.S1",
+    "csh.4.S2",
+    "csh.4.S3",
+    "csh.4.S7",
+    "csh.4.A4",
+    "csh.4.A7",
+    "csh.4.A8",
+    "csh.4.A9",
+    "csh.4.A12",
+    "csh.4.A13",
+    "csh.4.A15",
+    "csh.4.A16",
+    "csh.4.A17",
+    "csh.4.S4",
+    "csh.4.S5",
+    "csh.4.S6",
+    "csh.4.S8",
+    "csh.4.S9"
+   ],
+   "B": [
+    "csh.4.B2a",
+    "csh.4.B2b",
+    "csh.4.B2c",
+    "csh.4.B1a",
+    "csh.4.B1b",
+    "csh.4.B1c"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Boot to Shutdown",
+   "lo": "LO6, LO5",
+   "intro": "Booting, cold/warm boot, BIOS and UEFI, POST and beep codes, CMOS, boot order, MBR/GPT, loading the OS, stable running and shutdown.",
+   "theme": {
+    "dark": "#0D5C63",
+    "accent": "#D9702A",
+    "tint": "#E2EFF0"
+   },
+   "A": [
+    "csh.5.A1",
+    "csh.5.A2",
+    "csh.5.A3",
+    "csh.5.A4",
+    "csh.5.A5",
+    "csh.5.S1",
+    "csh.5.S2",
+    "csh.5.S3",
+    "csh.5.A6",
+    "csh.5.A7",
+    "csh.5.A8",
+    "csh.5.A9",
+    "csh.5.A10",
+    "csh.5.A11",
+    "csh.5.A12",
+    "csh.5.A13",
+    "csh.5.A14",
+    "csh.5.A15",
+    "csh.5.S4",
+    "csh.5.S5",
+    "csh.5.S6",
+    "csh.5.S7",
+    "csh.5.S8"
+   ],
+   "B": [
+    "csh.5.B1a",
+    "csh.5.B1b",
+    "csh.5.B1c",
+    "csh.5.B2a",
+    "csh.5.B2b",
+    "csh.5.B2c"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Upgrades & Performance",
+   "lo": "LO4",
+   "intro": "How and when performance benefits from targeted upgrades (CPU, fan/cooling, RAM, storage, GPU, PSU), bottlenecks, compatibility, and reasons for installing new hardware.",
+   "theme": {
+    "dark": "#6B4A00",
+    "accent": "#B87A00",
+    "tint": "#F3ECDD"
+   },
+   "A": [
+    "csh.6.A1",
+    "csh.6.A2",
+    "csh.6.A3",
+    "csh.6.A4",
+    "csh.6.A5",
+    "csh.6.A6",
+    "csh.6.A7",
+    "csh.6.A8",
+    "csh.6.A9",
+    "csh.6.A10",
+    "csh.6.A11",
+    "csh.6.A12",
+    "csh.6.A13",
+    "csh.6.A14",
+    "csh.6.S1",
+    "csh.6.S2",
+    "csh.6.S3",
+    "csh.6.S4",
+    "csh.6.S5",
+    "csh.6.S6",
+    "csh.6.S7",
+    "csh.6.S8"
+   ],
+   "B": [
+    "csh.6.B1a",
+    "csh.6.B1b",
+    "csh.6.B1c",
+    "csh.6.B2a",
+    "csh.6.B2b",
+    "csh.6.B2c"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "csh.1.A1",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does P.S.U. stand for?",
+   "points": [
+    {
+     "text": "Power Supply Unit.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Power Supply Unit.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.1.A2",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does G.P.U. stand for?",
+   "points": [
+    {
+     "text": "Graphics Processing Unit.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Graphics Processing Unit.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.1.A3",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by the term firmware?",
+   "points": [
+    {
+     "text": "Software stored (embedded) on a hardware chip that lets the device operate, e.g. the BIOS/UEFI.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Software stored (embedded) on a hardware chip that lets the device operate, e.g. the BIOS/UEFI.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.1.A4",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What slot does a sound card fit into on a motherboard?",
+   "points": [
+    {
+     "text": "An expansion slot (a PCI Express / PCIe slot).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "An expansion slot (a PCI Express / PCIe slot).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.1.A5",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the function of the PSU?",
+   "points": [
+    {
+     "text": "It converts AC mains electricity into the low-voltage DC power needed by the components.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It converts AC mains electricity into the low-voltage DC power needed by the components.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.1.A6",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one DC voltage supplied by a PC power supply.",
+   "points": [
+    {
+     "text": "Any one: +12 V, +5 V or +3.3 V.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any one: +12 V, +5 V or +3.3 V.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A7",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a motherboard?",
+   "points": [
+    {
+     "text": "The main circuit board that connects all the components of the computer together.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The main circuit board that connects all the components of the computer together.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A8",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Name the connector that supplies the main power to the motherboard.",
+   "points": [
+    {
+     "text": "The 24-pin ATX power connector.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The 24-pin ATX power connector.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A9",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by the term form factor?",
+   "points": [
+    {
+     "text": "The standard size, shape and layout of a component, e.g. ATX or Micro-ATX motherboards.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The standard size, shape and layout of a component, e.g. ATX or Micro-ATX motherboards.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A10",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does A.T.X. stand for?",
+   "points": [
+    {
+     "text": "Advanced Technology eXtended (a standard form factor for motherboards, cases and PSUs).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Advanced Technology eXtended (a standard form factor for motherboards, cases and PSUs).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A11",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a peripheral device?",
+   "points": [
+    {
+     "text": "A device connected to the computer from the outside to input or output data, e.g. a printer or keyboard.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A device connected to the computer from the outside to input or output data, e.g. a printer or keyboard.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A12",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does N.I.C. stand for?",
+   "points": [
+    {
+     "text": "Network Interface Card.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Network Interface Card.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A13",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one difference between hardware and software.",
+   "points": [
+    {
+     "text": "Hardware is the physical parts you can touch; software is the programs/instructions that run on it.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Hardware is the physical parts you can touch; software is the programs/instructions that run on it.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A14",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is an optical drive? Give one example of optical media.",
+   "points": [
+    {
+     "text": "A drive that uses a laser to read (and write) discs, e.g. CD, DVD or Blu-ray.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A drive that uses a laser to read (and write) discs, e.g. CD, DVD or Blu-ray.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.A15",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Which port on a PC is blue, has 15 holes and carries an analogue video signal?",
+   "points": [
+    {
+     "text": "VGA (Video Graphics Array).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "VGA (Video Graphics Array).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S1",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 4,
+   "q": "Name the four basic functions of a computer system and give one example device or part for each.",
+   "points": [
+    {
+     "text": "Input, e.g. keyboard / mouse",
+     "marks": 1
+    },
+    {
+     "text": "Processing, e.g. CPU",
+     "marks": 1
+    },
+    {
+     "text": "Output, e.g. monitor / printer",
+     "marks": 1
+    },
+    {
+     "text": "Storage, e.g. SSD / hard disk",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Input, e.g. keyboard / mouse\nProcessing, e.g. CPU\nOutput, e.g. monitor / printer\nStorage, e.g. SSD / hard disk",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S2",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between primary and secondary storage. Give one example of each.",
+   "points": [
+    {
+     "text": "Primary storage is used directly by the CPU and is mostly volatile, e.g. RAM",
+     "marks": 1
+    },
+    {
+     "text": "Secondary storage keeps data long-term, even with the power off, e.g. SSD / HDD",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Primary storage is used directly by the CPU and is mostly volatile, e.g. RAM\nSecondary storage keeps data long-term, even with the power off, e.g. SSD / HDD",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S3",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the function of the chipset on a motherboard.",
+   "points": [
+    {
+     "text": "A set of chips that controls the flow of data between the CPU, memory, expansion slots and ports",
+     "marks": 1
+    },
+    {
+     "text": "It decides the board’s features and compatibility, e.g. which CPUs are supported and how many USB/SATA ports there are",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A set of chips that controls the flow of data between the CPU, memory, expansion slots and ports\nIt decides the board’s features and compatibility, e.g. which CPUs are supported and how many USB/SATA ports there are",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S4",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 3,
+   "q": "Name three power connectors that come from a PSU and state what each one supplies.",
+   "points": [
+    {
+     "text": "24-pin ATX: main power to the motherboard",
+     "marks": 1
+    },
+    {
+     "text": "4/8-pin EPS (CPU): extra power for the processor",
+     "marks": 1
+    },
+    {
+     "text": "SATA power: drives (HDD/SSD/DVD) OR 6+2-pin PCIe: graphics card",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "24-pin ATX: main power to the motherboard\n4/8-pin EPS (CPU): extra power for the processor\nSATA power: drives (HDD/SSD/DVD) OR 6+2-pin PCIe: graphics card",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S5",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe how an optical drive reads data, and name two types of optical disc.",
+   "points": [
+    {
+     "text": "A laser shines on the spinning disc; the reflections from pits and flat areas (lands) are read as 1s and 0s",
+     "marks": 1
+    },
+    {
+     "text": "Any two: CD, DVD, Blu-ray",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A laser shines on the spinning disc; the reflections from pits and flat areas (lands) are read as 1s and 0s\nAny two: CD, DVD, Blu-ray",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S6",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Name two types of expansion card and state what each one adds to a computer.",
+   "points": [
+    {
+     "text": "Any two, e.g. graphics card: creates/improves the picture for the monitor",
+     "marks": 1
+    },
+    {
+     "text": "Sound card: better audio; network card (NIC): network connection; USB card: more ports",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any two, e.g. graphics card: creates/improves the picture for the monitor\nSound card: better audio; network card (NIC): network connection; USB card: more ports",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S7",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two current technologies in computer hardware or mobile computing.",
+   "points": [
+    {
+     "text": "Any two with a short description, e.g. NVMe SSDs: very fast storage on PCIe/M.2; smartphones/tablets: powerful mobile computers with touch screens",
+     "marks": 1
+    },
+    {
+     "text": "AI PCs with an NPU; USB4/Thunderbolt; Wi-Fi 6/7; 3D/4D printing; cloud storage",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any two with a short description, e.g. NVMe SSDs: very fast storage on PCIe/M.2; smartphones/tablets: powerful mobile computers with touch screens\nAI PCs with an NPU; USB4/Thunderbolt; Wi-Fi 6/7; 3D/4D printing; cloud storage",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.S8",
+   "module": "csh",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Compare HDMI and VGA connections.",
+   "points": [
+    {
+     "text": "HDMI is digital and carries video AND audio",
+     "marks": 1
+    },
+    {
+     "text": "VGA is older, analogue, carries video only (blue 15-pin connector)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "HDMI is digital and carries video AND audio\nVGA is older, analogue, carries video only (blue 15-pin connector)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B1a",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the following terms: firmware; peripheral; expansion slot; form factor.",
+   "group": "csh.1.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Firmware: software stored on a hardware chip so the device can work, e.g. BIOS",
+     "marks": 1
+    },
+    {
+     "text": "Peripheral: an external device connected to the computer, e.g. printer",
+     "marks": 1
+    },
+    {
+     "text": "Expansion slot: a slot on the motherboard for adding cards (PCIe)",
+     "marks": 1
+    },
+    {
+     "text": "Form factor: the standard size/shape of a part, e.g. ATX",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Firmware: software stored on a hardware chip so the device can work, e.g. BIOS\nPeripheral: an external device connected to the computer, e.g. printer\nExpansion slot: a slot on the motherboard for adding cards (PCIe)\nForm factor: the standard size/shape of a part, e.g. ATX",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B1b",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "What is the function of the PSU? Name two connectors that come from the PSU and what each one powers.",
+   "group": "csh.1.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Converts AC mains power into low-voltage DC for the components",
+     "marks": 1
+    },
+    {
+     "text": "e.g. 24-pin ATX: motherboard",
+     "marks": 1
+    },
+    {
+     "text": "e.g. SATA power: drives / PCIe: graphics card / 8-pin: CPU",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Converts AC mains power into low-voltage DC for the components\ne.g. 24-pin ATX: motherboard\ne.g. SATA power: drives / PCIe: graphics card / 8-pin: CPU",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B1c",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Name three components found on a motherboard and give the function of each.",
+   "group": "csh.1.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Any three with function (1 each): CPU socket: holds the processor; RAM slots: hold the memory",
+     "marks": 2
+    },
+    {
+     "text": "Chipset: controls data flow; PCIe slot: expansion cards; CMOS battery: keeps settings; SATA ports: drives",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any three with function (1 each): CPU socket: holds the processor; RAM slots: hold the memory\nChipset: controls data flow; PCIe slot: expansion cards; CMOS battery: keeps settings; SATA ports: drives",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B2a",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe the four basic functions of a computer system, giving one example device for each.",
+   "group": "csh.1.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Input: data goes in, e.g. keyboard",
+     "marks": 1
+    },
+    {
+     "text": "Processing: data is worked on, e.g. CPU",
+     "marks": 1
+    },
+    {
+     "text": "Output: results come out, e.g. monitor",
+     "marks": 1
+    },
+    {
+     "text": "Storage: data is kept for later, e.g. SSD",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Input: data goes in, e.g. keyboard\nProcessing: data is worked on, e.g. CPU\nOutput: results come out, e.g. monitor\nStorage: data is kept for later, e.g. SSD",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B2b",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the difference between hardware, software and firmware.",
+   "group": "csh.1.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Hardware: the physical parts of the computer",
+     "marks": 1
+    },
+    {
+     "text": "Software: programs and instructions that run on the hardware, e.g. Windows",
+     "marks": 1
+    },
+    {
+     "text": "Firmware: software built into a hardware chip, e.g. BIOS",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Hardware: the physical parts of the computer\nSoftware: programs and instructions that run on the hardware, e.g. Windows\nFirmware: software built into a hardware chip, e.g. BIOS",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.1.B2c",
+   "module": "csh",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Current technologies: explain what is meant by 3D printing and 4D printing, and give one use of 3D printing.",
+   "group": "csh.1.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "3D printing builds a solid object layer by layer from a digital design, e.g. melted plastic",
+     "marks": 1
+    },
+    {
+     "text": "4D printing: 3D-printed objects made from smart materials that change shape over time when heated, wet etc.",
+     "marks": 1
+    },
+    {
+     "text": "Use, e.g. prototypes, replacement parts, medical implants/prosthetics, school projects",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "3D printing builds a solid object layer by layer from a digital design, e.g. melted plastic\n4D printing: 3D-printed objects made from smart materials that change shape over time when heated, wet etc.\nUse, e.g. prototypes, replacement parts, medical implants/prosthetics, school projects",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A5",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Explain the term quad core in relation to a processor.",
+   "points": [
+    {
+     "text": "The CPU has four cores (processing units) in one chip that can each process tasks at the same time.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The CPU has four cores (processing units) in one chip that can each process tasks at the same time.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.2.A1",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does C.P.U. stand for?",
+   "points": [
+    {
+     "text": "Central Processing Unit.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Central Processing Unit.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A2",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does A.L.U. stand for?",
+   "points": [
+    {
+     "text": "Arithmetic Logic Unit.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Arithmetic Logic Unit.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A3",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the function of the ALU?",
+   "points": [
+    {
+     "text": "It carries out arithmetic (e.g. add, subtract) and logic (e.g. AND, OR, compare) operations.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It carries out arithmetic (e.g. add, subtract) and logic (e.g. AND, OR, compare) operations.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A4",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the function of the Control Unit (CU)?",
+   "points": [
+    {
+     "text": "It fetches and decodes instructions and sends control signals to manage the other parts of the CPU.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It fetches and decodes instructions and sends control signals to manage the other parts of the CPU.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A6",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a thread?",
+   "points": [
+    {
+     "text": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A7",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a register?",
+   "points": [
+    {
+     "text": "A very small, very fast storage location inside the CPU that holds one value it is working on.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A very small, very fast storage location inside the CPU that holds one value it is working on.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A8",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What does the Program Counter (PC) hold?",
+   "points": [
+    {
+     "text": "The memory address of the next instruction to be fetched.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The memory address of the next instruction to be fetched.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A9",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is cache memory?",
+   "points": [
+    {
+     "text": "A small amount of very fast memory inside the CPU that holds data/instructions used often.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A small amount of very fast memory inside the CPU that holds data/instructions used often.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A10",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "In what unit is the clock speed of a modern CPU measured?",
+   "points": [
+    {
+     "text": "Gigahertz (GHz): billions of clock cycles per second.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Gigahertz (GHz): billions of clock cycles per second.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A11",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is overclocking?",
+   "points": [
+    {
+     "text": "Running a CPU (or GPU/RAM) faster than the speed set by the manufacturer.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Running a CPU (or GPU/RAM) faster than the speed set by the manufacturer.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A12",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the CPU multiplier?",
+   "points": [
+    {
+     "text": "The number that the base (bus) clock is multiplied by to give the CPU’s clock speed.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The number that the base (bus) clock is multiplied by to give the CPU’s clock speed.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A13",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the purpose of thermal paste?",
+   "points": [
+    {
+     "text": "It fills the tiny gaps between the CPU and the heatsink so heat moves away from the CPU better.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It fills the tiny gaps between the CPU and the heatsink so heat moves away from the CPU better.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A14",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does T.D.P. stand for?",
+   "points": [
+    {
+     "text": "Thermal Design Power (the heat a cooler must remove, in watts).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Thermal Design Power (the heat a cooler must remove, in watts).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.A15",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a CPU socket?",
+   "points": [
+    {
+     "text": "The connector on the motherboard that holds the CPU; the CPU and socket type must match (e.g. AM5, LGA 1700).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The connector on the motherboard that holds the CPU; the CPU and socket type must match (e.g. AM5, LGA 1700).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S1",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 3,
+   "q": "Describe the three stages of the fetch-decode-execute cycle.",
+   "points": [
+    {
+     "text": "Fetch: the next instruction is copied from RAM into the CPU (address from the Program Counter)",
+     "marks": 1
+    },
+    {
+     "text": "Decode: the Control Unit works out what the instruction means",
+     "marks": 1
+    },
+    {
+     "text": "Execute: the instruction is carried out, e.g. the ALU does a calculation",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Fetch: the next instruction is copied from RAM into the CPU (address from the Program Counter)\nDecode: the Control Unit works out what the instruction means\nExecute: the instruction is carried out, e.g. the ALU does a calculation",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S2",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the role of the MAR and the MDR.",
+   "points": [
+    {
+     "text": "MAR (Memory Address Register) holds the address in memory that is to be read from or written to",
+     "marks": 1
+    },
+    {
+     "text": "MDR (Memory Data Register) holds the data/instruction that has just been read from memory or is about to be written",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "MAR (Memory Address Register) holds the address in memory that is to be read from or written to\nMDR (Memory Data Register) holds the data/instruction that has just been read from memory or is about to be written",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S3",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "A CPU has a base clock of 100 MHz and a multiplier of 42. Calculate its clock speed. Show your working.",
+   "points": [
+    {
+     "text": "100 MHz × 42 = 4,200 MHz",
+     "marks": 1
+    },
+    {
+     "text": "= 4.2 GHz",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "100 MHz × 42 = 4,200 MHz\n= 4.2 GHz",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S4",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Give one advantage and one disadvantage of overclocking a CPU.",
+   "points": [
+    {
+     "text": "Advantage: more performance / faster processing without buying new hardware",
+     "marks": 1
+    },
+    {
+     "text": "Disadvantage: more heat / instability and crashes / shorter life / may void the warranty",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Advantage: more performance / faster processing without buying new hardware\nDisadvantage: more heat / instability and crashes / shorter life / may void the warranty",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S5",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why a quad-core CPU can be faster than a single-core CPU with the same clock speed.",
+   "points": [
+    {
+     "text": "Four cores can work on four tasks (threads) at the same time",
+     "marks": 1
+    },
+    {
+     "text": "So multitasking and programs that use many threads run faster",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Four cores can work on four tasks (threads) at the same time\nSo multitasking and programs that use many threads run faster",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S6",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain the difference between L1, L2 and L3 cache.",
+   "points": [
+    {
+     "text": "L1: smallest and fastest, inside each core",
+     "marks": 1
+    },
+    {
+     "text": "L2: larger and a little slower, usually one per core",
+     "marks": 1
+    },
+    {
+     "text": "L3: largest and slowest of the three, shared by all cores",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "L1: smallest and fastest, inside each core\nL2: larger and a little slower, usually one per core\nL3: largest and slowest of the three, shared by all cores",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S7",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 3,
+   "q": "List three factors that affect the performance of a CPU.",
+   "points": [
+    {
+     "text": "Clock speed",
+     "marks": 1
+    },
+    {
+     "text": "Number of cores (and threads)",
+     "marks": 1
+    },
+    {
+     "text": "Cache size (also accept: architecture / word size)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Clock speed\nNumber of cores (and threads)\nCache size (also accept: architecture / word size)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.S8",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a 32-bit and a 64-bit processor.",
+   "points": [
+    {
+     "text": "A 64-bit CPU handles 64 bits at a time, a 32-bit CPU handles 32 bits",
+     "marks": 1
+    },
+    {
+     "text": "A 32-bit system can use only about 4 GB of RAM; a 64-bit system can use far more",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A 64-bit CPU handles 64 bits at a time, a 32-bit CPU handles 32 bits\nA 32-bit system can use only about 4 GB of RAM; a 64-bit system can use far more",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B1a",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO1, LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the following terms in relation to a processor: quad core; a thread; cache; clock speed.",
+   "group": "csh.2.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Quad core: four processing cores in one CPU chip",
+     "marks": 1
+    },
+    {
+     "text": "Thread: a small part of a task that can run on a core",
+     "marks": 1
+    },
+    {
+     "text": "Cache: small, very fast memory in the CPU for frequently used data",
+     "marks": 1
+    },
+    {
+     "text": "Clock speed: number of cycles per second, measured in GHz",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Quad core: four processing cores in one CPU chip\nThread: a small part of a task that can run on a core\nCache: small, very fast memory in the CPU for frequently used data\nClock speed: number of cycles per second, measured in GHz",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B1b",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe the function of each of the following: the ALU, the Control Unit, registers.",
+   "group": "csh.2.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "ALU: performs arithmetic and logic operations",
+     "marks": 1
+    },
+    {
+     "text": "CU: fetches/decodes instructions and controls the CPU and data flow",
+     "marks": 1
+    },
+    {
+     "text": "Registers: tiny, very fast storage inside the CPU holding the values being worked on",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "ALU: performs arithmetic and logic operations\nCU: fetches/decodes instructions and controls the CPU and data flow\nRegisters: tiny, very fast storage inside the CPU holding the values being worked on",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B1c",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "What is overclocking? Give one advantage and one risk of overclocking.",
+   "group": "csh.2.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Running the CPU faster than its rated clock speed, e.g. by raising the multiplier",
+     "marks": 1
+    },
+    {
+     "text": "Advantage: better performance at no extra cost",
+     "marks": 1
+    },
+    {
+     "text": "Risk: overheating / instability / reduced life / voided warranty",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Running the CPU faster than its rated clock speed, e.g. by raising the multiplier\nAdvantage: better performance at no extra cost\nRisk: overheating / instability / reduced life / voided warranty",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B2a",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe in detail the fetch-decode-execute cycle, referring to the registers used.",
+   "group": "csh.2.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "The PC holds the address of the next instruction; it is copied to the MAR and the PC is increased by 1",
+     "marks": 1
+    },
+    {
+     "text": "The instruction at that address is fetched from RAM into the MDR, then copied to the CIR",
+     "marks": 1
+    },
+    {
+     "text": "The CU decodes the instruction in the CIR",
+     "marks": 1
+    },
+    {
+     "text": "The instruction is executed, e.g. the ALU calculates and stores the result in the accumulator; then the cycle repeats",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The PC holds the address of the next instruction; it is copied to the MAR and the PC is increased by 1\nThe instruction at that address is fetched from RAM into the MDR, then copied to the CIR\nThe CU decodes the instruction in the CIR\nThe instruction is executed, e.g. the ALU calculates and stores the result in the accumulator; then the cycle repeats",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B2b",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO2, LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "A CPU has a base clock of 100 MHz and a multiplier of 36. Calculate its clock speed and explain what this speed means.",
+   "group": "csh.2.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "100 × 36 = 3,600 MHz",
+     "marks": 1
+    },
+    {
+     "text": "= 3.6 GHz",
+     "marks": 1
+    },
+    {
+     "text": "The CPU completes 3.6 billion clock cycles every second",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "100 × 36 = 3,600 MHz\n= 3.6 GHz\nThe CPU completes 3.6 billion clock cycles every second",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.2.B2c",
+   "module": "csh",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain why a CPU needs a cooling system and name two parts of a typical CPU cooling system.",
+   "group": "csh.2.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "The CPU produces a lot of heat; too much heat makes it slow down (throttle), become unstable or be damaged",
+     "marks": 1
+    },
+    {
+     "text": "Any two: heatsink, fan, thermal paste, liquid cooler/radiator",
+     "marks": 2
+    }
+   ],
+   "accept": [],
+   "answer": "The CPU produces a lot of heat; too much heat makes it slow down (throttle), become unstable or be damaged\nAny two: heatsink, fan, thermal paste, liquid cooler/radiator",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A1",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the function of a trace on the motherboard?",
+   "points": [
+    {
+     "text": "A copper (metal) line on the motherboard that carries electrical signals between components.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A copper (metal) line on the motherboard that carries electrical signals between components.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.3.A3",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one factor that determines the speed of data transfer of a bus.",
+   "points": [
+    {
+     "text": "The bus width OR the bus speed (clock frequency).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The bus width OR the bus speed (clock frequency).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.3.A2",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a bus in a computer system?",
+   "points": [
+    {
+     "text": "A set of wires/paths that carries data, addresses and control signals between components.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A set of wires/paths that carries data, addresses and control signals between components.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A4",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "Explain the term FSB.",
+   "points": [
+    {
+     "text": "Front-Side Bus: the bus that connects the CPU to the northbridge and main memory (RAM).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Front-Side Bus: the bus that connects the CPU to the northbridge and main memory (RAM).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A5",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the back-side bus (BSB)?",
+   "points": [
+    {
+     "text": "The bus that connects the CPU to its L2 cache.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The bus that connects the CPU to its L2 cache.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A6",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What does the address bus carry?",
+   "points": [
+    {
+     "text": "The memory address (location) that the CPU wants to read from or write to.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The memory address (location) that the CPU wants to read from or write to.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A7",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "Which bus is bidirectional (two-way): the data bus or the address bus?",
+   "points": [
+    {
+     "text": "The data bus.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The data bus.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A8",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What does the control bus carry?",
+   "points": [
+    {
+     "text": "Control signals, e.g. read, write, clock and interrupt signals.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Control signals, e.g. read, write, clock and interrupt signals.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A9",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by bus width?",
+   "points": [
+    {
+     "text": "The number of bits that can be sent along the bus at the same time (e.g. 64 bits).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The number of bits that can be sent along the bus at the same time (e.g. 64 bits).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A10",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the function of the system clock?",
+   "points": [
+    {
+     "text": "It sends regular pulses that keep (synchronise) all the components working in step.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It sends regular pulses that keep (synchronise) all the components working in step.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A11",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is bandwidth?",
+   "points": [
+    {
+     "text": "The amount of data that can be moved along a bus/connection per second.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The amount of data that can be moved along a bus/connection per second.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A12",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What does PCIe stand for?",
+   "points": [
+    {
+     "text": "Peripheral Component Interconnect Express.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Peripheral Component Interconnect Express.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A13",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What does USB stand for?",
+   "points": [
+    {
+     "text": "Universal Serial Bus.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Universal Serial Bus.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A14",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What does SATA stand for?",
+   "points": [
+    {
+     "text": "Serial ATA (Serial Advanced Technology Attachment).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Serial ATA (Serial Advanced Technology Attachment).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A15",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What was the job of the northbridge on older motherboards?",
+   "points": [
+    {
+     "text": "It connected the CPU (via the FSB) to the fast parts: RAM and the graphics slot.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It connected the CPU (via the FSB) to the fast parts: RAM and the graphics slot.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.A16",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the difference between the bus (base clock) frequency and the CPU frequency?",
+   "points": [
+    {
+     "text": "The bus frequency is the speed of the motherboard’s base clock (e.g. 100 MHz); the CPU frequency is that multiplied by the multiplier (e.g. × 36 = 3.6 GHz).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The bus frequency is the speed of the motherboard’s base clock (e.g. 100 MHz); the CPU frequency is that multiplied by the multiplier (e.g. × 36 = 3.6 GHz).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S1",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 3,
+   "q": "Name the three buses that make up the system bus and describe what each one carries.",
+   "points": [
+    {
+     "text": "Data bus: carries data and instructions, in both directions",
+     "marks": 1
+    },
+    {
+     "text": "Address bus: carries memory addresses, one way, from the CPU",
+     "marks": 1
+    },
+    {
+     "text": "Control bus: carries control signals such as read, write and clock",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Data bus: carries data and instructions, in both directions\nAddress bus: carries memory addresses, one way, from the CPU\nControl bus: carries control signals such as read, write and clock",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S2",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Calculate the bandwidth of a 64-bit bus running at 200 MHz. Show your working.",
+   "points": [
+    {
+     "text": "64 bits = 8 bytes per transfer",
+     "marks": 1
+    },
+    {
+     "text": "8 × 200,000,000 = 1,600,000,000 bytes/s = 1.6 GB/s (1,600 MB/s)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "64 bits = 8 bytes per transfer\n8 × 200,000,000 = 1,600,000,000 bytes/s = 1.6 GB/s (1,600 MB/s)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S3",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a serial bus and a parallel bus. Give one example of a serial bus.",
+   "points": [
+    {
+     "text": "Parallel: several bits sent at the same time on many wires; serial: one bit after another",
+     "marks": 1
+    },
+    {
+     "text": "Example: USB / SATA / PCIe",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Parallel: several bits sent at the same time on many wires; serial: one bit after another\nExample: USB / SATA / PCIe",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S4",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain what is meant by PCIe x1 and PCIe x16, and give a typical use of each.",
+   "points": [
+    {
+     "text": "The number is how many lanes (data paths) the slot has: x1 = 1 lane, x16 = 16 lanes (more bandwidth)",
+     "marks": 1
+    },
+    {
+     "text": "x1: sound/network card; x16: graphics card",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The number is how many lanes (data paths) the slot has: x1 = 1 lane, x16 = 16 lanes (more bandwidth)\nx1: sound/network card; x16: graphics card",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S5",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "On older motherboards, describe the roles of the northbridge and the southbridge.",
+   "points": [
+    {
+     "text": "Northbridge: connected the CPU to the fast parts (RAM and graphics) using the FSB",
+     "marks": 1
+    },
+    {
+     "text": "Southbridge: handled the slower I/O: USB, SATA/IDE, PCI slots, audio, BIOS",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Northbridge: connected the CPU to the fast parts (RAM and graphics) using the FSB\nSouthbridge: handled the slower I/O: USB, SATA/IDE, PCI slots, audio, BIOS",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S6",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain how a bit of data is represented on a line (wire) of a bus.",
+   "points": [
+    {
+     "text": "As a voltage: a high voltage represents 1 and a low/zero voltage represents 0",
+     "marks": 1
+    },
+    {
+     "text": "The receiving device checks the voltage at each clock tick to read the bit",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "As a voltage: a high voltage represents 1 and a low/zero voltage represents 0\nThe receiving device checks the voltage at each clock tick to read the bit",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S7",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2, LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "How many memory locations can be addressed by a 24-bit address bus? Show your working.",
+   "points": [
+    {
+     "text": "2²⁴",
+     "marks": 1
+    },
+    {
+     "text": "= 16,777,216 locations (16 MB if each holds one byte)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "2²⁴\n= 16,777,216 locations (16 MB if each holds one byte)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.S8",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between processor (system) buses and peripheral (expansion) buses. Give one example of each.",
+   "points": [
+    {
+     "text": "Processor buses connect the CPU to memory/chipset, e.g. FSB / memory bus",
+     "marks": 1
+    },
+    {
+     "text": "Peripheral buses connect expansion cards and external devices, e.g. PCIe / USB / SATA",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Processor buses connect the CPU to memory/chipset, e.g. FSB / memory bus\nPeripheral buses connect expansion cards and external devices, e.g. PCIe / USB / SATA",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B1a",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 4,
+   "q": "What is the function of a trace on the motherboard? Explain the terms data bus, address bus and control bus.",
+   "group": "csh.3.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Trace: copper line on the board that carries signals between components",
+     "marks": 1
+    },
+    {
+     "text": "Data bus: carries the data, two-way",
+     "marks": 1
+    },
+    {
+     "text": "Address bus: carries memory addresses from the CPU",
+     "marks": 1
+    },
+    {
+     "text": "Control bus: carries control signals (read/write/clock)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Trace: copper line on the board that carries signals between components\nData bus: carries the data, two-way\nAddress bus: carries memory addresses from the CPU\nControl bus: carries control signals (read/write/clock)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B1b",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the terms FSB and BSB, and explain why the speed of the FSB was important.",
+   "group": "csh.3.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "FSB: connects the CPU to the northbridge/RAM",
+     "marks": 1
+    },
+    {
+     "text": "BSB: connects the CPU to its L2 cache",
+     "marks": 1
+    },
+    {
+     "text": "All data between CPU and RAM had to pass over the FSB, so a slow FSB was a bottleneck for the whole PC",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "FSB: connects the CPU to the northbridge/RAM\nBSB: connects the CPU to its L2 cache\nAll data between CPU and RAM had to pass over the FSB, so a slow FSB was a bottleneck for the whole PC",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B1c",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 3,
+   "q": "Name two factors that determine the bandwidth of a bus, and calculate the bandwidth of a 32-bit bus running at 100 MHz.",
+   "group": "csh.3.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Bus width and bus speed (clock frequency)",
+     "marks": 1
+    },
+    {
+     "text": "32 bits = 4 bytes; 4 × 100,000,000",
+     "marks": 1
+    },
+    {
+     "text": "= 400,000,000 bytes/s = 400 MB/s",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Bus width and bus speed (clock frequency)\n32 bits = 4 bytes; 4 × 100,000,000\n= 400,000,000 bytes/s = 400 MB/s",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B2a",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe PCI Express (PCIe): what it is used for, what a lane is, and how PCIe versions differ.",
+   "group": "csh.3.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "The modern expansion bus/slot on the motherboard",
+     "marks": 1
+    },
+    {
+     "text": "Used for graphics cards, NVMe SSDs, network/sound cards",
+     "marks": 1
+    },
+    {
+     "text": "A lane is a serial data path (send + receive); slots have x1, x4, x8 or x16 lanes",
+     "marks": 1
+    },
+    {
+     "text": "Each new version (3.0, 4.0, 5.0) roughly doubles the speed per lane",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The modern expansion bus/slot on the motherboard\nUsed for graphics cards, NVMe SSDs, network/sound cards\nA lane is a serial data path (send + receive); slots have x1, x4, x8 or x16 lanes\nEach new version (3.0, 4.0, 5.0) roughly doubles the speed per lane",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B2b",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 3,
+   "q": "What does USB stand for? Give two advantages of USB.",
+   "group": "csh.3.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Universal Serial Bus",
+     "marks": 1
+    },
+    {
+     "text": "Any two: plug and play / hot-swappable; supplies power to devices; one standard for many devices; fast (up to 40 Gb/s USB4); many devices per controller",
+     "marks": 2
+    }
+   ],
+   "accept": [],
+   "answer": "Universal Serial Bus\nAny two: plug and play / hot-swappable; supplies power to devices; one standard for many devices; fast (up to 40 Gb/s USB4); many devices per controller",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.3.B2c",
+   "module": "csh",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the role of the system clock, and explain how the CPU can run faster than the bus.",
+   "group": "csh.3.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "The system clock sends regular pulses that synchronise all components",
+     "marks": 1
+    },
+    {
+     "text": "The bus runs at the base clock speed (e.g. 100 MHz)",
+     "marks": 1
+    },
+    {
+     "text": "The CPU multiplies the base clock by a multiplier, e.g. 100 MHz × 36 = 3.6 GHz",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The system clock sends regular pulses that synchronise all components\nThe bus runs at the base clock speed (e.g. 100 MHz)\nThe CPU multiplies the base clock by a multiplier, e.g. 100 MHz × 36 = 3.6 GHz",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A1",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by the term D.I.M.M.?",
+   "points": [
+    {
+     "text": "Dual Inline Memory Module: a RAM stick for desktop PCs.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Dual Inline Memory Module: a RAM stick for desktop PCs.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A2",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does S.O.D.I.M.M. stand for?",
+   "points": [
+    {
+     "text": "Small Outline Dual Inline Memory Module (low-profile RAM for laptops).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Small Outline Dual Inline Memory Module (low-profile RAM for laptops).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A3",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Which type of memory needs to be constantly refreshed: DRAM or SRAM?",
+   "points": [
+    {
+     "text": "DRAM (Dynamic RAM).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "DRAM (Dynamic RAM).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A5",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Explain the term volatile memory.",
+   "points": [
+    {
+     "text": "Memory that loses its contents when the power is turned off, e.g. RAM.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Memory that loses its contents when the power is turned off, e.g. RAM.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A6",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "Explain the term byte.",
+   "points": [
+    {
+     "text": "A group of 8 bits; the amount of data used to store one character.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A group of 8 bits; the amount of data used to store one character.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A10",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does C.M.O.S. stand for?",
+   "points": [
+    {
+     "text": "Complementary Metal Oxide Semiconductor.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Complementary Metal Oxide Semiconductor.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A11",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does E.E.P.R.O.M. stand for?",
+   "points": [
+    {
+     "text": "Electrically (also: Electronically) Erasable Programmable Read Only Memory.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Electrically (also: Electronically) Erasable Programmable Read Only Memory.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A14",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a buffer?",
+   "points": [
+    {
+     "text": "A location where data is stored temporarily while it is being moved between devices.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A location where data is stored temporarily while it is being moved between devices.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.S1",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two differences between a mechanical hard drive (HDD) and a solid-state drive (SSD).",
+   "points": [
+    {
+     "text": "Any two (1 each): HDD has moving parts (platters, arm), SSD has none",
+     "marks": 1
+    },
+    {
+     "text": "SSD is much faster; HDD is cheaper per GB; SSD is silent, uses less power and is more shock-resistant",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any two (1 each): HDD has moving parts (platters, arm), SSD has none\nSSD is much faster; HDD is cheaper per GB; SSD is silent, uses less power and is more shock-resistant",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.S2",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two possible interfaces with the motherboard that can be used by a solid-state drive.",
+   "points": [
+    {
+     "text": "SATA: 2.5\" SSD connected by SATA data and power cables (about 550 MB/s)",
+     "marks": 1
+    },
+    {
+     "text": "M.2 NVMe: small stick in an M.2 slot using PCIe lanes (much faster)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "SATA: 2.5\" SSD connected by SATA data and power cables (about 550 MB/s)\nM.2 NVMe: small stick in an M.2 slot using PCIe lanes (much faster)",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.S3",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain briefly the function of each of the following: S.O.D.I.M.M., C.M.O.S., E.E.P.R.O.M.",
+   "points": [
+    {
+     "text": "SODIMM: a small, low-profile RAM stick used in laptops",
+     "marks": 1
+    },
+    {
+     "text": "CMOS: a chip that stores BIOS settings (date/time, boot order), kept alive by a battery",
+     "marks": 1
+    },
+    {
+     "text": "EEPROM: re-writable non-volatile (flash) memory with no moving parts, e.g. holds the BIOS",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "SODIMM: a small, low-profile RAM stick used in laptops\nCMOS: a chip that stores BIOS settings (date/time, boot order), kept alive by a battery\nEEPROM: re-writable non-volatile (flash) memory with no moving parts, e.g. holds the BIOS",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.S7",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two differences between DRAM and SRAM.",
+   "points": [
+    {
+     "text": "DRAM must be constantly refreshed; SRAM does not need refreshing",
+     "marks": 1
+    },
+    {
+     "text": "SRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "DRAM must be constantly refreshed; SRAM does not need refreshing\nSRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.A4",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "Which type of RAM is used for CPU cache?",
+   "points": [
+    {
+     "text": "SRAM (Static RAM).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "SRAM (Static RAM).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A7",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a bit?",
+   "points": [
+    {
+     "text": "A binary digit: a single 0 or 1.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A binary digit: a single 0 or 1.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A8",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does R.A.M. stand for?",
+   "points": [
+    {
+     "text": "Random Access Memory.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Random Access Memory.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A9",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does R.O.M. stand for?",
+   "points": [
+    {
+     "text": "Read Only Memory.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Read Only Memory.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A12",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "Convert the binary number 1010 into decimal.",
+   "points": [
+    {
+     "text": "10 (8 + 2).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "10 (8 + 2).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A13",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "How many bytes are in one kilobyte (KB)?",
+   "points": [
+    {
+     "text": "1,024 bytes.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "1,024 bytes.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A15",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What does N.V.M.e. stand for?",
+   "points": [
+    {
+     "text": "Non-Volatile Memory Express.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Non-Volatile Memory Express.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A16",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "Why do computers use the binary number system?",
+   "points": [
+    {
+     "text": "Because their electronic switches (transistors) have only two states: on (1) and off (0).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Because their electronic switches (transistors) have only two states: on (1) and off (0).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.A17",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "term",
+   "marks": 1,
+   "q": "Which computer pioneer built one of the first electronic digital computers to use binary numbers?",
+   "points": [
+    {
+     "text": "John Atanasoff (with Clifford Berry): the Atanasoff–Berry Computer (ABC), 1937–42.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "John Atanasoff (with Clifford Berry): the Atanasoff–Berry Computer (ABC), 1937–42.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S4",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Convert the binary number 11001010 into decimal. Show your working.",
+   "points": [
+    {
+     "text": "128 + 64 + 8 + 2",
+     "marks": 1
+    },
+    {
+     "text": "= 202",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "128 + 64 + 8 + 2\n= 202",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S5",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Convert the decimal number 100 into an 8-bit binary number. Show your working.",
+   "points": [
+    {
+     "text": "100 = 64 + 32 + 4",
+     "marks": 1
+    },
+    {
+     "text": "= 01100100",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "100 = 64 + 32 + 4\n= 01100100",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S6",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain how the number of address lines is related to memory capacity. How many locations can 32 address lines reach?",
+   "points": [
+    {
+     "text": "Each address line carries one bit, so n lines give 2ⁿ different addresses",
+     "marks": 1
+    },
+    {
+     "text": "More address lines = more memory can be used",
+     "marks": 1
+    },
+    {
+     "text": "32 lines: 2³² = 4,294,967,296 locations (4 GB)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Each address line carries one bit, so n lines give 2ⁿ different addresses\nMore address lines = more memory can be used\n32 lines: 2³² = 4,294,967,296 locations (4 GB)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S8",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the terms virtual memory and buffer.",
+   "points": [
+    {
+     "text": "Virtual memory: part of the disk used as extra RAM when real RAM is full (much slower)",
+     "marks": 1
+    },
+    {
+     "text": "Buffer: temporary storage for data being moved between devices of different speeds, e.g. printer buffer",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Virtual memory: part of the disk used as extra RAM when real RAM is full (much slower)\nBuffer: temporary storage for data being moved between devices of different speeds, e.g. printer buffer",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S9",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 3,
+   "q": "Name three main parts of a hard disk drive and describe the job of each.",
+   "points": [
+    {
+     "text": "Platters: spinning magnetic disks that store the data",
+     "marks": 1
+    },
+    {
+     "text": "Read/write head: reads and writes the magnetic data",
+     "marks": 1
+    },
+    {
+     "text": "Actuator arm: moves the head across the platter (also accept: spindle motor spins the platters)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Platters: spinning magnetic disks that store the data\nRead/write head: reads and writes the magnetic data\nActuator arm: moves the head across the platter (also accept: spindle motor spins the platters)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.B2a",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe two differences between a mechanical hard drive and a solid-state drive. Describe two possible interfaces with the motherboard that can be used by a solid-state drive.",
+   "group": "csh.4.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Difference 1, e.g. HDD has moving parts, SSD has none",
+     "marks": 1
+    },
+    {
+     "text": "Difference 2, e.g. SSD is faster / HDD cheaper per GB",
+     "marks": 1
+    },
+    {
+     "text": "SATA",
+     "marks": 1
+    },
+    {
+     "text": "M.2 NVMe (PCIe)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Difference 1, e.g. HDD has moving parts, SSD has none\nDifference 2, e.g. SSD is faster / HDD cheaper per GB\nSATA\nM.2 NVMe (PCIe)",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.4.B2b",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the difference between a DIMM and a SODIMM. Why can a DDR4 stick not be fitted in a DDR5 slot?",
+   "group": "csh.4.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "DIMM: full-size RAM module for desktops",
+     "marks": 1
+    },
+    {
+     "text": "SODIMM: smaller RAM module for laptops",
+     "marks": 1
+    },
+    {
+     "text": "The notch (key) is in a different place, and the voltages/signals are different",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "DIMM: full-size RAM module for desktops\nSODIMM: smaller RAM module for laptops\nThe notch (key) is in a different place, and the voltages/signals are different",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.B2c",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the difference between RAM and ROM. What information is stored in the CMOS?",
+   "group": "csh.4.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "RAM is volatile read/write working memory",
+     "marks": 1
+    },
+    {
+     "text": "ROM is non-volatile, mostly read-only, and holds firmware such as the BIOS",
+     "marks": 1
+    },
+    {
+     "text": "CMOS stores BIOS settings such as date/time, boot order and passwords",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "RAM is volatile read/write working memory\nROM is non-volatile, mostly read-only, and holds firmware such as the BIOS\nCMOS stores BIOS settings such as date/time, boot order and passwords",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.B1a",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the terms bit, byte and kilobyte, and explain why computers use binary.",
+   "group": "csh.4.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Bit: a single binary digit, 0 or 1",
+     "marks": 1
+    },
+    {
+     "text": "Byte: 8 bits, enough to store one character",
+     "marks": 1
+    },
+    {
+     "text": "Kilobyte: 1,024 bytes",
+     "marks": 1
+    },
+    {
+     "text": "Binary: transistors are switches with two states, on (1) and off (0)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Bit: a single binary digit, 0 or 1\nByte: 8 bits, enough to store one character\nKilobyte: 1,024 bytes\nBinary: transistors are switches with two states, on (1) and off (0)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.B1b",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "Convert the binary number 01101101 into decimal, and convert 37 into 8-bit binary.",
+   "group": "csh.4.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "64 + 32 + 8 + 4 + 1 = 109",
+     "marks": 1
+    },
+    {
+     "text": "37 = 32 + 4 + 1",
+     "marks": 1
+    },
+    {
+     "text": "= 00100101",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "64 + 32 + 8 + 4 + 1 = 109\n37 = 32 + 4 + 1\n= 00100101",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.B1c",
+   "module": "csh",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "A CPU has 16 address lines. How many memory locations can it address? Explain your answer.",
+   "group": "csh.4.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Each line is 1 bit, so the number of addresses is 2 to the power of the number of lines",
+     "marks": 1
+    },
+    {
+     "text": "2¹⁶",
+     "marks": 1
+    },
+    {
+     "text": "= 65,536 locations (64 KB if each location holds one byte)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Each line is 1 bit, so the number of addresses is 2 to the power of the number of lines\n2¹⁶\n= 65,536 locations (64 KB if each location holds one byte)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A1",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What does B.I.O.S. stand for?",
+   "points": [
+    {
+     "text": "Basic Input Output System.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Basic Input Output System.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.A2",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What does U.E.F.I. stand for?",
+   "points": [
+    {
+     "text": "Unified Extensible Firmware Interface.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Unified Extensible Firmware Interface.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.A3",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What does P.O.S.T. stand for?",
+   "points": [
+    {
+     "text": "Power-On Self-Test.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Power-On Self-Test.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.A4",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by a hard (cold) boot?",
+   "points": [
+    {
+     "text": "Starting the computer from completely off, by switching the power off and on (power button).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Starting the computer from completely off, by switching the power off and on (power button).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.A5",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by a soft (warm) boot?",
+   "points": [
+    {
+     "text": "Restarting the computer while it is still powered on, e.g. Start → Restart or Ctrl+Alt+Delete.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Restarting the computer while it is still powered on, e.g. Start → Restart or Ctrl+Alt+Delete.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.S1",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two advantages of UEFI over BIOS.",
+   "points": [
+    {
+     "text": "Any two (1 each): user-friendly graphical interface with mouse support",
+     "marks": 1
+    },
+    {
+     "text": "Supports boot drives over 2 TB (GPT); faster boot; Secure Boot; more features for managing hardware",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any two (1 each): user-friendly graphical interface with mouse support\nSupports boot drives over 2 TB (GPT); faster boot; Secure Boot; more features for managing hardware",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.S2",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "What is the function of the POST? Give two examples of components covered by the POST.",
+   "points": [
+    {
+     "text": "It runs a series of tests on vital components at start-up to make sure they are working",
+     "marks": 1
+    },
+    {
+     "text": "Any two: RAM, CPU, video card, keyboard (½ each)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It runs a series of tests on vital components at start-up to make sure they are working\nAny two: RAM, CPU, video card, keyboard (½ each)",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.S3",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain what each of the following terms mean: hard boot; soft boot.",
+   "points": [
+    {
+     "text": "Hard boot: powering the computer fully off and then on again",
+     "marks": 1
+    },
+    {
+     "text": "Soft boot: restarting the computer without fully powering it off, e.g. Restart",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Hard boot: powering the computer fully off and then on again\nSoft boot: restarting the computer without fully powering it off, e.g. Restart",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.A6",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "Where does the term \"boot\" come from?",
+   "points": [
+    {
+     "text": "From \"bootstrapping\": pulling yourself up by your bootstraps (a small program loads bigger ones).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "From \"bootstrapping\": pulling yourself up by your bootstraps (a small program loads bigger ones).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A7",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "Name one component that is checked during the POST.",
+   "points": [
+    {
+     "text": "Any one: RAM, CPU, video card, keyboard, drive controllers.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any one: RAM, CPU, video card, keyboard, drive controllers.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A8",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a beep code?",
+   "points": [
+    {
+     "text": "A pattern of beeps from the BIOS that reports a hardware error found during POST.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A pattern of beeps from the BIOS that reports a hardware error found during POST.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A9",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by the boot order?",
+   "points": [
+    {
+     "text": "The list of devices (SSD, USB, network) that the BIOS checks, in order, to find an operating system.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The list of devices (SSD, USB, network) that the BIOS checks, in order, to find an operating system.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A10",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What keeps the CMOS settings when the computer is unplugged?",
+   "points": [
+    {
+     "text": "The CMOS battery (a coin battery on the motherboard).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The CMOS battery (a coin battery on the motherboard).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A11",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the MBR?",
+   "points": [
+    {
+     "text": "Master Boot Record: the first sector of a drive, holding the boot code and the partition table.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Master Boot Record: the first sector of a drive, holding the boot code and the partition table.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A12",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the active partition?",
+   "points": [
+    {
+     "text": "The partition marked as bootable, which holds the operating system’s boot loader.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The partition marked as bootable, which holds the operating system’s boot loader.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A13",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What does G.P.T. stand for?",
+   "points": [
+    {
+     "text": "GUID Partition Table (the modern partition scheme used with UEFI).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "GUID Partition Table (the modern partition scheme used with UEFI).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A14",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "What is the Power Good signal?",
+   "points": [
+    {
+     "text": "A signal from the PSU telling the motherboard that the voltages are stable, so the CPU can start.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A signal from the PSU telling the motherboard that the voltages are stable, so the CPU can start.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.A15",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "term",
+   "marks": 1,
+   "q": "Which key is commonly pressed at start-up to enter BIOS/UEFI setup?",
+   "points": [
+    {
+     "text": "Delete (DEL) or F2.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Delete (DEL) or F2.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.S4",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO5, LO6",
+   "type": "short",
+   "marks": 4,
+   "q": "Describe the main stages of the boot sequence, in order, from pressing the power button to the operating system loading.",
+   "points": [
+    {
+     "text": "Power on: PSU sends Power Good; the CPU starts running the BIOS/UEFI code",
+     "marks": 1
+    },
+    {
+     "text": "BIOS runs the POST to test the hardware",
+     "marks": 1
+    },
+    {
+     "text": "BIOS reads CMOS settings and finds a boot device using the boot order",
+     "marks": 1
+    },
+    {
+     "text": "The MBR/boot loader is read and loads the operating system into RAM",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Power on: PSU sends Power Good; the CPU starts running the BIOS/UEFI code\nBIOS runs the POST to test the hardware\nBIOS reads CMOS settings and finds a boot device using the boot order\nThe MBR/boot loader is read and loads the operating system into RAM",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.S5",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the role of the MBR and the active partition in booting a computer.",
+   "points": [
+    {
+     "text": "The BIOS reads the MBR (first sector of the drive), which contains boot code and the partition table",
+     "marks": 1
+    },
+    {
+     "text": "The boot code finds the active (bootable) partition and starts the operating system’s boot loader from it",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The BIOS reads the MBR (first sector of the drive), which contains boot code and the partition table\nThe boot code finds the active (bootable) partition and starts the operating system’s boot loader from it",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.S6",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "What information is stored in the CMOS, and what happens if the CMOS battery goes flat?",
+   "points": [
+    {
+     "text": "BIOS settings such as date/time, boot order and passwords",
+     "marks": 1
+    },
+    {
+     "text": "The settings are lost/reset when the PC is unplugged: e.g. the wrong date and time is shown",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "BIOS settings such as date/time, boot order and passwords\nThe settings are lost/reset when the PC is unplugged: e.g. the wrong date and time is shown",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.S7",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain the difference between sleep, hibernate and shut down.",
+   "points": [
+    {
+     "text": "Sleep: work is kept in RAM with low power; resumes in seconds",
+     "marks": 1
+    },
+    {
+     "text": "Hibernate: contents of RAM are saved to the disk, then power is turned off",
+     "marks": 1
+    },
+    {
+     "text": "Shut down: all programs close and the power is fully turned off; next start is a full boot",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Sleep: work is kept in RAM with low power; resumes in seconds\nHibernate: contents of RAM are saved to the disk, then power is turned off\nShut down: all programs close and the power is fully turned off; next start is a full boot",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.S8",
+   "module": "csh",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Why is it important to shut down a computer properly instead of switching it off at the wall?",
+   "points": [
+    {
+     "text": "So that open files and data in RAM/cache are saved to the disk",
+     "marks": 1
+    },
+    {
+     "text": "Otherwise files or the operating system can be corrupted / work is lost",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "So that open files and data in RAM/cache are saved to the disk\nOtherwise files or the operating system can be corrupted / work is lost",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.B1a",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO5, LO6",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe what happens from the moment the power button is pressed until the POST has finished.",
+   "group": "csh.5.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "The PSU starts and, when voltages are stable, sends the Power Good signal",
+     "marks": 1
+    },
+    {
+     "text": "The system clock starts and the CPU resets",
+     "marks": 1
+    },
+    {
+     "text": "The CPU goes to a fixed address (FFFF0h) and starts running the BIOS/UEFI code",
+     "marks": 1
+    },
+    {
+     "text": "The BIOS runs the POST, testing RAM, CPU, video etc., and reports errors with beep codes",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The PSU starts and, when voltages are stable, sends the Power Good signal\nThe system clock starts and the CPU resets\nThe CPU goes to a fixed address (FFFF0h) and starts running the BIOS/UEFI code\nThe BIOS runs the POST, testing RAM, CPU, video etc., and reports errors with beep codes",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.B1b",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 3,
+   "q": "What do the following stand for: B.I.O.S. and U.E.F.I.? Give two advantages of UEFI over BIOS.",
+   "group": "csh.5.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Basic Input Output System and Unified Extensible Firmware Interface",
+     "marks": 1
+    },
+    {
+     "text": "Advantage 1, e.g. graphical, user-friendly interface",
+     "marks": 1
+    },
+    {
+     "text": "Advantage 2, e.g. more features for managing hardware / Secure Boot / drives over 2 TB / faster boot",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Basic Input Output System and Unified Extensible Firmware Interface\nAdvantage 1, e.g. graphical, user-friendly interface\nAdvantage 2, e.g. more features for managing hardware / Secure Boot / drives over 2 TB / faster boot",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.B1c",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 3,
+   "q": "What does P.O.S.T. stand for? What is the function of the POST? Give two examples of components covered by the POST.",
+   "group": "csh.5.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Power-On Self-Test",
+     "marks": 1
+    },
+    {
+     "text": "Runs tests on vital components to ensure they are operational",
+     "marks": 1
+    },
+    {
+     "text": "Two of: RAM, video card, CPU, keyboard (½ each)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Power-On Self-Test\nRuns tests on vital components to ensure they are operational\nTwo of: RAM, video card, CPU, keyboard (½ each)",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.5.B2a",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the terms cold (hard) boot and warm (soft) boot, and give a situation where each one would be used.",
+   "group": "csh.5.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Cold/hard boot: starting the PC from fully off using the power button",
+     "marks": 1
+    },
+    {
+     "text": "Used when the PC is frozen and does not respond / first start of the day",
+     "marks": 1
+    },
+    {
+     "text": "Warm/soft boot: restarting while power stays on, e.g. Start → Restart",
+     "marks": 1
+    },
+    {
+     "text": "Used after installing updates or new drivers",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Cold/hard boot: starting the PC from fully off using the power button\nUsed when the PC is frozen and does not respond / first start of the day\nWarm/soft boot: restarting while power stays on, e.g. Start → Restart\nUsed after installing updates or new drivers",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.B2b",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO5, LO6",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain how the BIOS finds and starts the operating system. Refer to the boot order, the MBR and the active partition.",
+   "group": "csh.5.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "The BIOS checks devices in the boot order until it finds a bootable one",
+     "marks": 1
+    },
+    {
+     "text": "It reads the MBR (first sector) with the boot code and partition table",
+     "marks": 1
+    },
+    {
+     "text": "The boot code loads the boot loader from the active partition, which loads the OS into RAM",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The BIOS checks devices in the boot order until it finds a bootable one\nIt reads the MBR (first sector) with the boot code and partition table\nThe boot code loads the boot loader from the active partition, which loads the OS into RAM",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.5.B2c",
+   "module": "csh",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe what happens when a computer is shut down correctly and explain why this is important.",
+   "group": "csh.5.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Programs are closed and the user is asked to save work",
+     "marks": 1
+    },
+    {
+     "text": "Data in RAM/cache is written to the disk; services and drivers are stopped; the OS tells the PSU to turn off",
+     "marks": 1
+    },
+    {
+     "text": "Important so that files are not lost or corrupted",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Programs are closed and the user is asked to save work\nData in RAM/cache is written to the disk; services and drivers are stopped; the OS tells the PSU to turn off\nImportant so that files are not lost or corrupted",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A1",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one example of a routine hardware maintenance procedure.",
+   "points": [
+    {
+     "text": "Any reasonable example, e.g. defragment the hard disk, clean dust with compressed air, check fans and cables.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any reasonable example, e.g. defragment the hard disk, clean dust with compressed air, check fans and cables.",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.6.A2",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by a bottleneck in a computer system?",
+   "points": [
+    {
+     "text": "The slowest component, which limits the performance of the whole system.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The slowest component, which limits the performance of the whole system.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A3",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Name the Windows tool that shows how much of the CPU and RAM is being used.",
+   "points": [
+    {
+     "text": "Task Manager.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Task Manager.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A4",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a device driver?",
+   "points": [
+    {
+     "text": "Software that lets the operating system communicate with and control a hardware device.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Software that lets the operating system communicate with and control a hardware device.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A5",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "How can fitting a better CPU fan or cooler improve performance?",
+   "points": [
+    {
+     "text": "It keeps the CPU cooler so it does not slow itself down (throttle); it can run at full speed for longer.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It keeps the CPU cooler so it does not slow itself down (throttle); it can run at full speed for longer.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A6",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Why should you not defragment an SSD?",
+   "points": [
+    {
+     "text": "It gives no speed benefit (no moving parts) and causes extra writes that wear the SSD.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It gives no speed benefit (no moving parts) and causes extra writes that wear the SSD.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A7",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one reason for upgrading a power supply (PSU).",
+   "points": [
+    {
+     "text": "Any one: new parts (e.g. a graphics card) need more watts or connectors; the old PSU is failing or causing random shutdowns.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any one: new parts (e.g. a graphics card) need more watts or connectors; the old PSU is failing or causing random shutdowns.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A8",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one reason for installing new hardware.",
+   "points": [
+    {
+     "text": "Routine maintenance, fault repair, or an upgrade to improve performance.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Routine maintenance, fault repair, or an upgrade to improve performance.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A9",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by cloning a drive?",
+   "points": [
+    {
+     "text": "Making an exact copy of a whole drive onto another drive, e.g. when moving from an HDD to an SSD.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Making an exact copy of a whole drive onto another drive, e.g. when moving from an HDD to an SSD.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A10",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "When will adding more RAM NOT improve performance?",
+   "points": [
+    {
+     "text": "When RAM is not the bottleneck: the PC is already using much less RAM than it has (e.g. only email and web browsing).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "When RAM is not the bottleneck: the PC is already using much less RAM than it has (e.g. only email and web browsing).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A11",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "When upgrading a CPU, which other component must have a matching socket?",
+   "points": [
+    {
+     "text": "The motherboard (its CPU socket must match the new CPU, e.g. AM5 or LGA 1700).",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The motherboard (its CPU socket must match the new CPU, e.g. AM5 or LGA 1700).",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A12",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "What is meant by \"fault repair\" as a reason for installing new hardware?",
+   "points": [
+    {
+     "text": "Replacing a component that has failed, e.g. a dead PSU, so the computer works again.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Replacing a component that has failed, e.g. a dead PSU, so the computer works again.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A13",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Give one reason for upgrading a computer instead of buying a new one.",
+   "points": [
+    {
+     "text": "Any one: it is cheaper; less electronic waste; keeps the existing files and set-up; quicker.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Any one: it is cheaper; less electronic waste; keeps the existing files and set-up; quicker.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.A14",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "term",
+   "marks": 1,
+   "q": "Which single upgrade usually improves start-up time the most on an older PC?",
+   "points": [
+    {
+     "text": "Replacing the hard disk (HDD) with an SSD.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Replacing the hard disk (HDD) with an SSD.",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S1",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "Give three reasons for installing new hardware in a computer.",
+   "points": [
+    {
+     "text": "Routine maintenance: replacing a part before it fails",
+     "marks": 1
+    },
+    {
+     "text": "Fault repair: replacing a part that has failed",
+     "marks": 1
+    },
+    {
+     "text": "Upgrade: improving performance or adding a feature",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Routine maintenance: replacing a part before it fails\nFault repair: replacing a part that has failed\nUpgrade: improving performance or adding a feature",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S2",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "A user says their PC becomes very slow when many browser tabs are open, and Task Manager shows memory use at 95%. Suggest an upgrade and explain why it will help.",
+   "points": [
+    {
+     "text": "Add more RAM (e.g. 8 GB → 16 GB)",
+     "marks": 1
+    },
+    {
+     "text": "More programs/data can be held in fast RAM, so the PC does not have to use slow virtual memory on the disk",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Add more RAM (e.g. 8 GB → 16 GB)\nMore programs/data can be held in fast RAM, so the PC does not have to use slow virtual memory on the disk",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S3",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "List three things that must be checked before upgrading the RAM in a computer.",
+   "points": [
+    {
+     "text": "Type of RAM supported (DDR4/DDR5) and DIMM or SODIMM",
+     "marks": 1
+    },
+    {
+     "text": "Maximum RAM the motherboard supports / number of free slots",
+     "marks": 1
+    },
+    {
+     "text": "Speed of the RAM; 64-bit OS needed for more than 4 GB",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Type of RAM supported (DDR4/DDR5) and DIMM or SODIMM\nMaximum RAM the motherboard supports / number of free slots\nSpeed of the RAM; 64-bit OS needed for more than 4 GB",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S4",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "List three things that should be checked before fitting a new graphics card.",
+   "points": [
+    {
+     "text": "A free PCIe x16 slot",
+     "marks": 1
+    },
+    {
+     "text": "PSU has enough watts and the right PCIe power connectors",
+     "marks": 1
+    },
+    {
+     "text": "The card fits in the case (length/thickness) (also accept: CPU will not bottleneck it)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A free PCIe x16 slot\nPSU has enough watts and the right PCIe power connectors\nThe card fits in the case (length/thickness) (also accept: CPU will not bottleneck it)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S5",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain how upgrading the CPU cooler (fan) can improve system performance.",
+   "points": [
+    {
+     "text": "A CPU that gets too hot slows itself down (throttles) to protect itself",
+     "marks": 1
+    },
+    {
+     "text": "A better cooler keeps the temperature lower, so the CPU can run at full/boost speed for longer",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A CPU that gets too hot slows itself down (throttles) to protect itself\nA better cooler keeps the temperature lower, so the CPU can run at full/boost speed for longer",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S6",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain when upgrading the graphics card WILL improve performance, and when it will NOT.",
+   "points": [
+    {
+     "text": "It helps when the GPU is the bottleneck: games or video editing stutter and the GPU is near 100%",
+     "marks": 1
+    },
+    {
+     "text": "It will not help when another part (CPU, RAM, HDD) is the bottleneck, or for office/web work",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "It helps when the GPU is the bottleneck: games or video editing stutter and the GPU is near 100%\nIt will not help when another part (CPU, RAM, HDD) is the bottleneck, or for office/web work",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S7",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "A user wants to upgrade their PSU. Give two reasons why this might be needed.",
+   "points": [
+    {
+     "text": "New, more power-hungry parts (e.g. a graphics card) need more watts or extra connectors",
+     "marks": 1
+    },
+    {
+     "text": "The old PSU is failing: random shutdowns, noise, or it is too weak for the system",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "New, more power-hungry parts (e.g. a graphics card) need more watts or extra connectors\nThe old PSU is failing: random shutdowns, noise, or it is too weak for the system",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.S8",
+   "module": "csh",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why upgrading a CPU is often harder than upgrading RAM.",
+   "points": [
+    {
+     "text": "The new CPU must match the socket and be supported by the chipset; it may need a BIOS update",
+     "marks": 1
+    },
+    {
+     "text": "Often a new motherboard (and RAM) is needed, plus new thermal paste/cooler",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The new CPU must match the socket and be supported by the chipset; it may need a BIOS update\nOften a new motherboard (and RAM) is needed, plus new thermal paste/cooler",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B1a",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain how and when a computer’s performance will benefit from (i) adding more RAM and (ii) replacing the HDD with an SSD.",
+   "group": "csh.6.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "RAM helps when memory use is high and the PC slows with many programs open",
+     "marks": 1
+    },
+    {
+     "text": "More RAM avoids slow virtual memory, so multitasking is faster",
+     "marks": 1
+    },
+    {
+     "text": "SSD helps when start-up and loading programs is slow / disk at 100%",
+     "marks": 1
+    },
+    {
+     "text": "An SSD has no moving parts and reads data many times faster than an HDD",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "RAM helps when memory use is high and the PC slows with many programs open\nMore RAM avoids slow virtual memory, so multitasking is faster\nSSD helps when start-up and loading programs is slow / disk at 100%\nAn SSD has no moving parts and reads data many times faster than an HDD",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B1b",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "List three compatibility checks that should be made before upgrading any component.",
+   "group": "csh.6.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Physical fit: correct socket/slot/form factor",
+     "marks": 1
+    },
+    {
+     "text": "Motherboard/chipset/BIOS support",
+     "marks": 1
+    },
+    {
+     "text": "Enough power from the PSU / size in the case / driver and OS support",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Physical fit: correct socket/slot/form factor\nMotherboard/chipset/BIOS support\nEnough power from the PSU / size in the case / driver and OS support",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B1c",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain why upgrading the RAM from 8 GB to 32 GB may NOT make a computer used only for email and web browsing any faster.",
+   "group": "csh.6.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "An upgrade only helps if that part is the bottleneck",
+     "marks": 1
+    },
+    {
+     "text": "Email and web browsing use less than 8 GB, so the extra RAM would sit unused",
+     "marks": 1
+    },
+    {
+     "text": "A better choice would target the slow part, e.g. replace the HDD with an SSD",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "An upgrade only helps if that part is the bottleneck\nEmail and web browsing use less than 8 GB, so the extra RAM would sit unused\nA better choice would target the slow part, e.g. replace the HDD with an SSD",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B2a",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the term bottleneck. A PC is slow to start, freezes with many tabs open, and stutters in games. For each problem, identify the likely bottleneck.",
+   "group": "csh.6.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Bottleneck: the slowest part that limits the whole system",
+     "marks": 1
+    },
+    {
+     "text": "Slow start-up: hard disk (upgrade to SSD)",
+     "marks": 1
+    },
+    {
+     "text": "Freezes with many tabs: not enough RAM",
+     "marks": 1
+    },
+    {
+     "text": "Stutters in games: graphics card (GPU)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Bottleneck: the slowest part that limits the whole system\nSlow start-up: hard disk (upgrade to SSD)\nFreezes with many tabs: not enough RAM\nStutters in games: graphics card (GPU)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B2b",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "A student has €100 to improve an old PC with 4 GB of RAM and a hard disk. Recommend upgrade(s) and justify your choice.",
+   "group": "csh.6.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Replace the HDD with an SSD: much faster start-up and loading",
+     "marks": 1
+    },
+    {
+     "text": "Increase RAM from 4 GB to 8–16 GB: 4 GB is too little for modern Windows and multitasking",
+     "marks": 1
+    },
+    {
+     "text": "Both target the likely bottlenecks and cost far less than a new PC",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Replace the HDD with an SSD: much faster start-up and loading\nIncrease RAM from 4 GB to 8–16 GB: 4 GB is too little for modern Windows and multitasking\nBoth target the likely bottlenecks and cost far less than a new PC",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.6.B2c",
+   "module": "csh",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain how Task Manager can be used to decide which component to upgrade.",
+   "group": "csh.6.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Open Task Manager (Ctrl+Shift+Esc) and go to the Performance tab",
+     "marks": 1
+    },
+    {
+     "text": "Watch CPU, memory, disk and GPU use while doing normal tasks",
+     "marks": 1
+    },
+    {
+     "text": "The part that stays near 100% is the bottleneck, so that is the one to upgrade",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Open Task Manager (Ctrl+Shift+Esc) and go to the Performance tab\nWatch CPU, memory, disk and GPU use while doing normal tasks\nThe part that stays near 100% is the bottleneck, so that is the one to upgrade",
+   "pastPaper": false
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { useAuth } from '../lib/auth'
+import { ACCESS_TEXT, useModuleAccess, useModuleContent } from '../lib/access'
+import { MODULES } from '../lib/modules'
+import { loadAttempts, roundsFor, startNewRound, currentRound, type Attempt, type PartKey } from '../lib/store'
+import { mixedIds } from '../lib/practice'
+import type { Lesson, ModuleId } from '../content/types'
+import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme } from '../components/ui'
+
+export default function ModulePage() {
+  const params = useParams()
+  const { access, module } = useModuleAccess(params.module)
+  const data = useModuleContent(access === 'open' || access === 'preview' ? module : null)
+  const { profile } = useAuth()
+  const [attempts, setAttempts] = useState<Attempt[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!module || !profile || !(access === 'open' || access === 'preview')) return
+    loadAttempts(profile.id, module)
+      .then(setAttempts)
+      .catch(() => setError('Could not load your progress. Check your connection and reload the page.'))
+  }, [module, profile, access])
+
+  if (access !== 'open' && access !== 'preview')
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10">
+        {module && <h1 className="text-2xl font-extrabold">{MODULES[module].title}</h1>}
+        <div className="mt-4">
+          <Alert kind="info">{ACCESS_TEXT[access]}</Alert>
+        </div>
+        <ButtonLink to="/modules" variant="secondary" className="mt-6">
+          ← My modules
+        </ButtonLink>
+      </div>
+    )
+  if (!data || !module || !profile) return error ? <div className="p-6"><Alert kind="error">{error}</Alert></div> : <FullPageSpinner />
+  const m = MODULES[module]
+
+  return (
+    <ModuleTheme m={m}>
+      <div className="bg-mod text-white">
+        <div className="mx-auto max-w-5xl px-4 py-6">
+          <Link to="/modules" className="inline-flex min-h-12 items-center text-white/85 underline-offset-4 hover:underline">
+            ← My modules
+          </Link>
+          <h1 className="text-3xl font-extrabold">{m.title}</h1>
+          <p className="text-white/85">
+            {m.code} · {m.level} · Theory exam {m.exam}
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto max-w-5xl px-4 py-6">
+        {access === 'preview' && <Alert kind="info">Admin preview: your answers here stay in this browser and are not saved to the database.</Alert>}
+        {error && <Alert kind="error">{error}</Alert>}
+        <p className="mt-2 text-ink-soft">
+          After each lesson: <strong>Part A</strong> in class (about 20–25 minutes), <strong>Part B</strong> at home. ★ = asked in a past paper.
+        </p>
+
+        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {data.content.lessons.map((l) => (
+            <li key={l.n}>
+              <LessonCard module={module} lesson={l} attempts={attempts} userId={profile.id} onReset={setAttempts} questions={data.content.questions} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <MixedCard module={module} attempts={attempts} total={mixedIds(data.content).length} />
+          <Card className="opacity-75">
+            <h2 className="text-lg font-bold">Practice paper</h2>
+            <p className="text-ink-soft">The full paper in exam conditions opens on Sunday 13 December.</p>
+          </Card>
+        </div>
+      </div>
+    </ModuleTheme>
+  )
+}
+
+function progressText(attempts: Attempt[] | null, lesson: number, part: PartKey, total: number) {
+  if (!attempts) return '…'
+  const rounds = roundsFor(attempts, lesson, part, total)
+  if (!rounds.length) return `${total} questions`
+  const last = rounds[rounds.length - 1]
+  const complete = rounds.filter((r) => r.complete)
+  const best = complete.reduce<(typeof rounds)[number] | null>((b, r) => (!b || r.score > b.score ? r : b), null)
+  const hints = (r: { hints: number }) => (r.hints ? `, ${r.hints} hint${r.hints === 1 ? '' : 's'}` : '')
+  const lastText = last.complete ? `Last: ${last.score}/${last.max}${hints(last)}` : `${last.answered} of ${total} done`
+  return best ? `Best: ${best.score}/${best.max} · ${lastText}` : lastText
+}
+
+function LessonCard({
+  module,
+  lesson,
+  attempts,
+  userId,
+  onReset,
+  questions,
+}: {
+  module: ModuleId
+  lesson: Lesson
+  attempts: Attempt[] | null
+  userId: string
+  onReset: (a: Attempt[]) => void
+  questions: { id: string; pastPaper: boolean }[]
+}) {
+  const nav = useNavigate()
+  const color = lesson.theme?.dark ?? 'var(--mod-dark)'
+  const stars = (ids: string[]) => questions.filter((q) => ids.includes(q.id) && q.pastPaper).length
+  const parts: { id: 'A' | 'B'; label: string; ids: string[] }[] = [
+    { id: 'A', label: 'Part A · Short questions', ids: lesson.A },
+    { id: 'B', label: 'Part B · Structured questions', ids: lesson.B },
+  ]
+  return (
+    <Card className="h-full border-t-8" style={{ borderTopColor: color }}>
+      <p className="text-sm font-semibold text-ink-soft">
+        Lesson {lesson.n} · {lesson.lo}
+      </p>
+      <h2 className="text-xl font-bold">{lesson.title}</h2>
+      <div className="mt-3 grid gap-3">
+        {parts.map((p) => {
+          const rounds = attempts ? roundsFor(attempts, lesson.n, p.id, p.ids.length) : []
+          const round = attempts ? currentRound(attempts, userId, module, lesson.n, p.id) : 1
+          const started = rounds.some((r) => r.round === round && r.answered > 0)
+          return (
+            <div key={p.id} className="rounded-xl bg-page p-3">
+              <Link
+                to={`/${module}/lesson/${lesson.n}/${p.id}`}
+                className="flex min-h-12 items-center justify-between gap-2 rounded-lg px-1 font-semibold text-mod underline-offset-4 hover:underline"
+              >
+                <span>{p.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <p className="px-1 text-sm text-ink-soft">
+                {progressText(attempts, lesson.n, p.id, p.ids.length)}
+                {stars(p.ids) > 0 && ` · ★ ${stars(p.ids)}`}
+              </p>
+              {started && attempts && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    if (!confirm(`Start ${p.label} of Lesson ${lesson.n} again? Your earlier results are kept.`)) return
+                    startNewRound(attempts, userId, module, lesson.n, p.id)
+                    onReset([...attempts])
+                    nav(`/${module}/lesson/${lesson.n}/${p.id}`)
+                  }}
+                >
+                  Reset this part
+                </Button>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </Card>
+  )
+}
+
+function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: Attempt[] | null; total: number }) {
+  return (
+    <Link to={`/${module}/mixed`} className="block rounded-2xl">
+      <Card className="h-full hover:shadow-md">
+        <h2 className="text-lg font-bold">Mixed: all lessons</h2>
+        <p className="text-ink-soft">Part A questions from every lesson, mixed together. Good for revision.</p>
+        <p className="mt-1 text-sm text-ink-soft">{progressText(attempts, 0, 'M', total)}</p>
+      </Card>
+    </Link>
+  )
+}

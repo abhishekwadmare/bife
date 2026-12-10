@@ -1,0 +1,76 @@
+import { lazy, Suspense, type ReactNode } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
+import { AuthProvider, useAuth } from './lib/auth'
+import { demoMode, supabaseConfigured } from './lib/supabase'
+import { FullPageSpinner } from './components/ui'
+import { Layout } from './components/Layout'
+import { Landing } from './pages/Landing'
+import { Login, Signup, Forgot } from './pages/Auth'
+import { Privacy } from './pages/Privacy'
+import { MyModules } from './pages/MyModules'
+
+const ModulePage = lazy(() => import('./pages/ModulePage'))
+const Practice = lazy(() => import('./pages/Practice'))
+const Review = lazy(() => import('./pages/Review'))
+const Admin = lazy(() => import('./pages/Admin'))
+
+function RequireSignIn({ children }: { children: ReactNode }) {
+  const { loading, signedIn, profile } = useAuth()
+  const loc = useLocation()
+  if (loading) return <FullPageSpinner />
+  if (!signedIn) return <Navigate to="/login" replace state={{ from: loc.pathname }} />
+  if (!profile) return <FullPageSpinner />
+  return <>{children}</>
+}
+
+function RequireAdmin({ children }: { children: ReactNode }) {
+  const { profile } = useAuth()
+  return profile?.is_admin ? <>{children}</> : <Navigate to="/modules" replace />
+}
+
+/** Signed-out visitors see the home page; learners go to My modules (or straight to their only module). */
+function Home() {
+  const { loading, signedIn } = useAuth()
+  if (loading) return <FullPageSpinner />
+  return signedIn ? <Navigate to="/modules?first=1" replace /> : <Landing />
+}
+
+function SetupNeeded() {
+  return (
+    <div className="grid min-h-screen place-items-center p-6 text-center">
+      <div>
+        <h1 className="text-2xl font-extrabold">The site is being set up</h1>
+        <p className="mt-2 text-ink-soft">Please check back soon. (Supabase settings are missing from this build.)</p>
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  if (!supabaseConfigured && !demoMode) return <SetupNeeded />
+  return (
+    <AuthProvider>
+      <HashRouter>
+        <Suspense fallback={<FullPageSpinner />}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/forgot" element={<Forgot />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/modules" element={<RequireSignIn><MyModules /></RequireSignIn>} />
+              <Route path="/admin" element={<RequireSignIn><RequireAdmin><Admin /></RequireAdmin></RequireSignIn>} />
+              <Route path="/:module" element={<RequireSignIn><ModulePage /></RequireSignIn>} />
+              <Route path="/:module/review/:qid" element={<RequireSignIn><Review /></RequireSignIn>} />
+            </Route>
+            {/* Practice screens have their own slim header: question count, module name, back to lessons. */}
+            <Route path="/:module/lesson/:lesson/:part" element={<RequireSignIn><Practice /></RequireSignIn>} />
+            <Route path="/:module/mixed" element={<RequireSignIn><Practice mixed /></RequireSignIn>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </HashRouter>
+    </AuthProvider>
+  )
+}

@@ -1,0 +1,45 @@
+export type ModuleId = 'csh' | 'ni' | 'ita'
+export type GroupCode = 'NA' | 'NB' | 'NC'
+export type PartId = 'A' | 'B'
+
+export type Point = { text: string; marks: number }
+
+export type Question = {
+  id: string
+  module: ModuleId
+  lesson: number
+  part: PartId
+  lo: string
+  type: 'term' | 'short' | 'structured'
+  marks: number
+  q: string
+  points: Point[]
+  accept: string[]
+  answer: string
+  pastPaper: boolean
+  scenario?: string
+  group?: string
+  partLabel?: string
+}
+
+export type Lesson = {
+  n: number
+  title: string
+  lo: string
+  intro: string
+  theme: { dark: string; accent: string; tint: string } | null
+  A: string[]
+  B: string[]
+}
+
+export type ModuleContent = {
+  module: ModuleId
+  code: string
+  title: string
+  level: string
+  lessons: Lesson[]
+  questions: Question[]
+}
+
+export type Hint = { nudge: string; keywords?: string[]; firstLetters?: string }
+export type HintFile = { module: ModuleId; approved: boolean; approvedBy: string | null; approvedOn: string | null; hints: Record<string, Hint> }
