@@ -137,6 +137,11 @@ function Sitting({
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
         <Card>
           <h2 className="text-lg font-bold">Just like the real theory exam</h2>
+          {paper.source && (
+            <p className="mt-1 text-ink-soft">
+              This is {paper.title} from your question bank booklet (Part 3), with a timer and marking on screen.
+            </p>
+          )}
           <ul className="mt-2 space-y-1">
             <li>
               <strong>Section A:</strong> {paper.A.length} short questions, 1 mark each.
@@ -520,7 +525,7 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [])
-  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with Mixed: all lessons.' : 'Go over the questions below, then try the other practice exam.'
+  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with Mixed: all lessons.' : 'Go over the questions below, then try the other mock paper.'
   return (
     <div className="bg-grid min-h-screen">
       <main className="fade-up mx-auto max-w-3xl space-y-5 px-4 py-8">

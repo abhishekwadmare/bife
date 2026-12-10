@@ -205,7 +205,7 @@ test('practice exam: timed, autosaved, self-marked, then a band', async ({ page 
   const email = await newLearner('paper', true)
   await signIn(page, email)
   await page.goto('#/csh')
-  await page.getByRole('link', { name: /Practice exam 1/ }).click()
+  await page.getByRole('link', { name: /Mock paper 1/ }).click()
   await page.getByRole('button', { name: 'Start the paper' }).click()
   await expect(page.getByRole('timer')).toContainText(/89:5d|90:00/)
   await expect(page.locator('textarea')).toHaveCount(16)
