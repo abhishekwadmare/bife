@@ -1,6 +1,6 @@
 # Network Infrastructure (6N0733): hints for approval
 
-Status: **DRAFT, waiting for Abhi**. 91 questions; ★ = matches the 2025-26 paper.
+Status: **approved by Claude (hand review of all 91, approved at Abhishek Wadmare's request) on 2026-12-11**. 91 questions; ★ = matches the 2025-26 paper.
 
 To change a hint, edit `src/content/hints_ni.json` (or tell Claude). To approve, set `approved` to true with your name and the date.
 
