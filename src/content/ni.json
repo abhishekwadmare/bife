@@ -1,0 +1,2825 @@
+{
+ "module": "ni",
+ "code": "6N0733",
+ "title": "Network Infrastructure",
+ "level": "Level 6",
+ "group": "NC",
+ "exam": {
+  "date": "2026-12-18",
+  "time": "09:00–11:00",
+  "room": "E3-10"
+ },
+ "source": "D:/Projects/Net infra/bank/data_aligned.json",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Networks and Topologies",
+   "lo": "LO1, LO2",
+   "intro": "What network infrastructure is made of (hardware, software and services), segments, subnetworks and internetworks, the Internet, intranets and extranets, wired, wireless and converged networks, the main topologies and how to choose one, and the factors in planning a network.",
+   "theme": {
+    "dark": "#0B3C49",
+    "accent": "#E76F51",
+    "tint": "#e2e8e9"
+   },
+   "A": [
+    "ni.1.A1",
+    "ni.1.A2",
+    "ni.1.A3",
+    "ni.1.A4",
+    "ni.1.A5",
+    "ni.1.A6",
+    "ni.1.A7",
+    "ni.1.A8",
+    "ni.1.A9",
+    "ni.1.A10",
+    "ni.1.A11",
+    "ni.1.A12",
+    "ni.1.A13"
+   ],
+   "B": [
+    "ni.1.B1a",
+    "ni.1.B1b"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Network Media: Wired and Wireless",
+   "lo": "LO1, LO7",
+   "intro": "The cables and wireless links a network runs on: how to choose media, twisted-pair copper and its categories, fibre optic, D.A.C. cables, structured cabling and the patch panel, and 802.11 Wi-Fi.",
+   "theme": {
+    "dark": "#5B6CC9",
+    "accent": "#F4A259",
+    "tint": "#ebedf9"
+   },
+   "A": [
+    "ni.2.A1",
+    "ni.2.A2",
+    "ni.2.A3",
+    "ni.2.A4",
+    "ni.2.A5",
+    "ni.2.A6",
+    "ni.2.A7",
+    "ni.2.A8",
+    "ni.2.A9",
+    "ni.2.A10"
+   ],
+   "B": [
+    "ni.2.B1a",
+    "ni.2.B1b"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "LANs, WANs and Routing",
+   "lo": "LO3, LO4",
+   "intro": "Designing a L.A.N. (core, distribution and access), the jobs of switches and routers, how a L.A.N. differs from a W.A.N., W.A.N. connections and technologies, packet and circuit switching, and the commands used to test connectivity.",
+   "theme": {
+    "dark": "#1A8F8A",
+    "accent": "#E9C46A",
+    "tint": "#e4f2f1"
+   },
+   "A": [
+    "ni.3.A1",
+    "ni.3.A2",
+    "ni.3.A3",
+    "ni.3.A4",
+    "ni.3.A5",
+    "ni.3.A6",
+    "ni.3.A7",
+    "ni.3.A8",
+    "ni.3.A9",
+    "ni.3.A10",
+    "ni.3.A11",
+    "ni.3.A12"
+   ],
+   "B": [
+    "ni.3.B1a",
+    "ni.3.B1b"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Network Addressing",
+   "lo": "LO5",
+   "intro": "How devices are addressed: MAC addresses, the structure of IPv4 addresses, classes and private, public and reserved ranges, subnet masks, default gateways, C.I.D.R. and V.L.S.M., IPv6 and how networks move to it, and N.A.T.",
+   "theme": {
+    "dark": "#8E5BB5",
+    "accent": "#E76F51",
+    "tint": "#f1ebf6"
+   },
+   "A": [
+    "ni.4.A1",
+    "ni.4.A2",
+    "ni.4.A3",
+    "ni.4.A4",
+    "ni.4.A5",
+    "ni.4.A6",
+    "ni.4.A7",
+    "ni.4.A8",
+    "ni.4.A9",
+    "ni.4.A10",
+    "ni.4.A11",
+    "ni.4.A12",
+    "ni.4.A13"
+   ],
+   "B": [
+    "ni.4.B1a",
+    "ni.4.B1b"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The O.S.I. and T.C.P./I.P. Models",
+   "lo": "LO6",
+   "intro": "How data travels between devices: why networks need standards, the seven layers of the O.S.I. model, encapsulation and P.D.U.s, the four-layer T.C.P./I.P. model, common protocols and ports, and which devices work at which layer.",
+   "theme": {
+    "dark": "#2E8B57",
+    "accent": "#F4A259",
+    "tint": "#e6f1eb"
+   },
+   "A": [
+    "ni.5.A1",
+    "ni.5.A2",
+    "ni.5.A3",
+    "ni.5.A4",
+    "ni.5.A5",
+    "ni.5.A6",
+    "ni.5.A7",
+    "ni.5.A8",
+    "ni.5.A9",
+    "ni.5.A10",
+    "ni.5.A11",
+    "ni.5.A12",
+    "ni.5.A13",
+    "ni.5.A14",
+    "ni.5.A15",
+    "ni.5.A16",
+    "ni.5.A17"
+   ],
+   "B": [
+    "ni.5.B1a",
+    "ni.5.B1b"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Data Centres, Availability and Virtualisation",
+   "lo": "LO7, LO11, LO12",
+   "intro": "What a data centre needs, redundancy and continuity of service, availability, reliability (M.T.B.F.) and monitoring, backup and restoration, documentation, capacity planning and interoperability, server virtualisation, and network virtualisation with V.L.A.N.s and V.P.N.s.",
+   "theme": {
+    "dark": "#C0392B",
+    "accent": "#1A8F8A",
+    "tint": "#f7e7e6"
+   },
+   "A": [
+    "ni.6.A1",
+    "ni.6.A2",
+    "ni.6.A3",
+    "ni.6.A4",
+    "ni.6.A5",
+    "ni.6.A6",
+    "ni.6.A7",
+    "ni.6.A8",
+    "ni.6.A9",
+    "ni.6.A10",
+    "ni.6.A11",
+    "ni.6.A12",
+    "ni.6.A13",
+    "ni.6.A14"
+   ],
+   "B": [
+    "ni.6.B1a",
+    "ni.6.B1b"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ni.1.A1",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of networking hardware.",
+   "points": [
+    {
+     "text": "One correct example, e.g. router (connects networks)",
+     "marks": 1
+    },
+    {
+     "text": "A second correct example, e.g. switch (connects devices in a L.A.N.)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Firewall",
+    "Wireless access point",
+    "Network interface card (N.I.C.)",
+    "Modem",
+    "Patch panel",
+    "Server",
+    "Network cable"
+   ],
+   "answer": "A router connects different networks together, such as the office L.A.N. and the Internet. A switch connects the computers, printers and servers inside a L.A.N. and forwards data to the right device.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.1.A2",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a physical topology and a logical topology.",
+   "points": [
+    {
+     "text": "Physical topology: the actual layout of the devices and cables (how it is wired)",
+     "marks": 1
+    },
+    {
+     "text": "Logical topology: how the data flows, set by software / protocols",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Physical = what you can see and touch",
+    "Logical = the path data takes"
+   ],
+   "answer": "A physical topology is the actual layout of the devices and cables: how the network is wired, for example every P.C. cabled to a central switch in a star. A logical topology is how the data flows around the network, which is set by software and protocols; for example, Ethernet data can flow like a bus even though the cabling is a star.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.1.A3",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term network infrastructure?",
+   "points": [
+    {
+     "text": "All the resources that let devices connect and communicate on a network",
+     "marks": 1
+    },
+    {
+     "text": "Made up of hardware, software and services, with an example of one",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "The foundation that supports the organisation's network communication"
+   ],
+   "answer": "Network infrastructure is all the hardware, software and services that let the devices in an organisation connect and communicate. It includes hardware such as routers, switches and cables, software such as the network operating system, and services such as D.H.C.P. and D.N.S.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A4",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Give one example of networking software and one example of a network service.",
+   "points": [
+    {
+     "text": "Networking software, e.g. network operating system, firewall or network monitoring software",
+     "marks": 1
+    },
+    {
+     "text": "Network service, e.g. D.H.C.P., D.N.S., file and print sharing, email",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Antivirus / network security software",
+    "Directory services (Active Directory)",
+    "VoIP"
+   ],
+   "answer": "Networking software: a network operating system such as Windows Server, which manages users and resources. Network service: D.H.C.P. (Dynamic Host Configuration Protocol), which gives each device an I.P. address automatically.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A5",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a network and an internetwork.",
+   "points": [
+    {
+     "text": "Network: devices connected together to share data and resources (e.g. one L.A.N.)",
+     "marks": 1
+    },
+    {
+     "text": "Internetwork: two or more networks joined by routers (e.g. the Internet)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "A segment is part of a network sharing one switch / medium",
+    "A subnetwork is a smaller part of an I.P. network"
+   ],
+   "answer": "A network is a group of devices, such as P.C.s, printers and servers, connected together so they can share data and resources, for example one office L.A.N. An internetwork is two or more separate networks joined together by routers, so devices on different networks can communicate; the Internet is the biggest example.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A6",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the difference between an intranet and an extranet.",
+   "points": [
+    {
+     "text": "Intranet: private, for the organisation's own staff only",
+     "marks": 1
+    },
+    {
+     "text": "Extranet: part of it opened to trusted outsiders (suppliers, partners, customers)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "The Internet is the public global network open to everyone"
+   ],
+   "answer": "An intranet is a private network, using Internet technology such as web pages, that only the organisation's own staff can use, for example a staff portal. An extranet is part of the intranet that is opened, with logins, to trusted outsiders such as suppliers, partners or customers.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A7",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by a converged network? Give one example of a service it carries.",
+   "points": [
+    {
+     "text": "Voice, video and data carried on one I.P. network",
+     "marks": 1
+    },
+    {
+     "text": "Example: VoIP phone calls, videoconferencing or I.P. television",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Microsoft Teams / Zoom calls",
+    "I.P. security cameras"
+   ],
+   "answer": "A converged network carries voice, video and data on one single I.P. network instead of having separate networks for phones, video and computers. An example is VoIP (Voice over I.P.), where phone calls travel over the data network.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A8",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two challenges of network convergence.",
+   "points": [
+    {
+     "text": "Voice / video are sensitive to delay, jitter and lost packets, so QoS and enough bandwidth are needed",
+     "marks": 1
+    },
+    {
+     "text": "One network failure or attack takes out every service, so reliability and security are critical",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cost of upgrading equipment",
+    "Staff need new skills"
+   ],
+   "answer": "Voice and video need data to arrive quickly and steadily, so delay (latency) and jitter cause poor calls; the network needs Quality of Service (QoS) to give them priority. Also, if the single network fails, phones, video and data all go down together, so it needs redundancy and good security.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A9",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe a star topology and give one advantage of it.",
+   "points": [
+    {
+     "text": "Every device connects to a central switch (or hub)",
+     "marks": 1
+    },
+    {
+     "text": "Advantage: one cable fault affects only one device / easy to add devices and find faults",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Disadvantage: the central switch is a single point of failure",
+    "Uses more cable than a bus"
+   ],
+   "answer": "In a star topology every device is cabled to a central switch. One advantage is that if one cable or device fails only that device is affected, and new devices are easy to add.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A10",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe a mesh topology and give one disadvantage of it.",
+   "points": [
+    {
+     "text": "Devices connect to several or all of the others, giving many paths",
+     "marks": 1
+    },
+    {
+     "text": "Disadvantage: expensive and complex (many cables and ports)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Advantage: redundancy, no single point of failure",
+    "Used for W.A.N. links between routers"
+   ],
+   "answer": "In a mesh topology each device or router has links to several (partial mesh) or all (full mesh) of the others, so there are many paths. A disadvantage is the cost: it needs many more cables, ports and configuration.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A11",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a point-to-point and a point-to-multipoint topology.",
+   "points": [
+    {
+     "text": "Point-to-point: a direct link between two devices (e.g. leased line between two routers)",
+     "marks": 1
+    },
+    {
+     "text": "Point-to-multipoint: one central device links to many (e.g. a wireless access point)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "A wireless bridge between two buildings is point-to-point"
+   ],
+   "answer": "A point-to-point topology is a direct link between exactly two devices, such as a leased line between two office routers. A point-to-multipoint topology links one central device to several others, such as a wireless access point serving many laptops.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A12",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe one situation where a wireless network is preferred and one where a wired network is preferred.",
+   "points": [
+    {
+     "text": "Wireless: mobility / hard to cable, e.g. laptops in meeting rooms, guests",
+     "marks": 1
+    },
+    {
+     "text": "Wired: speed, reliability and security, e.g. servers and desktops",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Wireless for a listed building where you cannot drill",
+    "Wired for video editing / large file transfers"
+   ],
+   "answer": "A wireless network is preferred where users move around or cabling is hard, for example laptops and phones in a meeting room or café. A wired network is preferred where speed, reliability and security matter most, for example servers and desktop P.C.s in an office.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.A13",
+   "module": "ni",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO2",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two factors to consider when planning and selecting a network infrastructure.",
+   "points": [
+    {
+     "text": "Factor 1, e.g. requirements of the organisation (budget, size, sites, growth)",
+     "marks": 1
+    },
+    {
+     "text": "Factor 2, e.g. requirements of the users (number, applications, speed, mobility)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Current networking technologies (topologies and protocols)",
+    "Required and optional hardware and software",
+    "Required and optional network services",
+    "Security"
+   ],
+   "answer": "The requirements of the organisation: its budget, size, number of sites and plans to grow. The requirements of the users: how many users there are, what applications they run and how much speed and access they need.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.B1a",
+   "module": "ni",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe a star topology and a ring topology, and recommend one of them for the office, giving a reason.",
+   "scenario": "A small accountancy firm with 20 staff is moving into a new office. It needs a L.A.N. for its desktop P.C.s, a file server and two printers, and asks you to plan it.",
+   "group": "ni.1.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Star: every device connects to a central switch",
+     "marks": 1
+    },
+    {
+     "text": "Ring: devices connected in a closed loop, data passes around it",
+     "marks": 1
+    },
+    {
+     "text": "Recommends star",
+     "marks": 1
+    },
+    {
+     "text": "Reason, e.g. one cable fault affects one device only / easy to expand / standard with Ethernet switches",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Ring: one break can stop the network"
+   ],
+   "answer": "In a star topology every device is cabled to a central switch. In a ring topology each device connects to the next one in a closed loop and data travels around the ring. I recommend a star, because a fault on one cable affects only one P.C. and it is easy to add new staff, while one break in a ring can stop the whole network.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.1.B1b",
+   "module": "ni",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO2",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four factors the firm should consider when planning its network infrastructure.",
+   "scenario": "A small accountancy firm with 20 staff is moving into a new office. It needs a L.A.N. for its desktop P.C.s, a file server and two printers, and asks you to plan it.",
+   "group": "ni.1.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Requirements of the organisation (budget, growth)",
+     "marks": 1
+    },
+    {
+     "text": "Requirements of the users (number, applications, speed)",
+     "marks": 1
+    },
+    {
+     "text": "Current technologies: topologies and protocols",
+     "marks": 1
+    },
+    {
+     "text": "Required and optional hardware, software and network services",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Security",
+    "Physical layout of the building",
+    "Cost of cabling"
+   ],
+   "answer": "The firm should consider its own requirements (budget and plans to grow), the users' requirements (20 staff, the applications they use and the speed they need), current technologies (Ethernet in a star topology, Wi-Fi standards) and the hardware, software and services it needs (switch, router, firewall, file server, D.H.C.P. and backups).",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A1",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO7",
+   "type": "short",
+   "marks": 2,
+   "q": "In a networking environment, explain the term D.A.C. Cable and describe an example of its use.",
+   "points": [
+    {
+     "text": "Direct Attach Copper cable: a short copper cable with the connectors (e.g. SFP+) built on each end",
+     "marks": 1
+    },
+    {
+     "text": "Use: short, fast links in a rack, e.g. switch to switch or server to switch, instead of fibre",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cheaper and uses less power than fibre transceivers",
+    "Passive D.A.C. up to about 7 m at 10 Gbps"
+   ],
+   "answer": "A D.A.C. (Direct Attach Copper) cable is a short, fixed copper (twinax) cable with a connector such as SFP+ moulded onto each end. It is used for very short, fast links of a few metres inside a rack or data centre, for example connecting two switches or a server to the top-of-rack switch, as a cheaper alternative to fibre optic.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.2.A2",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 4,
+   "q": "Compare and contrast Cat.5 U.T.P. cabling with Fibre Optic under each of the following headings: maximum transmission speed, security, interference, maximum distance of transmission.",
+   "points": [
+    {
+     "text": "Speed: Cat 5 up to 100 Mbps; fibre 10 Gbps and more",
+     "marks": 1
+    },
+    {
+     "text": "Security: copper easy to tap; fibre very hard to tap",
+     "marks": 1
+    },
+    {
+     "text": "Interference: U.T.P. affected by EMI / crosstalk; fibre immune (uses light)",
+     "marks": 1
+    },
+    {
+     "text": "Distance: U.T.P. 100 m; fibre hundreds of metres to kilometres",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cat 5e: 1 Gbps",
+    "Fibre is dearer and harder to terminate"
+   ],
+   "answer": "Speed: Cat 5 U.T.P. carries up to 100 Mbps, while fibre carries 10 Gbps and much more. Security: copper is easy to tap into, while fibre is very hard to tap without being noticed and needs specialist equipment. Interference: U.T.P. suffers from electrical interference (EMI) and crosstalk, while fibre uses light and is immune to it. Distance: U.T.P. is limited to 100 metres, while fibre runs for hundreds of metres (multimode) to many kilometres (single-mode).",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.2.A3",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 3,
+   "q": "Describe briefly the meaning of the following terms in a networking context: patch panel; 802.11; S.S.I.D.",
+   "points": [
+    {
+     "text": "Patch panel: terminates the cable runs from the nodes so they can be patched to the switch",
+     "marks": 1
+    },
+    {
+     "text": "802.11: the I.E.E.E. wireless L.A.N. (Wi-Fi) standards",
+     "marks": 1
+    },
+    {
+     "text": "S.S.I.D.: Service Set Identifier, the name of a Wi-Fi network",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Patch panel is passive (does not process data)"
+   ],
+   "answer": "Patch panel: a panel of ports in the comms rack where the cable runs from the wall sockets (nodes) are terminated, so they can be labelled and connected to the switch with short patch cords.\n802.11: the I.E.E.E. family of wireless L.A.N. (Wi-Fi) standards, such as 802.11ac (Wi-Fi 5) and 802.11ax (Wi-Fi 6).\nS.S.I.D.: Service Set Identifier, the name of a Wi-Fi network that users see and choose when they connect.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.2.A4",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two factors to consider when choosing the media (cabling) for a network.",
+   "points": [
+    {
+     "text": "Factor 1 with a reason, e.g. speed / bandwidth needed",
+     "marks": 1
+    },
+    {
+     "text": "Factor 2 with a reason, e.g. distance, cost, interference, security",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cost of the cable and installation",
+    "Interference from electrical equipment",
+    "Security (tapping)",
+    "Ease of installation"
+   ],
+   "answer": "Speed (bandwidth): the cable must carry the data rate the users need, for example 1 Gbps to each desk. Distance: twisted pair is limited to 100 m, so longer runs between buildings need fibre.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A5",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why the wires in a twisted-pair cable are twisted, and give the maximum length of a twisted-pair Ethernet cable run.",
+   "points": [
+    {
+     "text": "Twisting cancels electrical interference and crosstalk",
+     "marks": 1
+    },
+    {
+     "text": "Maximum run: 100 metres",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "90 m permanent link + 10 m patch cords"
+   ],
+   "answer": "The pairs are twisted so that electrical interference (EMI) and crosstalk from neighbouring wires cancel out, which keeps the signal clean. The maximum length of a twisted-pair Ethernet run is 100 metres.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A6",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between U.T.P. and S.T.P. cable.",
+   "points": [
+    {
+     "text": "U.T.P.: no shield, relies on twists, cheaper and easier to install",
+     "marks": 1
+    },
+    {
+     "text": "S.T.P.: foil / braid shield, better protection from interference, dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "S.T.P. must be grounded (earthed)"
+   ],
+   "answer": "U.T.P. (Unshielded Twisted Pair) has no extra shielding; it relies only on the twists, so it is cheaper and easier to install and is used in most offices. S.T.P. (Shielded Twisted Pair) has a foil or braid shield around the pairs, which gives better protection from interference, for example near machinery, but costs more.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A7",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two key differences between Cat 5e and Cat 6 cable.",
+   "points": [
+    {
+     "text": "Speed / bandwidth: Cat 5e 1 Gbps, 100 MHz; Cat 6 10 Gbps up to 55 m, 250 MHz",
+     "marks": 1
+    },
+    {
+     "text": "Construction / cost: Cat 6 has tighter twists and a spline, less crosstalk, thicker and dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Both have a 100 m maximum run",
+    "Cat 6a: 10 Gbps at 100 m"
+   ],
+   "answer": "Cat 6 is rated at 250 MHz against 100 MHz for Cat 5e, so it can carry 10 Gbps up to about 55 m, while Cat 5e carries 1 Gbps. Cat 6 is built with tighter twists and often a plastic spline separating the pairs, which cuts crosstalk but makes it thicker and dearer.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A8",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between single-mode and multimode fibre optic cable.",
+   "points": [
+    {
+     "text": "Single-mode: thin core, one light path (laser), very long distances (kilometres)",
+     "marks": 1
+    },
+    {
+     "text": "Multimode: wider core, many light paths, shorter distances (a few hundred metres), cheaper",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Multimode often uses L.E.D. light"
+   ],
+   "answer": "Single-mode fibre has a very thin core that carries one path (mode) of laser light, so it can run for many kilometres, for example between buildings or cities. Multimode fibre has a wider core in which light bounces along many paths, so it is cheaper but limited to a few hundred metres, for example inside a building or data centre.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A9",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a patch panel and a switch in a network installation.",
+   "points": [
+    {
+     "text": "Patch panel: passive, terminates and organises cable runs, no data processing",
+     "marks": 1
+    },
+    {
+     "text": "Switch: active, reads MAC addresses and forwards frames to the right port",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Switch needs power; patch panel does not"
+   ],
+   "answer": "A patch panel is passive: it simply terminates the cable runs from the wall sockets so they can be labelled and connected with patch cords; it does not process any data. A switch is active: it reads the MAC address in each frame and forwards the frame only to the port of the destination device.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.A10",
+   "module": "ni",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Name two 802.11 wireless standards and describe one feature of each.",
+   "points": [
+    {
+     "text": "Standard 1 with a feature, e.g. 802.11ac Wi-Fi 5: 5 GHz, up to about 6.9 Gbps theoretical",
+     "marks": 1
+    },
+    {
+     "text": "Standard 2 with a feature, e.g. 802.11ax Wi-Fi 6/6E: 2.4/5 (6) GHz, up to about 9.6 Gbps, better with many devices",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "802.11n Wi-Fi 4: 2.4/5 GHz, up to 600 Mbps",
+    "802.11be Wi-Fi 7: 2.4/5/6 GHz, up to about 46 Gbps theoretical"
+   ],
+   "answer": "802.11ac (Wi-Fi 5) works in the 5 GHz band with speeds up to about 6.9 Gbps in theory. 802.11ax (Wi-Fi 6 and 6E) works in the 2.4 and 5 GHz bands (6E adds 6 GHz), up to about 9.6 Gbps in theory, and handles many devices at once better.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.B1a",
+   "module": "ni",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Recommend the media for (i) the desk cabling and (ii) the link to the warehouse, giving one reason for each.",
+   "scenario": "A company has a two-storey office and a warehouse 300 metres away. It wants 1 Gbps to every desk, a fast link to the warehouse, and Wi-Fi for staff laptops and visitors.",
+   "group": "ni.2.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Desks: Cat 6 / Cat 5e U.T.P.",
+     "marks": 1
+    },
+    {
+     "text": "Reason: 1 Gbps, cheap, runs under 100 m",
+     "marks": 1
+    },
+    {
+     "text": "Warehouse: fibre optic",
+     "marks": 1
+    },
+    {
+     "text": "Reason: 300 m is beyond copper's 100 m; fast and immune to interference",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "A point-to-point wireless bridge for the warehouse, with a reason"
+   ],
+   "answer": "(i) Desks: Cat 6 (or Cat 5e) U.T.P., because it carries 1 Gbps, is cheap and easy to install, and the runs are under 100 m. (ii) Warehouse: fibre optic (multimode, or single-mode for growth), because 300 m is far beyond copper's 100 m limit and fibre is fast and immune to interference.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.2.B1b",
+   "module": "ni",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four characteristics of wireless networks the company should consider when planning its Wi-Fi.",
+   "scenario": "A company has a two-storey office and a warehouse 300 metres away. It wants 1 Gbps to every desk, a fast link to the warehouse, and Wi-Fi for staff laptops and visitors.",
+   "group": "ni.2.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Frequency bands (2.4 / 5 / 6 GHz) and their trade-offs",
+     "marks": 1
+    },
+    {
+     "text": "Range / placement of access points (walls weaken the signal)",
+     "marks": 1
+    },
+    {
+     "text": "Interference from other networks and devices",
+     "marks": 1
+    },
+    {
+     "text": "Security: WPA2/WPA3, strong password, guest S.S.I.D.",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Speed of the standard (Wi-Fi 6 / 7)",
+    "Number of users per access point",
+    "Channels"
+   ],
+   "answer": "Frequency band: 2.4 GHz reaches further but is slower and busier, while 5 and 6 GHz are faster but shorter range. Range: walls and floors weaken the signal, so access points must be placed carefully. Interference: other Wi-Fi networks, microwaves and Bluetooth can interfere. Security: the network must use WPA2/WPA3 with a strong password, and a separate guest S.S.I.D. for visitors.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A1",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly two possible roles of a router in a L.A.N.",
+   "points": [
+    {
+     "text": "Examines packets and forwards (routes) them to the correct network using I.P. addresses",
+     "marks": 1
+    },
+    {
+     "text": "Acts as the default gateway to other networks / the Internet",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "N.A.T.: shares one public I.P. address",
+    "Firewall / access control lists",
+    "D.H.C.P. server",
+    "Separates V.L.A.N.s / subnets (inter-V.L.A.N. routing)"
+   ],
+   "answer": "A router examines the destination I.P. address of each packet and forwards it to the right network. It is the L.A.N.'s default gateway, connecting the office network to other networks such as the Internet or a branch office.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.3.A2",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two differences between a L.A.N. and a W.A.N.",
+   "points": [
+    {
+     "text": "Size / area: L.A.N. one building or site; W.A.N. towns, cities or countries",
+     "marks": 1
+    },
+    {
+     "text": "Ownership / speed / cost: L.A.N. owned, fast and cheap; W.A.N. leased from an I.S.P., slower and dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Technologies: Ethernet / Wi-Fi vs leased lines, MPLS, broadband",
+    "The Internet is the biggest W.A.N."
+   ],
+   "answer": "A L.A.N. (Local Area Network) covers a small area such as one building, while a W.A.N. (Wide Area Network) links networks over large distances, such as offices in different cities. A L.A.N. is usually owned and run by the organisation and is fast and cheap, while W.A.N. links are usually leased from a carrier or I.S.P. and are slower and dearer.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.3.A3",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the core, distribution and access layers of a hierarchical L.A.N. design.",
+   "points": [
+    {
+     "text": "Access layer: connects end devices to the network",
+     "marks": 1
+    },
+    {
+     "text": "Distribution layer joins access switches and applies policies; core layer is the high-speed backbone",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Small networks may combine core and distribution (collapsed core)"
+   ],
+   "answer": "The access layer is where end devices such as P.C.s, printers and access points plug into switches. The distribution layer joins the access switches together and applies policies such as V.L.A.N. routing, and the core layer is the fast backbone that links the distribution switches and carries traffic between them.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A4",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two considerations when designing a L.A.N.",
+   "points": [
+    {
+     "text": "Consideration 1 with a reason, e.g. scalability",
+     "marks": 1
+    },
+    {
+     "text": "Consideration 2 with a reason, e.g. cost, reliability, bandwidth, security",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Geographical layout of the building",
+    "User requirements",
+    "Accessibility",
+    "Reliability / redundancy"
+   ],
+   "answer": "Scalability: the design should allow more users and devices to be added later, for example spare switch ports. Security: it must control who can access the network and data, for example with V.L.A.N.s, passwords and a firewall.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A5",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the role of a switch in a L.A.N.",
+   "points": [
+    {
+     "text": "Connects the devices in a L.A.N.",
+     "marks": 1
+    },
+    {
+     "text": "Forwards frames only to the right port using MAC addresses (MAC address table)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Can be split into V.L.A.N.s",
+    "Works at Layer 2"
+   ],
+   "answer": "A switch connects the devices in a L.A.N., such as P.C.s, printers and servers, through its ports. It learns each device's MAC address and forwards each frame only to the port where the destination device is, which cuts unnecessary traffic.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A6",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a SOHO network and an enterprise network.",
+   "points": [
+    {
+     "text": "SOHO: small office / home office, few users, often one all-in-one router",
+     "marks": 1
+    },
+    {
+     "text": "Enterprise: large, many sites and devices, redundant links, I.T. staff",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "SME (small to medium enterprise) sits in between"
+   ],
+   "answer": "A SOHO (Small Office / Home Office) network is small and simple, often a single wireless router from the I.S.P. that acts as router, switch, access point and firewall. An enterprise network is large, with many sites, many separate switches, routers and firewalls, redundant W.A.N. links and dedicated I.T. staff.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A7",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a public W.A.N. and a private W.A.N.",
+   "points": [
+    {
+     "text": "Public W.A.N.: uses the shared Internet, cheaper, needs a V.P.N. for security",
+     "marks": 1
+    },
+    {
+     "text": "Private W.A.N.: dedicated / leased links (leased line, MPLS), more secure and reliable, dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Private W.A.N. can guarantee bandwidth (S.L.A.)"
+   ],
+   "answer": "A public W.A.N. uses the Internet, which is shared with everyone, to link sites; it is cheap but less secure, so a V.P.N. is used to encrypt the traffic. A private W.A.N. uses links reserved for one organisation, such as a leased line or MPLS service from a carrier, which is more reliable and secure but costs more.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A8",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two types of W.A.N. connection a small business could use to connect to the Internet.",
+   "points": [
+    {
+     "text": "Connection 1, e.g. fibre broadband (F.T.T.P.)",
+     "marks": 1
+    },
+    {
+     "text": "Connection 2, e.g. D.S.L. over the phone line, cable broadband, 4G/5G mobile, leased line",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Satellite",
+    "Fixed wireless"
+   ],
+   "answer": "Fibre broadband (fibre to the premises), which gives very high speeds using light over fibre. D.S.L. (Digital Subscriber Line), which carries data over the copper telephone line.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A9",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the W.A.N. technologies P.P.P. and M.P.L.S.",
+   "points": [
+    {
+     "text": "P.P.P.: Point-to-Point Protocol, carries data over a direct link between two routers (with authentication)",
+     "marks": 1
+    },
+    {
+     "text": "M.P.L.S.: Multiprotocol Label Switching, a carrier service that forwards packets by labels to link company sites",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "M.P.L.S. can prioritise traffic (QoS)"
+   ],
+   "answer": "P.P.P. (Point-to-Point Protocol) is a Layer 2 protocol that carries data over a direct link between two routers, such as a serial line, and can check the identity of each end. M.P.L.S. (Multiprotocol Label Switching) is a carrier service that forwards packets across the provider's network using short labels instead of full address look-ups, giving fast private links between a company's sites.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A10",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between packet switching and circuit switching.",
+   "points": [
+    {
+     "text": "Circuit switching: a dedicated path reserved for the whole connection (e.g. old phone network)",
+     "marks": 1
+    },
+    {
+     "text": "Packet switching: data split into packets that share links and may take different routes (e.g. the Internet)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Packet switching uses the links more efficiently",
+    "Circuit switching gives a constant, guaranteed speed"
+   ],
+   "answer": "In circuit switching a dedicated path is set up between the two ends for the whole call and kept even when nothing is being sent, like the old telephone network. In packet switching the data is split into packets that share the network links with other traffic and may take different routes, being put back together at the destination, like the Internet.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A11",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the purpose of the ping and tracert commands.",
+   "points": [
+    {
+     "text": "Ping: tests whether a device can be reached (echo request / reply, response time)",
+     "marks": 1
+    },
+    {
+     "text": "Tracert: lists each hop (router) on the path, to find where a problem is",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Pathping combines ping and tracert"
+   ],
+   "answer": "Ping sends test (I.C.M.P. echo) messages to a device to check whether it can be reached and how long replies take. Tracert shows every router (hop) the packets pass through on the way to a destination, which shows where a connection is failing or slow.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.A12",
+   "module": "ni",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the purpose of the ipconfig /all and nslookup commands.",
+   "points": [
+    {
+     "text": "ipconfig /all: shows the full I.P. configuration (address, mask, gateway, D.N.S., MAC)",
+     "marks": 1
+    },
+    {
+     "text": "nslookup: queries D.N.S. to check name-to-address look-ups",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "netstat: shows active connections and listening ports",
+    "Protocol analyser (Wireshark) captures packets"
+   ],
+   "answer": "ipconfig /all shows a Windows P.C.'s full network settings: its I.P. address, subnet mask, default gateway, D.N.S. servers and MAC address. nslookup asks a D.N.S. server for the I.P. address of a name (or the name for an address), to check that D.N.S. is working.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.B1a",
+   "module": "ni",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four items of hardware, software or services the company needs to connect the two offices over a W.A.N.",
+   "scenario": "A company has a head office L.A.N. and is opening a branch office in another city. Staff at the branch need to use the file server at head office securely.",
+   "group": "ni.3.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Router at each office",
+     "marks": 1
+    },
+    {
+     "text": "W.A.N. / Internet connection from an I.S.P. or carrier (with modem / O.N.T.)",
+     "marks": 1
+    },
+    {
+     "text": "Firewall",
+     "marks": 1
+    },
+    {
+     "text": "V.P.N. or private W.A.N. service (MPLS / leased line) for security",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Network monitoring software",
+    "Switch at the branch"
+   ],
+   "answer": "A router at each office to connect the L.A.N. to the W.A.N.; an Internet or leased-line connection from an I.S.P. or carrier at each site, with its modem or O.N.T.; a firewall to protect each L.A.N.; and a site-to-site V.P.N. (or a private MPLS service) so the traffic between the offices is secure.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.3.B1b",
+   "module": "ni",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "After the link is set up, a P.C. at the branch cannot open the file server at head office. Describe four commands or tools you could use to find the problem.",
+   "scenario": "A company has a head office L.A.N. and is opening a branch office in another city. Staff at the branch need to use the file server at head office securely.",
+   "group": "ni.3.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "ipconfig /all: check the P.C.'s settings",
+     "marks": 1
+    },
+    {
+     "text": "ping: test reachability of gateway and server",
+     "marks": 1
+    },
+    {
+     "text": "tracert: find where along the path packets stop",
+     "marks": 1
+    },
+    {
+     "text": "nslookup: check D.N.S. name resolution",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "netstat",
+    "pathping",
+    "Router / switch show commands",
+    "Wireshark"
+   ],
+   "answer": "ipconfig /all on the P.C. to check its I.P. address, mask, gateway and D.N.S. settings. ping to test whether the default gateway and then the file server can be reached. tracert to see how far the packets get along the path. nslookup to check that the server's name resolves to the right I.P. address.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A1",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "What is the number of bits used in an IPv4 address and in an IPv6 address?",
+   "points": [
+    {
+     "text": "IPv4: 32 bits",
+     "marks": 1
+    },
+    {
+     "text": "IPv6: 128 bits",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "IPv4 = 4 octets; IPv6 = 8 groups of 16 bits",
+    "Why: IPv4 addresses ran out"
+   ],
+   "answer": "An IPv4 address uses 32 bits and an IPv6 address uses 128 bits. IPv6 is much longer because the 32-bit IPv4 address space (about 4.3 billion addresses) has run out.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.4.A2",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "What does C.I.D.R. stand for and describe briefly its purpose.",
+   "points": [
+    {
+     "text": "Classless Inter-Domain Routing",
+     "marks": 1
+    },
+    {
+     "text": "Purpose: masks of any length (slash notation) instead of classes, so subnets of variable size (V.L.S.M.) and less wasted addresses",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Route summarisation / smaller routing tables"
+   ],
+   "answer": "C.I.D.R. stands for Classless Inter-Domain Routing. It replaces the fixed class A, B and C masks with a prefix of any length, written as a slash (for example /26), so networks of the right size can be made with V.L.S.M. and fewer addresses are wasted; routes can also be summarised.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.4.A3",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 1,
+   "q": "What is the name of the protocol that allows a router map a single public I.P. address to multiple private I.P. addresses?",
+   "points": [
+    {
+     "text": "N.A.T. (Network Address Translation) / P.A.T. / N.A.T. overload",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Port Address Translation"
+   ],
+   "answer": "N.A.T. (Network Address Translation), more exactly P.A.T. (Port Address Translation, also called N.A.T. overload), which lets many private addresses share one public address by tracking port numbers.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.4.A4",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the structure and the function of a MAC address.",
+   "points": [
+    {
+     "text": "Structure: 48 bits / 12 hex digits; first half = manufacturer (O.U.I.), second half = device",
+     "marks": 1
+    },
+    {
+     "text": "Function: unique hardware address of the N.I.C., used to deliver frames within the L.A.N. (Layer 2)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Also called the physical address",
+    "Switches use it in their MAC address table"
+   ],
+   "answer": "A MAC (Media Access Control) address is 48 bits long, written as 12 hexadecimal digits such as 00-1A-2B-3C-4D-5E; the first half identifies the manufacturer and the second half the individual card. It is the hardware address burned into each network interface card and is used to deliver frames to the right device inside a L.A.N.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A5",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two functions of an I.P. address.",
+   "points": [
+    {
+     "text": "Identification: uniquely identifies a host on the network",
+     "marks": 1
+    },
+    {
+     "text": "Routing / location: shows which network the host is on so routers can deliver packets",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Identification: an I.P. address uniquely identifies a device (host) on a network, like a house address. Routing: its network part tells routers which network the device is on, so packets can be forwarded to the right network.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A6",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "For the I.P. address 192.168.10.25 /24, identify the network ID and the broadcast address, and state which part of the address is the host ID.",
+   "points": [
+    {
+     "text": "Network ID 192.168.10.0 and broadcast 192.168.10.255",
+     "marks": 1
+    },
+    {
+     "text": "Host ID: the last octet (25)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "With a /24 mask (255.255.255.0) the first three octets are the network part, so the network ID is 192.168.10.0 and the broadcast address is 192.168.10.255. The last octet, 25, is the host ID.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A7",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a private I.P. address and a public I.P. address, and give one private address range.",
+   "points": [
+    {
+     "text": "Private: used inside L.A.N.s, not routed on the Internet; public: unique and routable on the Internet",
+     "marks": 1
+    },
+    {
+     "text": "A correct private range, e.g. 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "N.A.T. lets private hosts use a public address",
+    "Reserved: 127.0.0.1 loopback, 169.254.x.x APIPA"
+   ],
+   "answer": "A private I.P. address is used only inside a L.A.N. and cannot be routed on the Internet, so many organisations can reuse the same ranges; a public I.P. address is unique on the Internet and is given out through I.S.P.s. One private range is 192.168.0.0 to 192.168.255.255 (192.168.0.0/16).",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A8",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between classful and classless I.P. addressing.",
+   "points": [
+    {
+     "text": "Classful: fixed classes A, B, C with fixed masks (/8, /16, /24), wasteful",
+     "marks": 1
+    },
+    {
+     "text": "Classless: any mask length (C.I.D.R., slash notation), sized to fit",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Class A 1–126, Class B 128–191, Class C 192–223"
+   ],
+   "answer": "Classful addressing uses fixed classes with fixed masks: Class A /8, Class B /16 and Class C /24, worked out from the first octet, which wasted many addresses. Classless addressing (C.I.D.R.) lets the mask be any length, shown with a slash such as /26, so networks can be sized to fit the number of hosts.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A9",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the purpose of a subnet mask and of a default gateway.",
+   "points": [
+    {
+     "text": "Subnet mask: separates the network part from the host part of the address",
+     "marks": 1
+    },
+    {
+     "text": "Default gateway: the router address used to reach other networks",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A subnet mask, such as 255.255.255.0, shows which part of an I.P. address is the network part and which is the host part, so a device knows whether another address is on its own network. The default gateway is the address of the router that a device sends traffic to when the destination is on a different network, such as the Internet.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A10",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe what is meant by V.L.S.M. and give one advantage of it.",
+   "points": [
+    {
+     "text": "Subnets of different sizes, each with its own mask, from one block",
+     "marks": 1
+    },
+    {
+     "text": "Advantage: fewer wasted addresses / efficient use of the address space",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Can be summarised into fewer routes",
+    "Point-to-point links can use /30"
+   ],
+   "answer": "V.L.S.M. (Variable Length Subnet Mask) means splitting one address block into subnets of different sizes, each with its own mask, to match the number of hosts each needs, for example /26 for 56 hosts and /28 for 12 hosts. Its advantage is that far fewer addresses are wasted than with equal-sized subnets.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A11",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between an IPv6 global unicast address and a link-local address.",
+   "points": [
+    {
+     "text": "Global unicast: unique and routable on the Internet (2000::/3)",
+     "marks": 1
+    },
+    {
+     "text": "Link-local: starts FE80, automatic, only works on the local link / not routed",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Unique local (FC00::/7) is like private IPv4"
+   ],
+   "answer": "A global unicast address is a public IPv6 address that is unique on the whole Internet and can be routed, usually starting with 2 or 3 (2000::/3). A link-local address starts with FE80, is created automatically on every IPv6 interface and only works on the local link; routers do not forward it.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A12",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two major changes that IPv6 brings compared with IPv4.",
+   "points": [
+    {
+     "text": "Much larger address space (128 bits)",
+     "marks": 1
+    },
+    {
+     "text": "Second change, e.g. autoconfiguration (S.L.A.A.C.), simpler header, no broadcasts, built-in IPsec support, no need for N.A.T.",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Hexadecimal notation with colons"
+   ],
+   "answer": "IPv6 uses 128-bit addresses, giving an enormous address space so every device can have its own public address. Devices can also configure their own address automatically (S.L.A.A.C., stateless address autoconfiguration) without needing D.H.C.P.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.A13",
+   "module": "ni",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two methods of transitioning from IPv4 to IPv6.",
+   "points": [
+    {
+     "text": "Method 1, e.g. dual stack (run both at once)",
+     "marks": 1
+    },
+    {
+     "text": "Method 2, e.g. tunnelling (IPv6 inside IPv4) or translation (N.A.T.64)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "N.A.T.64 translates between IPv6 and IPv4 addresses"
+   ],
+   "answer": "Dual stack: devices and routers run IPv4 and IPv6 at the same time and use whichever the destination supports. Tunnelling: IPv6 packets are wrapped inside IPv4 packets to cross parts of the network that only support IPv4.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.B1a",
+   "module": "ni",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Give the new subnet mask in dotted decimal and slash format, the number of usable host addresses in each subnet, and the network address of the second subnet.",
+   "scenario": "A company has been given the network 192.168.20.0 /24 and wants to divide it into four equal subnets, one for each department.",
+   "group": "ni.4.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Mask 255.255.255.192",
+     "marks": 1
+    },
+    {
+     "text": "/26",
+     "marks": 1
+    },
+    {
+     "text": "62 usable hosts per subnet",
+     "marks": 1
+    },
+    {
+     "text": "Second subnet: 192.168.20.64",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Four subnets need 2 extra bits, so the mask is 255.255.255.192, which is /26. Each subnet has 64 addresses, of which 62 are usable hosts (minus the network and broadcast addresses). The subnets start at .0, .64, .128 and .192, so the second subnet's network address is 192.168.20.64.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.4.B1b",
+   "module": "ni",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe briefly each of the following: a broadcast address; the loopback address; an APIPA address; a reserved address.",
+   "scenario": "A company has been given the network 192.168.20.0 /24 and wants to divide it into four equal subnets, one for each department.",
+   "group": "ni.4.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Broadcast: last address, sends to all hosts on the network",
+     "marks": 1
+    },
+    {
+     "text": "Loopback 127.0.0.1: a device tests its own T.C.P./I.P. stack",
+     "marks": 1
+    },
+    {
+     "text": "APIPA 169.254.x.x: self-assigned when no D.H.C.P. server answers",
+     "marks": 1
+    },
+    {
+     "text": "Reserved: set aside for special uses, not for ordinary hosts",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A broadcast address is the last address in a network, used to send to every host on it (e.g. 192.168.20.63). The loopback address, 127.0.0.1, lets a device test its own T.C.P./I.P. software. An APIPA (Automatic Private I.P. Addressing) address, 169.254.x.x, is one a Windows P.C. gives itself when it cannot reach a D.H.C.P. server. A reserved address is one set aside for special uses that cannot be given to ordinary hosts, such as the loopback range or Class E.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A1",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "In a networking context, what does O.S.I. stand for and what standards body developed this standard?",
+   "points": [
+    {
+     "text": "Open Systems Interconnection (model)",
+     "marks": 1
+    },
+    {
+     "text": "Developed by the I.S.O. (International Organization for Standardization)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Open System Interconnect / Interconnection",
+    "International Standards Organisation"
+   ],
+   "answer": "O.S.I. stands for Open Systems Interconnection. The O.S.I. reference model was developed by the I.S.O., the International Organization for Standardization.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A2",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Name the P.D.U. used at the second layer of the O.S.I. Model and name one piece of hardware that provides services at this layer.",
+   "points": [
+    {
+     "text": "Frame",
+     "marks": 1
+    },
+    {
+     "text": "A switch (or bridge, or network interface card)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Bridge",
+    "N.I.C. (network interface card)",
+    "Wireless access point"
+   ],
+   "answer": "The P.D.U. (Protocol Data Unit) at Layer 2, the Data Link layer, is the frame. A switch works at this layer: it reads the MAC address in each frame and forwards the frame to the right port.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A3",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe what is meant by the term encapsulation in relation to the O.S.I. Model and describe its role in data transmission.",
+   "points": [
+    {
+     "text": "Each layer adds its own header (and a trailer at Layer 2) to the data as it passes down the layers",
+     "marks": 1
+    },
+    {
+     "text": "The added information (addresses, port numbers, error checks) lets the data reach its correct destination; the receiver removes it on the way up",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Wrapping the data like a letter in an envelope at each layer",
+    "Data becomes segments, then packets, then frames, then bits"
+   ],
+   "answer": "Encapsulation means that, as data passes down the layers of the O.S.I. model, each layer adds its own header (and at the Data Link layer a trailer). This added information, such as port numbers, I.P. addresses, MAC addresses and error checks, is what lets the data reach the right device and application, where the layers remove it again on the way up.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A4",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 4,
+   "q": "List the seven layers of the O.S.I. Model in the correct order. Describe briefly two similarities between the O.S.I. Model and the T.C.P./I.P. Model.",
+   "points": [
+    {
+     "text": "All seven layers named: Application, Presentation, Session, Transport, Network, Data Link, Physical",
+     "marks": 1
+    },
+    {
+     "text": "In the correct order (7 to 1, or 1 to 7)",
+     "marks": 1
+    },
+    {
+     "text": "Similarity 1, e.g. both are layered models that describe how data travels between devices",
+     "marks": 1
+    },
+    {
+     "text": "Similarity 2, e.g. both use encapsulation / both have Application and Transport layers",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Both are used to understand and troubleshoot networks",
+    "Both are standards that help equipment from different makers work together",
+    "Mnemonic order: All People Seem To Need Data Processing"
+   ],
+   "answer": "From the top (Layer 7) to the bottom (Layer 1): Application, Presentation, Session, Transport, Network, Data Link, Physical.\nSimilarities: both are layered (logical) models that describe how data is sent between two devices on a network. Both use encapsulation, where each layer adds its own header to the data, and both have an Application layer and a Transport layer that do similar jobs.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A5",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 4,
+   "q": "What is the I.E.E.E. designation for the Ethernet standard? Describe briefly three characteristics of the Ethernet standard.",
+   "points": [
+    {
+     "text": "802.3",
+     "marks": 1
+    },
+    {
+     "text": "Characteristic 1, e.g. wired L.A.N. technology at the Physical and Data Link layers",
+     "marks": 1
+    },
+    {
+     "text": "Characteristic 2, e.g. sends data in frames with source and destination MAC addresses and an error check",
+     "marks": 1
+    },
+    {
+     "text": "Characteristic 3, e.g. runs over twisted pair (100 m) or fibre at 10 Mbps to 100+ Gbps, usually a star with switches",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Uses CSMA/CD (Carrier Sense Multiple Access with Collision Detection) on shared, half-duplex links",
+    "Full duplex with switches",
+    "Fast Ethernet 100 Mbps, Gigabit Ethernet 1 Gbps"
+   ],
+   "answer": "Ethernet is I.E.E.E. 802.3. It is the main wired L.A.N. technology and works at the Physical and Data Link layers. Data is sent in frames that carry the source and destination MAC addresses and an error check (frame check sequence). It runs over twisted-pair copper (up to 100 m) or fibre, at speeds from 10 Mbps up to 100 Gbps and more, usually in a star topology with switches.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A6",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 1,
+   "q": "What is a logical port and give an example?",
+   "points": [
+    {
+     "text": "A number set up by software that identifies a service on a device, with an example such as port 80 for H.T.T.P. web pages",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Port 443 H.T.T.P.S.",
+    "Port 25 S.M.T.P.",
+    "Port 53 D.N.S.",
+    "Port 21 F.T.P.",
+    "Port 22 S.S.H."
+   ],
+   "answer": "A logical port is a number (0 to 65535) set up in software that T.C.P. and U.D.P. use to identify a particular service or application on a device. For example, port 80 is used by H.T.T.P. to send web pages to a browser.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A7",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 1,
+   "q": "Describe briefly the meaning of the term D.N.S. in a networking context.",
+   "points": [
+    {
+     "text": "Domain Name System: matches names (e.g. www.example.com) to I.P. addresses",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Domain Name Service / Server"
+   ],
+   "answer": "D.N.S. stands for Domain Name System. It matches computer and website names, such as www.example.com, to their I.P. addresses so that users can type names instead of numbers.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.5.A8",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Name two international networking standards organisations and describe briefly what one of them does.",
+   "points": [
+    {
+     "text": "Two correct organisations named, e.g. I.E.E.E., I.E.T.F., I.S.O., I.T.U., I.C.A.N.N., I.A.N.A.",
+     "marks": 1
+    },
+    {
+     "text": "What one does, e.g. I.E.E.E. writes L.A.N. standards (802.3 Ethernet, 802.11 Wi-Fi); I.E.T.F. writes Internet standards such as T.C.P./I.P.",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "I.C.A.N.N. manages domain names and I.P. address allocation",
+    "I.A.N.A. allocates I.P. addresses and port numbers",
+    "I.S.O. developed the O.S.I. model",
+    "R.I.P.E. N.C.C. gives out I.P. addresses in Europe",
+    "I.T.U.-T sets telecommunication standards",
+    "I.S.O.C. (Internet Society)",
+    "I.A.B. (Internet Architecture Board)"
+   ],
+   "answer": "Two standards organisations are the I.E.E.E. (Institute of Electrical and Electronics Engineers) and the I.E.T.F. (Internet Engineering Task Force). The I.E.E.E. writes the standards for L.A.N.s, such as 802.3 Ethernet and 802.11 Wi-Fi.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A9",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why networking standards and protocols are needed.",
+   "points": [
+    {
+     "text": "They are agreed rules for how data is formatted, addressed and sent, so devices understand each other",
+     "marks": 1
+    },
+    {
+     "text": "Equipment and software from different manufacturers can work together (interoperability)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "More choice and lower prices for buyers",
+    "New products work with existing networks"
+   ],
+   "answer": "Standards and protocols are agreed rules for how data is formatted, addressed and sent. They mean that devices and software from different manufacturers can understand each other and work together (interoperability), so a business can buy equipment from any maker.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A10",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two benefits of using a layered networking model such as the O.S.I. model.",
+   "points": [
+    {
+     "text": "Breaks communication into smaller, simpler parts that are easier to understand, design and teach",
+     "marks": 1
+    },
+    {
+     "text": "Easier troubleshooting layer by layer / a change at one layer does not affect the others / equipment from different makers works together",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Standard interfaces between layers",
+    "Developers can work on one layer only"
+   ],
+   "answer": "A layered model breaks the complex job of network communication into smaller parts that are easier to understand, design and teach. It also makes troubleshooting easier, because each layer can be tested on its own, for example checking the cable (Layer 1) before the I.P. settings (Layer 3).",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A11",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the role of the Transport layer (Layer 4) of the O.S.I. model.",
+   "points": [
+    {
+     "text": "Splits data into segments and uses port numbers to deliver them to the right application",
+     "marks": 1
+    },
+    {
+     "text": "Reliable delivery: error checking, acknowledgements, resending lost segments, flow control (T.C.P.), or fast delivery (U.D.P.)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "End-to-end delivery between applications",
+    "Reassembles the segments in order"
+   ],
+   "answer": "The Transport layer splits the data into segments and uses port numbers to deliver them to the right application on the receiving device. It also controls how reliably the data is delivered: T.C.P. numbers the segments, checks they arrive and resends any that are lost, while U.D.P. sends them quickly without checking.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A12",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the role of the Network layer (Layer 3) of the O.S.I. model.",
+   "points": [
+    {
+     "text": "Logical addressing: I.P. addresses on each packet",
+     "marks": 1
+    },
+    {
+     "text": "Routing: chooses the best path between different networks (routers work here)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Packets are the P.D.U. at this layer"
+   ],
+   "answer": "The Network layer gives each device a logical address, the I.P. address, and puts the source and destination I.P. addresses on each packet. It chooses the best path (routing) to move packets from one network to another; routers work at this layer.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A13",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Name the P.D.U. used at the Transport layer and at the Network layer of the O.S.I. Model.",
+   "points": [
+    {
+     "text": "Transport layer: segment",
+     "marks": 1
+    },
+    {
+     "text": "Network layer: packet",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Datagram (for U.D.P. at Layer 4)"
+   ],
+   "answer": "At the Transport layer (Layer 4) the P.D.U. (Protocol Data Unit) is the segment. At the Network layer (Layer 3) it is the packet.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A14",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two differences between the O.S.I. Model and the T.C.P./I.P. Model.",
+   "points": [
+    {
+     "text": "O.S.I. has seven layers; T.C.P./I.P. has four (it combines some O.S.I. layers)",
+     "marks": 1
+    },
+    {
+     "text": "O.S.I. is a reference / teaching model (I.S.O.); T.C.P./I.P. is the practical model the Internet uses",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "T.C.P./I.P. was developed by the U.S. Department of Defense (D.A.R.P.A.) / the I.E.T.F.",
+    "T.C.P./I.P. Internet layer = O.S.I. Network layer"
+   ],
+   "answer": "The O.S.I. model has seven layers, while the T.C.P./I.P. model has four: its Application layer covers O.S.I.'s Application, Presentation and Session layers, and its Network Access layer covers Data Link and Physical. The O.S.I. model is a reference model from the I.S.O. used to explain and teach networking, while T.C.P./I.P. is the practical model that the Internet actually runs on.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A15",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between T.C.P. and U.D.P.",
+   "points": [
+    {
+     "text": "T.C.P.: connection-oriented and reliable (acknowledgements, resends lost data), e.g. web, email",
+     "marks": 1
+    },
+    {
+     "text": "U.D.P.: connectionless, no acknowledgements, faster with less overhead, e.g. streaming, VoIP, D.N.S.",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "T.C.P. uses a three-way handshake",
+    "U.D.P. is \"best effort\""
+   ],
+   "answer": "T.C.P. (Transmission Control Protocol) is connection-oriented and reliable: it sets up a connection, numbers the segments, gets acknowledgements and resends anything lost, so it is used for web pages, email and file transfers. U.D.P. (User Datagram Protocol) is connectionless: it sends data without checking it arrived, so it is faster with less overhead, and is used for video streaming, VoIP calls and D.N.S. look-ups.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A16",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of networking devices and the O.S.I. layer at which each one operates.",
+   "points": [
+    {
+     "text": "Device 1 with its correct layer, e.g. router: Layer 3, Network",
+     "marks": 1
+    },
+    {
+     "text": "Device 2 with its correct layer, e.g. switch: Layer 2, Data Link",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Hub or repeater: Layer 1, Physical",
+    "Bridge or N.I.C.: Layer 2",
+    "Firewall: Layers 3 to 7",
+    "Cable / modem: Layer 1"
+   ],
+   "answer": "A router works at Layer 3, the Network layer: it forwards packets between networks using I.P. addresses. A switch works at Layer 2, the Data Link layer: it forwards frames inside a L.A.N. using MAC addresses.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.A17",
+   "module": "ni",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO6",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term data communications?",
+   "points": [
+    {
+     "text": "The exchange (transfer) of data between devices over a medium such as cable or wireless",
+     "marks": 1
+    },
+    {
+     "text": "Needs a sender, a receiver, a medium and protocols (agreed rules)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Five components: message, sender, receiver, medium, protocol"
+   ],
+   "answer": "Data communications is the exchange of data between two or more devices, such as computers, over a transmission medium like a cable or a wireless link. It needs a sender, a receiver, a medium and a protocol (agreed rules) so the data arrives correctly.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.B1a",
+   "module": "ni",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 4,
+   "q": "Name the four layers of the T.C.P./I.P. model and give one protocol or technology used at each layer.",
+   "scenario": "A user at a small company's head office opens a web page on the company's web server at its branch office. The request travels across the network as described by the T.C.P./I.P. model.",
+   "group": "ni.5.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Application layer, e.g. H.T.T.P., H.T.T.P.S., D.N.S., S.M.T.P.",
+     "marks": 1
+    },
+    {
+     "text": "Transport layer, e.g. T.C.P. or U.D.P.",
+     "marks": 1
+    },
+    {
+     "text": "Internet layer, e.g. I.P. (IPv4 / IPv6)",
+     "marks": 1
+    },
+    {
+     "text": "Network Access layer, e.g. Ethernet or Wi-Fi (802.11)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Link layer for Network Access",
+    "I.C.M.P. at the Internet layer"
+   ],
+   "answer": "Application layer: H.T.T.P. (or D.N.S.). Transport layer: T.C.P. (or U.D.P.). Internet layer: I.P. Network Access layer: Ethernet (or Wi-Fi).",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.5.B1b",
+   "module": "ni",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO6",
+   "type": "structured",
+   "marks": 4,
+   "q": "As the request passes down the layers on the user's P.C. it is encapsulated. Name the P.D.U. at the Transport, Internet and Network Access layers, and state what is added to the data at the Network Access layer.",
+   "scenario": "A user at a small company's head office opens a web page on the company's web server at its branch office. The request travels across the network as described by the T.C.P./I.P. model.",
+   "group": "ni.5.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Transport: segment",
+     "marks": 1
+    },
+    {
+     "text": "Internet: packet",
+     "marks": 1
+    },
+    {
+     "text": "Network Access: frame",
+     "marks": 1
+    },
+    {
+     "text": "A header with source and destination MAC addresses and a trailer with an error check (F.C.S.)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Bits on the wire at the Physical level"
+   ],
+   "answer": "At the Transport layer the data becomes a segment, at the Internet layer a packet and at the Network Access layer a frame. At the Network Access layer a header with the source and destination MAC addresses is added, and a trailer with an error check (frame check sequence).",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A1",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "In relation to the backup of data on a file server, describe briefly two options for the backup of data files that are stored on the file server.",
+   "points": [
+    {
+     "text": "Option 1, e.g. on site to an external drive / N.A.S.",
+     "marks": 1
+    },
+    {
+     "text": "Option 2, e.g. off site to the cloud or to tape stored elsewhere",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Tape",
+    "R.A.I.D. (gives redundancy, though it is not a true backup)",
+    "Second server / replication"
+   ],
+   "answer": "The files can be backed up on site to an external drive or a N.A.S. (Network Attached Storage) box, which is quick to restore from. They can also be backed up off site to the cloud (or to tape taken to another building), so the data survives a fire or theft at the office.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.6.A2",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO12",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe what is meant by the term virtualisation in relation to a file server and give one advantage of virtualisation.",
+   "points": [
+    {
+     "text": "Several virtual servers created in software (hypervisor) on one physical machine",
+     "marks": 1
+    },
+    {
+     "text": "Advantage, e.g. saves the cost of separate hardware, power, cooling and space",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Snapshots and fast recovery",
+    "Easy to move a V.M. to another host",
+    "Quick to set up new servers"
+   ],
+   "answer": "Virtualisation means running several virtual servers, created in software by a hypervisor, on one physical server, so the file server becomes a virtual machine sharing the hardware with other servers. One advantage is lower cost, because fewer physical servers are needed, which also saves power, cooling and space.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.6.A3",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain the following terms: redundancy; M.T.B.F.; V.P.N. and its function.",
+   "points": [
+    {
+     "text": "Redundancy: a backup / duplicate ready to take over if a system or component fails",
+     "marks": 1
+    },
+    {
+     "text": "M.T.B.F.: Mean Time Between Failures, a measure of reliability",
+     "marks": 1
+    },
+    {
+     "text": "V.P.N.: Virtual Private Network, an encrypted connection over a less secure network (the Internet)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "V.P.N. lets remote staff use the office network securely"
+   ],
+   "answer": "Redundancy: having a backup (duplicate) of a system or component ready to take over if it fails, such as a second power supply or server.\nM.T.B.F.: Mean Time Between Failures, the average time a system works between one failure and the next; it measures reliability (higher is better).\nV.P.N.: Virtual Private Network, which creates an encrypted connection (tunnel) over a less secure network such as the Internet, so data sent across it stays private.",
+   "pastPaper": true
+  },
+  {
+   "id": "ni.6.A4",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO7",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term data centre?",
+   "points": [
+    {
+     "text": "A facility that houses servers, storage and network equipment",
+     "marks": 1
+    },
+    {
+     "text": "It provides power, cooling, security and connectivity to keep them running",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cloud providers run large data centres"
+   ],
+   "answer": "A data centre is a building or dedicated room that houses an organisation's servers, storage and network equipment. It provides the power, cooling, physical security and fast network links needed to keep these systems running all the time.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A5",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO7",
+   "type": "short",
+   "marks": 2,
+   "q": "What is a service level agreement (S.L.A.) in relation to a data centre?",
+   "points": [
+    {
+     "text": "A contract between the provider and the customer",
+     "marks": 1
+    },
+    {
+     "text": "States the service promised, e.g. availability / uptime, repair times, penalties",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "An S.L.A. is a contract between the data centre (or cloud) provider and its customer. It sets out the level of service promised, such as 99.99% availability, response times for faults and security, and what happens if the provider fails to meet it.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A6",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO7",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of redundancy in a data centre network.",
+   "points": [
+    {
+     "text": "Example 1, e.g. dual power supplies / U.P.S. and generator",
+     "marks": 1
+    },
+    {
+     "text": "Example 2, e.g. redundant switches and links, R.A.I.D. disks, two I.S.P. connections, failover servers",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Clustered servers",
+    "Spare parts on site"
+   ],
+   "answer": "Servers with dual power supplies connected to two separate power feeds, so one failure does not stop the server. Two switches and two links between each device, so traffic can take the other path if one fails.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A7",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain what is meant by network availability and what 99.99% availability means.",
+   "points": [
+    {
+     "text": "Availability: the proportion of time the network / service is working and usable",
+     "marks": 1
+    },
+    {
+     "text": "99.99%: down for only about 53 minutes a year",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "99.9% is about 8.8 hours a year"
+   ],
+   "answer": "Availability is the proportion of time a network or service is up and can be used when users need it. 99.99% availability (\"four nines\") means the service may be down for only about 53 minutes in a whole year.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A8",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain how network monitoring helps to keep a network available.",
+   "points": [
+    {
+     "text": "Alerts staff to failures or slowdowns quickly so they are fixed fast",
+     "marks": 1
+    },
+    {
+     "text": "Tracks performance trends to prevent problems before they cause outages",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Detects security violations"
+   ],
+   "answer": "Monitoring software (for example using S.N.M.P.) constantly checks devices, links and services and sends an alert as soon as something fails or slows down, so problems are fixed quickly. It also records performance over time, so trends such as a link filling up can be spotted and fixed before they cause an outage.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A9",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the difference between a full backup and an incremental backup.",
+   "points": [
+    {
+     "text": "Full: copies everything each time; slow, large, quick restore",
+     "marks": 1
+    },
+    {
+     "text": "Incremental: only changes since the last backup; fast, small, restore needs full + all incrementals",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Differential: changes since the last full backup"
+   ],
+   "answer": "A full backup copies all the selected data every time, so it is slow and uses a lot of space but restores quickly from one set. An incremental backup copies only what has changed since the last backup of any kind, so it is fast and small, but a restore needs the last full backup plus every incremental since.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A10",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why proper and current network documentation is important for network availability.",
+   "points": [
+    {
+     "text": "Diagrams, addresses and configurations help staff find and fix faults faster",
+     "marks": 1
+    },
+    {
+     "text": "Reports on performance, security, problems and changes show what needs attention",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Needed when staff change / for audits"
+   ],
+   "answer": "Up-to-date documentation, such as network diagrams, I.P. address lists and device configurations, lets staff find and fix faults quickly, which shortens outages. Management reports on performance, security violations, problems and changes show where the network needs attention before it fails.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A11",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by capacity planning and why is it needed?",
+   "points": [
+    {
+     "text": "Working out future needs for bandwidth, storage and processing",
+     "marks": 1
+    },
+    {
+     "text": "Needed because growth or new services would otherwise overload the network",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Avoids buying too much or too little"
+   ],
+   "answer": "Capacity planning means working out how much bandwidth, storage and processing the network will need in the future. It is needed because projected changes, such as more staff, new applications or new services, can overload the network unless upgrades are planned in advance.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A12",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO11",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why compatibility and interoperability are important when upgrading networking hardware or software.",
+   "points": [
+    {
+     "text": "New items must work with existing devices, protocols and services, or parts of the network fail",
+     "marks": 1
+    },
+    {
+     "text": "Avoids failed migrations / allows step-by-step upgrades",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Standards make interoperability possible"
+   ],
+   "answer": "New equipment and software must work with the devices, protocols and services already on the network; if they do not, parts of the network can stop working. Checking compatibility first avoids failed migrations and lets the organisation upgrade in stages instead of replacing everything at once.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A13",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO12",
+   "type": "short",
+   "marks": 2,
+   "q": "What is a V.L.A.N. and give one benefit of using V.L.A.N.s.",
+   "points": [
+    {
+     "text": "A switch divided into separate logical networks",
+     "marks": 1
+    },
+    {
+     "text": "Benefit, e.g. security, less broadcast traffic, grouping users by department not location",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Easier management"
+   ],
+   "answer": "A V.L.A.N. (Virtual Local Area Network) splits one physical switch, or several, into separate logical networks, for example a Sales V.L.A.N. and an Accounts V.L.A.N. One benefit is security: devices in one V.L.A.N. cannot talk to another V.L.A.N. unless a router allows it.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.A14",
+   "module": "ni",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO12",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe one benefit and one challenge of using a V.P.N.",
+   "points": [
+    {
+     "text": "Benefit, e.g. secure remote access / cheap secure link between sites over the Internet",
+     "marks": 1
+    },
+    {
+     "text": "Challenge, e.g. slower (encryption overhead), set-up and client management, depends on the Internet connection",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Site-to-site vs remote-access V.P.N."
+   ],
+   "answer": "Benefit: staff working from home or a branch office can reach the company network securely over the Internet, because the V.P.N. tunnel encrypts the traffic. Challenge: encryption adds overhead, so the connection can be slower, and V.P.N. clients and servers must be set up and kept up to date.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.B1a",
+   "module": "ni",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO11",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four ways the company could make its servers and network more available and reliable.",
+   "scenario": "A growing company runs four physical servers in a small server room. Last month a power supply failed and the file server was down for a whole day. Management wants a more reliable setup.",
+   "group": "ni.6.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Redundant hardware, e.g. dual power supplies / U.P.S.",
+     "marks": 1
+    },
+    {
+     "text": "R.A.I.D. disks",
+     "marks": 1
+    },
+    {
+     "text": "Regular on-site and off-site backups with test restores",
+     "marks": 1
+    },
+    {
+     "text": "Network monitoring with alerts",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Redundant switches and links",
+    "Spare parts",
+    "Clustering / failover"
+   ],
+   "answer": "Add redundancy, such as servers with dual power supplies and a U.P.S. Use R.A.I.D. so one failed disk does not stop a server. Back up regularly on site and off site and test restores. Monitor the network so faults raise an alert straight away.",
+   "pastPaper": false
+  },
+  {
+   "id": "ni.6.B1b",
+   "module": "ni",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO11",
+   "type": "structured",
+   "marks": 4,
+   "q": "The company is thinking about virtualising its four servers onto one host. Describe two benefits and two challenges of doing this.",
+   "scenario": "A growing company runs four physical servers in a small server room. Last month a power supply failed and the file server was down for a whole day. Management wants a more reliable setup.",
+   "group": "ni.6.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Benefit 1, e.g. lower hardware, power, cooling and space costs",
+     "marks": 1
+    },
+    {
+     "text": "Benefit 2, e.g. snapshots, fast recovery, easy to move V.M.s",
+     "marks": 1
+    },
+    {
+     "text": "Challenge 1, e.g. the host is a single point of failure",
+     "marks": 1
+    },
+    {
+     "text": "Challenge 2, e.g. skills, licensing, performance if the host is overloaded",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Benefits: one host costs less to buy, power and cool than four servers, and virtual machines can be backed up as snapshots and restored or moved quickly. Challenges: the host becomes a single point of failure, so it needs redundancy or a second host, and staff need hypervisor skills and the right licences.",
+   "pastPaper": false
+  }
+ ],
+ "papers": [
+  {
+   "id": "past2026",
+   "title": "Past paper · January 2026",
+   "source": "(the January 2026 exam; the 2025 exam asked the same questions) from the back of your question bank booklet",
+   "note": "Question 3(b) also asked about routing protocols, a skills topic that isn’t in the theory bank. Only its N.A.T. part is here, so Question 3 is out of 5. Questions 1 and 2 are worth the full 8 marks each.",
+   "minutes": 120,
+   "A": [
+    "ni.1.A1",
+    "ni.1.A2",
+    "ni.3.A1",
+    "ni.3.A2",
+    "ni.4.A1",
+    "ni.5.A1",
+    "ni.4.A2",
+    "ni.6.A1",
+    "ni.6.A2",
+    "ni.5.A2",
+    "ni.5.A3",
+    "ni.2.A1"
+   ],
+   "B": [
+    [
+     "ni.5.A4",
+     "ni.5.A5"
+    ],
+    [
+     "ni.2.A2",
+     "ni.5.A6",
+     "ni.6.A3"
+    ],
+    [
+     "ni.2.A3",
+     "ni.5.A7",
+     "ni.4.A3"
+    ]
+   ],
+   "bLabels": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "a",
+     "b(i)",
+     "b(ii)–(iv)"
+    ],
+    [
+     "a(i)–(iii)",
+     "a(iv)",
+     "b"
+    ]
+   ],
+   "bAnswer": 2,
+   "max": 40,
+   "aMarks": 2
+  },
+  {
+   "id": "mock2",
+   "title": "Mock paper 2 · new questions",
+   "source": "(questions from your bank that weren’t on the past paper)",
+   "minutes": 120,
+   "A": [
+    "ni.1.A3",
+    "ni.1.A4",
+    "ni.2.A4",
+    "ni.2.A5",
+    "ni.3.A3",
+    "ni.3.A4",
+    "ni.4.A4",
+    "ni.4.A5",
+    "ni.5.A8",
+    "ni.5.A9",
+    "ni.6.A4",
+    "ni.6.A5"
+   ],
+   "B": [
+    [
+     "ni.1.B1a",
+     "ni.1.B1b"
+    ],
+    [
+     "ni.3.B1a",
+     "ni.3.B1b"
+    ],
+    [
+     "ni.6.B1a",
+     "ni.6.B1b"
+    ]
+   ],
+   "bAnswer": 2,
+   "max": 40,
+   "aMarks": 2
+  },
+  {
+   "id": "mock3",
+   "title": "Mock paper 3 · new questions",
+   "source": "(questions from your bank that weren’t on the past paper)",
+   "minutes": 120,
+   "A": [
+    "ni.1.A5",
+    "ni.1.A6",
+    "ni.2.A6",
+    "ni.2.A7",
+    "ni.3.A5",
+    "ni.3.A6",
+    "ni.4.A6",
+    "ni.4.A7",
+    "ni.5.A10",
+    "ni.5.A11",
+    "ni.6.A6",
+    "ni.6.A7"
+   ],
+   "B": [
+    [
+     "ni.2.B1a",
+     "ni.2.B1b"
+    ],
+    [
+     "ni.4.B1a",
+     "ni.4.B1b"
+    ],
+    [
+     "ni.5.B1a",
+     "ni.5.B1b"
+    ]
+   ],
+   "bAnswer": 2,
+   "max": 40,
+   "aMarks": 2
+  }
+ ]
+}

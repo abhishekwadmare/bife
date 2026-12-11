@@ -6,12 +6,17 @@ import { spokenText, textHash } from './lib/audio.mjs'
 
 const errors = []
 const warnings = []
-const ID = { csh: /^csh\.[1-6]\.(A\d+|S\d+|B\d+[a-f])$/, ita: /^ita\.[1-6]\.(A\d+|B\d+[a-f])$/ }
+const ID = { csh: /^csh\.[1-6]\.(A\d+|S\d+|B\d+[a-f])$/, ita: /^ita\.[1-6]\.(A\d+|B\d+[a-f])$/, ni: /^ni\.[1-6]\.(A\d+|B\d+[a-f])$/ }
 // Paper format per module. CSH: the booklet's two mocks, no shared questions. IT Admin: the 2025 and January 2026
-// papers, which repeat most questions (as the real exams do), so sharing is allowed.
-const FORMAT = { csh: { aMarks: 1, total: 30, shared: false }, ita: { aMarks: 2, total: 40, shared: true } }
+// papers, which repeat most questions (as the real exams do), so sharing is allowed. NI: Section A 12 × 2 marks,
+// Section B answer any 2 of 3 (8 marks each, a 4 + b 4); the past paper and two mocks share no questions.
+const FORMAT = {
+  csh: { aCount: 10, aMarks: 1, total: 30, shared: false, b: { count: 2, answer: 2, marks: 10 } },
+  ita: { aCount: 10, aMarks: 2, total: 40, shared: true, b: { count: 2, answer: 2, marks: 10, parts: '4,3,3' } },
+  ni: { aCount: 12, aMarks: 2, total: 40, shared: false, b: { count: 3, answer: 2, marks: 8 } },
+}
 
-for (const mod of ['csh', 'ita']) {
+for (const mod of ['csh', 'ita', 'ni']) {
   const data = JSON.parse(readFileSync(`src/content/${mod}.json`, 'utf8'))
   const seen = new Set()
   for (const q of data.questions) {
@@ -30,7 +35,7 @@ for (const mod of ['csh', 'ita']) {
   for (const l of data.lessons)
     for (const id of [...l.A, ...l.B]) if (!seen.has(id)) errors.push(`${mod} lesson ${l.n}: lists unknown question ${id}`)
 
-  // Practice exams: real format (Section A 10 × 1 mark, Section B 2 × 10 marks), 30 marks, no question in two papers.
+  // Practice exams in each module's real format (FORMAT above).
   const byId = new Map(data.questions.map((q) => [q.id, q]))
   const inPapers = new Set()
   for (const p of data.papers ?? []) {
@@ -41,14 +46,21 @@ for (const mod of ['csh', 'ita']) {
       if (inPapers.has(id) && !FORMAT[mod].shared) errors.push(`${at}: ${id} is in more than one paper`)
       inPapers.add(id)
     }
-    if (p.A.length !== 10 || p.A.some((id) => byId.get(id)?.marks !== FORMAT[mod].aMarks)) errors.push(`${at}: Section A needs 10 questions of ${FORMAT[mod].aMarks} mark(s)`)
+    const F = FORMAT[mod]
+    if (p.A.length !== F.aCount || p.A.some((id) => byId.get(id)?.marks !== F.aMarks)) errors.push(`${at}: Section A needs ${F.aCount} questions of ${F.aMarks} mark(s)`)
     if (p.aMarks !== FORMAT[mod].aMarks) errors.push(`${at}: aMarks should be ${FORMAT[mod].aMarks}`)
     if (p.max !== FORMAT[mod].total) errors.push(`${at}: the paper should total ${FORMAT[mod].total} marks`)
+    const gm = (g) => g.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0)
     const parts = p.B.map((g) => g.map((id) => byId.get(id)?.marks).join(','))
-    if (mod === 'ita' && parts.some((x) => x !== '4,3,3')) errors.push(`${at}: Section B parts should be 4, 3, 3 marks`)
-    if (p.B.length !== 2 || p.B.some((g) => g.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0) !== 10)) errors.push(`${at}: Section B needs 2 ten-mark questions`)
-    const max = ids.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0)
-    if (max !== p.max) errors.push(`${at}: max ${p.max} but questions add up to ${max}`)
+    if (F.b.parts && parts.some((x) => x !== F.b.parts)) errors.push(`${at}: Section B parts should be ${F.b.parts} marks`)
+    if (p.B.length !== F.b.count) errors.push(`${at}: Section B needs ${F.b.count} questions`)
+    if ((p.bAnswer ?? p.B.length) !== F.b.answer) errors.push(`${at}: learners answer ${F.b.answer} Section B questions`)
+    // NI past paper B3 is out of 5 (its LO8 part isn't in the bank): allow a shorter question, never a longer one.
+    if (p.B.some((g) => gm(g) > F.b.marks)) errors.push(`${at}: a Section B question is worth more than ${F.b.marks}`)
+    if (p.bLabels && (p.bLabels.length !== p.B.length || p.bLabels.some((l, i) => l.length !== p.B[i].length))) errors.push(`${at}: bLabels don't match Section B`)
+    const best = p.B.map(gm).sort((a, b) => b - a).slice(0, p.bAnswer ?? p.B.length)
+    const max = p.A.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0) + best.reduce((s, m) => s + m, 0)
+    if (max !== p.max) errors.push(`${at}: max ${p.max} but the questions add up to ${max}`)
   }
 
   const hintFile = `src/content/hints_${mod}.json`

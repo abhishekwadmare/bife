@@ -33,7 +33,7 @@ export const MODULES: Record<ModuleId, ModuleInfo> = {
     level: 'QQI Level 6',
     group: 'NC',
     exam: 'Fri 18 Dec, 09:00–11:00, room E3-10',
-    ready: false,
+    ready: true,
     colors: { dark: '#17456e', accent: '#e07a1f', tint: '#e4ecf4' },
   },
   ita: {
@@ -74,6 +74,14 @@ const loaders: Partial<Record<ModuleId, () => Promise<ModuleData>>> = {
       import('../content/csh.json'),
       import('../content/hints_csh.json'),
       import('../content/audio_csh.json'),
+    ])
+    return { content: c.default as unknown as ModuleContent, hints: h.default as unknown as HintFile, audio: a.default as unknown as AudioFile }
+  },
+  ni: async () => {
+    const [c, h, a] = await Promise.all([
+      import('../content/ni.json'),
+      import('../content/hints_ni.json'),
+      import('../content/audio_ni.json'),
     ])
     return { content: c.default as unknown as ModuleContent, hints: h.default as unknown as HintFile, audio: a.default as unknown as AudioFile }
   },

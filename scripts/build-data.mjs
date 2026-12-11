@@ -2,12 +2,13 @@
 // Run: npm run data
 // In CI the bank folders are not there: the script then only confirms the committed JSON exists.
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
-import { buildPapers, buildItaPapers } from './lib/papers.mjs'
+import { buildPapers, buildItaPapers, buildNiPapers } from './lib/papers.mjs'
 import { join } from 'node:path'
 import { overlap } from './lib/text.mjs'
 
 const CSH_DIR = process.env.CSH_DIR ?? 'D:/Projects/csh'
 const ITA_DIR = process.env.ITA_DIR ?? 'D:/Projects/it admin'
+const NI_DIR = process.env.NI_DIR ?? 'D:/Projects/Net infra'
 const OUT = 'src/content'
 
 function buildCsh() {
@@ -146,12 +147,13 @@ function tint(hex, keep = 0.12) {
   return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('')
 }
 
-// IT Administration (6N0735): bank/data_aligned.json. IDs are frozen in the bank; teacher_note is dropped.
-function buildIta() {
-  const bankFile = join(ITA_DIR, 'bank/data_aligned.json')
+// IT Administration (6N0735) and Network Infrastructure (6N0733): bank/data_aligned.json, the same shape in both.
+// IDs are frozen in the bank; teacher_note is dropped.
+function buildBank({ mod, dir, code, title, exam, buildPapers }) {
+  const bankFile = join(dir, 'bank/data_aligned.json')
   if (!existsSync(bankFile)) {
-    if (!existsSync(join(OUT, 'ita.json'))) throw new Error(`IT Admin bank not found at ${bankFile} and no src/content/ita.json`)
-    console.log('ita: bank folder not here (CI?); keeping the committed src/content/ita.json')
+    if (!existsSync(join(OUT, `${mod}.json`))) throw new Error(`${title} bank not found at ${bankFile} and no src/content/${mod}.json`)
+    console.log(`${mod}: bank folder not here (CI?); keeping the committed src/content/${mod}.json`)
     return
   }
   const bank = JSON.parse(readFileSync(bankFile, 'utf8'))
@@ -160,8 +162,8 @@ function buildIta() {
   const lessons = bank.map((s) => {
     const n = s.section
     const A = s.A.map((q) => ({
-      id: `ita.${q.id}`,
-      module: 'ita',
+      id: `${mod}.${q.id}`,
+      module: mod,
       lesson: n,
       part: 'A',
       lo: q.lo,
@@ -176,8 +178,8 @@ function buildIta() {
     // Skip the past-paper rebuilds (parts_from): their parts are Part A questions already, and they are the past papers.
     const B = s.B.filter((b) => !b.parts_from && b.parts.every((p) => p.points)).flatMap((b) =>
       b.parts.map((p) => ({
-        id: `ita.${b.id}${p.label}`,
-        module: 'ita',
+        id: `${mod}.${b.id}${p.label}`,
+        module: mod,
         lesson: n,
         part: 'B',
         lo: b.lo,
@@ -185,7 +187,7 @@ function buildIta() {
         marks: p.marks,
         q: p.q,
         scenario: b.scenario,
-        group: `ita.${b.id}`,
+        group: `${mod}.${b.id}`,
         partLabel: p.label,
         points: pts(p.points),
         accept: p.accept ?? [],
@@ -206,22 +208,28 @@ function buildIta() {
     }
   })
   const out = {
-    module: 'ita',
-    code: '6N0735',
-    title: 'IT Administration',
+    module: mod,
+    code,
+    title,
     level: 'Level 6',
     group: 'NC',
-    exam: { date: '2026-12-22', time: '09:00–11:00', room: 'E3-10' },
-    source: 'D:/Projects/it admin/bank/data_aligned.json',
+    exam,
+    source: bankFile.replace(/\\/g, '/'),
     lessons,
     questions,
-    papers: buildItaPapers(questions),
+    papers: buildPapers(questions),
   }
-  writeFileSync(join(OUT, 'ita.json'), JSON.stringify(out, null, 1) + '\n')
+  writeFileSync(join(OUT, `${mod}.json`), JSON.stringify(out, null, 1) + '\n')
   const past = questions.filter((q) => q.pastPaper)
-  console.log(`ita: ${lessons.length} lessons, ${questions.length} questions (${past.length} ★ past paper)`)
+  console.log(`${mod}: ${lessons.length} lessons, ${questions.length} questions (${past.length} ★ past paper)`)
   for (const p of out.papers) console.log(`${p.title}: A ${p.A.join(' ')} | B ${p.B.map((g) => g.join('+')).join(' ')} | ${p.max} marks`)
 }
 
+const buildIta = () =>
+  buildBank({ mod: 'ita', dir: ITA_DIR, code: '6N0735', title: 'IT Administration', exam: { date: '2026-12-22', time: '09:00–11:00', room: 'E3-10' }, buildPapers: buildItaPapers })
+const buildNi = () =>
+  buildBank({ mod: 'ni', dir: NI_DIR, code: '6N0733', title: 'Network Infrastructure', exam: { date: '2026-12-18', time: '09:00–11:00', room: 'E3-10' }, buildPapers: buildNiPapers })
+
 buildCsh()
 buildIta()
+buildNi()

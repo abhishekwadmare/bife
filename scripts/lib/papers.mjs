@@ -74,3 +74,47 @@ export function buildItaPapers(questions) {
     return { id: p.id, title: p.title, source: p.source, minutes: 120, A, B, max, aMarks: 2 }
   })
 }
+
+// Network Infrastructure (6N0733): Section A 12 × 2 marks; Section B 3 questions of 8 marks (a 4, b 4), answer any 2;
+// 2 hours, 40 marks. Past paper: the January 2026 paper as rebuilt at the back of the bank booklet (2025 asked the same
+// questions). Its B3(b) asks about N.A.T. and routing protocols; routing protocols are a skills topic (LO8, not in the
+// theory bank), so only the N.A.T. part is here and B3 is out of 5. The two mocks use bank questions that are not on
+// the past paper, two per lesson in Section A, so each lesson is covered.
+const NI_PAST = {
+  id: 'past2026',
+  title: 'Past paper · January 2026',
+  source: '(the January 2026 exam; the 2025 exam asked the same questions) from the back of your question bank booklet',
+  note: 'Question 3(b) also asked about routing protocols, a skills topic that isn’t in the theory bank. Only its N.A.T. part is here, so Question 3 is out of 5. Questions 1 and 2 are worth the full 8 marks each.',
+  A: ['1.A1', '1.A2', '3.A1', '3.A2', '4.A1', '5.A1', '4.A2', '6.A1', '6.A2', '5.A2', '5.A3', '2.A1'],
+  B: [['5.A4', '5.A5'], ['2.A2', '5.A6', '6.A3'], ['2.A3', '5.A7', '4.A3']],
+  bLabels: [['a', 'b'], ['a', 'b(i)', 'b(ii)–(iv)'], ['a(i)–(iii)', 'a(iv)', 'b']],
+}
+
+/** @param {{ id: string, marks: number, lesson: number, part: string, pastPaper: boolean, group?: string, partLabel?: string }[]} questions */
+export function buildNiPapers(questions) {
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  const need = (title, n) => {
+    const id = `ni.${n}`
+    if (!byId.has(id)) throw new Error(`${title}: question ${id} is not in the bank`)
+    return id
+  }
+  const marks = (ids) => ids.reduce((s, id) => s + byId.get(id).marks, 0)
+  const paper = (p, A, B, bLabels) => {
+    const groups = B.map(marks).sort((a, b) => b - a)
+    return { id: p.id, title: p.title, source: p.source, ...(p.note && { note: p.note }), minutes: 120, A, B, bLabels, bAnswer: 2, max: marks(A) + groups[0] + groups[1], aMarks: 2 }
+  }
+  const past = paper(NI_PAST, NI_PAST.A.map((n) => need(NI_PAST.title, n)), NI_PAST.B.map((g) => g.map((n) => need(NI_PAST.title, n))), NI_PAST.bLabels)
+
+  // Mocks: Section A takes the next two new 2-mark questions of each lesson; Section B the lessons' structured questions.
+  const fresh = (lesson) => questions.filter((q) => q.lesson === lesson && q.part === 'A' && !q.pastPaper && q.marks === 2).map((q) => q.id)
+  const groupOf = (lesson) => [...new Set(questions.filter((q) => q.lesson === lesson && q.part === 'B').map((q) => q.group))]
+  const parts = (g) => questions.filter((q) => q.group === g).map((q) => q.id)
+  const mock = (n, from, bLessons) =>
+    paper(
+      { id: `mock${n}`, title: `Mock paper ${n} · new questions`, source: '(questions from your bank that weren’t on the past paper)' },
+      [1, 2, 3, 4, 5, 6].flatMap((l) => fresh(l).slice(from, from + 2)),
+      bLessons.map((l) => parts(groupOf(l)[0])),
+      undefined,
+    )
+  return [past, mock(2, 0, [1, 3, 6]), mock(3, 2, [2, 4, 5])]
+}

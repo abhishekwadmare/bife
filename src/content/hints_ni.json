@@ -1,0 +1,674 @@
+{
+ "module": "ni",
+ "approved": false,
+ "approvedBy": null,
+ "approvedOn": null,
+ "hints": {
+  "ni.1.A1": {
+   "nudge": "Picture the comms cabinet: which boxes have blinking lights and cables plugged in?",
+   "keywords": [
+    "joins networks",
+    "joins L.A.N. devices"
+   ]
+  },
+  "ni.1.A2": {
+   "nudge": "One is what you could see if you followed the wires; the other is what the traffic actually does.",
+   "keywords": [
+    "actual layout",
+    "how data flows"
+   ]
+  },
+  "ni.1.A3": {
+   "nudge": "Think of everything a business needs so its kit can talk to each other.",
+   "keywords": [
+    "lets devices communicate",
+    "hardware, software, services"
+   ]
+  },
+  "ni.1.A4": {
+   "nudge": "One is a program you install; the other is something the network does for users.",
+   "keywords": [
+    "e.g. firewall software",
+    "e.g. D.H.C.P. or D.N.S."
+   ]
+  },
+  "ni.1.A5": {
+   "nudge": "One office on its own, compared with many offices and the world beyond.",
+   "keywords": [
+    "one L.A.N.",
+    "joined by routers"
+   ]
+  },
+  "ni.1.A6": {
+   "nudge": "Who is allowed in: only the company's own people, or some others too?",
+   "keywords": [
+    "staff only",
+    "trusted outsiders"
+   ]
+  },
+  "ni.1.A7": {
+   "nudge": "Think of what used to need its own wiring, now running on the office's computer network.",
+   "keywords": [
+    "voice, video, data together",
+    "e.g. VoIP calls"
+   ]
+  },
+  "ni.1.A8": {
+   "nudge": "What goes wrong in an online meeting when the network is busy? And what if everything relies on one network?",
+   "keywords": [
+    "delay, jitter, QoS",
+    "one failure hits all"
+   ]
+  },
+  "ni.1.A9": {
+   "nudge": "Picture the wiring: where does each wire end up?",
+   "keywords": [
+    "central switch",
+    "one fault, one device"
+   ]
+  },
+  "ni.1.A10": {
+   "nudge": "Picture a web of links. What does it cost to build?",
+   "keywords": [
+    "many paths",
+    "expensive, complex"
+   ]
+  },
+  "ni.1.A11": {
+   "nudge": "Count the ends: two ends only, or one end fanning out to many.",
+   "keywords": [
+    "direct link, two devices",
+    "one to many"
+   ]
+  },
+  "ni.1.A12": {
+   "nudge": "Think about who moves around and what must never drop out.",
+   "keywords": [
+    "laptops, guests",
+    "servers, desktops"
+   ]
+  },
+  "ni.1.A13": {
+   "nudge": "Think about the business itself, and the people who will use it every day.",
+   "keywords": [
+    "budget, size, growth",
+    "users and their apps"
+   ]
+  },
+  "ni.1.B1a": {
+   "nudge": "Draw both on paper: one has a centre, the other goes round. Which would you trust for 20 staff?",
+   "keywords": [
+    "central switch",
+    "closed loop",
+    "pick star",
+    "one fault, one P.C."
+   ]
+  },
+  "ni.1.B1b": {
+   "nudge": "Think: the firm, its staff, what is out there today, and what you must buy.",
+   "keywords": [
+    "firm: budget, growth",
+    "users: apps, speed",
+    "topologies, protocols",
+    "hardware, software, services"
+   ]
+  },
+  "ni.2.A1": {
+   "nudge": "Think of a ready-made lead between two boxes sitting close together.",
+   "keywords": [
+    "Direct Attach Copper",
+    "short rack links"
+   ]
+  },
+  "ni.2.A2": {
+   "nudge": "One carries electricity, the other doesn't. Take each heading in turn.",
+   "keywords": [
+    "100 Mbps vs Gbps",
+    "tapping: easy vs hard",
+    "EMI vs immune",
+    "100 m vs km"
+   ]
+  },
+  "ni.2.A3": {
+   "nudge": "One lives in the comms cabinet; two are about Wi-Fi.",
+   "keywords": [
+    "ends the cable runs",
+    "Wi-Fi standards",
+    "network name"
+   ]
+  },
+  "ni.2.A4": {
+   "nudge": "What does the business need, how far does it go, and what can it afford?",
+   "keywords": [
+    "speed needed",
+    "distance, cost"
+   ]
+  },
+  "ni.2.A5": {
+   "nudge": "Think about what the twists protect against, and the length rule for an Ethernet run.",
+   "keywords": [
+    "cancels interference",
+    "100 metres"
+   ]
+  },
+  "ni.2.A6": {
+   "nudge": "The letters tell you: one has something wrapped around the pairs.",
+   "keywords": [
+    "no shield, cheaper",
+    "foil shield"
+   ]
+  },
+  "ni.2.A7": {
+   "nudge": "Compare how fast each goes, and what is inside the newer one.",
+   "keywords": [
+    "1 vs 10 Gbps",
+    "tighter twists, spline"
+   ]
+  },
+  "ni.2.A8": {
+   "nudge": "Think about how wide the glass is in the middle, and how far each can reach.",
+   "keywords": [
+    "thin core, laser, km",
+    "wide core, shorter"
+   ]
+  },
+  "ni.2.A9": {
+   "nudge": "One just holds the wire ends; the other makes decisions about traffic.",
+   "keywords": [
+    "passive, organises",
+    "active, reads MACs"
+   ]
+  },
+  "ni.2.A10": {
+   "nudge": "Think of Wi-Fi 5 and Wi-Fi 6.",
+   "keywords": [
+    "802.11ac: 5 GHz",
+    "802.11ax: many devices"
+   ]
+  },
+  "ni.2.B1a": {
+   "nudge": "How far is each desk from the comms room, and how far away is the warehouse?",
+   "keywords": [
+    "Cat 6 U.T.P.",
+    "cheap, under 100 m",
+    "fibre optic",
+    "beyond 100 m"
+   ]
+  },
+  "ni.2.B1b": {
+   "nudge": "Think about the radio: its frequencies, how far it reaches, what disturbs it, and who can get on.",
+   "keywords": [
+    "2.4 / 5 GHz",
+    "access point placement",
+    "interference",
+    "WPA3, guest network"
+   ]
+  },
+  "ni.3.A1": {
+   "nudge": "Think about how traffic leaves the office.",
+   "keywords": [
+    "forwards packets by I.P.",
+    "default gateway"
+   ]
+  },
+  "ni.3.A2": {
+   "nudge": "Think about how far each reaches, and who owns the links.",
+   "keywords": [
+    "building vs country",
+    "owned vs leased"
+   ]
+  },
+  "ni.3.A3": {
+   "nudge": "Think from the edge where users plug in, to the middle, to the fast centre.",
+   "keywords": [
+    "end devices plug in",
+    "middle joins, core fast"
+   ]
+  },
+  "ni.3.A4": {
+   "nudge": "Think about growth, money and what happens if something breaks.",
+   "keywords": [
+    "room to grow",
+    "cost, reliability"
+   ]
+  },
+  "ni.3.A5": {
+   "nudge": "Think about how it knows where each frame should go next.",
+   "keywords": [
+    "joins L.A.N. devices",
+    "MAC address table"
+   ]
+  },
+  "ni.3.A6": {
+   "nudge": "Compare a kitchen-table business with a big company spread across the country.",
+   "keywords": [
+    "few users, one box",
+    "many sites, I.T. staff"
+   ]
+  },
+  "ni.3.A7": {
+   "nudge": "Using what everybody uses, or paying for your own?",
+   "keywords": [
+    "Internet plus V.P.N.",
+    "leased lines, MPLS"
+   ]
+  },
+  "ni.3.A8": {
+   "nudge": "Think of what Irish providers offer a small business to get online.",
+   "keywords": [
+    "fibre broadband",
+    "D.S.L., 4G/5G"
+   ]
+  },
+  "ni.3.A9": {
+   "nudge": "One joins exactly two ends; the other is bought from a telecoms firm to join a firm's offices.",
+   "keywords": [
+    "Point-to-Point Protocol",
+    "label switching"
+   ]
+  },
+  "ni.3.A10": {
+   "nudge": "Think of an old landline call compared with an email.",
+   "keywords": [
+    "path reserved",
+    "packets share links"
+   ]
+  },
+  "ni.3.A11": {
+   "nudge": "Think: is it there at all, and where on the route does it stop?",
+   "keywords": [
+    "is it reachable?",
+    "each hop listed"
+   ]
+  },
+  "ni.3.A12": {
+   "nudge": "One is about the P.C.'s own set-up; the other asks about a name.",
+   "keywords": [
+    "full I.P. settings",
+    "checks D.N.S."
+   ]
+  },
+  "ni.3.B1a": {
+   "nudge": "Think of the boxes at each end, what joins them, and keeping it safe.",
+   "keywords": [
+    "router at each office",
+    "I.S.P. connection",
+    "firewall",
+    "V.P.N. or MPLS"
+   ]
+  },
+  "ni.3.B1b": {
+   "nudge": "Work from the P.C. outwards: its own set-up, the route, then the name.",
+   "keywords": [
+    "ipconfig /all",
+    "ping",
+    "tracert",
+    "nslookup"
+   ]
+  },
+  "ni.4.A1": {
+   "nudge": "One version is far longer than the other.",
+   "keywords": [
+    "32",
+    "128"
+   ]
+  },
+  "ni.4.A2": {
+   "nudge": "Think of what /26 means after 192.168.1.0.",
+   "keywords": [
+    "Classless Inter-Domain Routing",
+    "any mask length"
+   ]
+  },
+  "ni.4.A3": {
+   "nudge": "Think about translating addresses as traffic leaves the office.",
+   "keywords": [
+    "N.A.T."
+   ]
+  },
+  "ni.4.A4": {
+   "nudge": "Think of the label on the back of a laptop: a long code, and a maker.",
+   "keywords": [
+    "48 bits: maker, device",
+    "frames within L.A.N."
+   ]
+  },
+  "ni.4.A5": {
+   "nudge": "Think of a postal address: who you are, and where you are.",
+   "keywords": [
+    "identifies the host",
+    "shows its network"
+   ]
+  },
+  "ni.4.A6": {
+   "nudge": "With /24 the first three octets stay the same. What are the lowest and highest addresses?",
+   "keywords": [
+    "…0 and …255",
+    "last octet"
+   ]
+  },
+  "ni.4.A7": {
+   "nudge": "One kind only works within the office; the other is seen worldwide.",
+   "keywords": [
+    "inside vs routable",
+    "192.168…"
+   ]
+  },
+  "ni.4.A8": {
+   "nudge": "Think of the old A, B and C rule compared with the /26 style.",
+   "keywords": [
+    "fixed /8 /16 /24",
+    "any length"
+   ]
+  },
+  "ni.4.A9": {
+   "nudge": "One splits the I.P. in two; the other is the way out.",
+   "keywords": [
+    "network vs host part",
+    "router's address"
+   ]
+  },
+  "ni.4.A10": {
+   "nudge": "Think about one part of a building needing 100 hosts and another needing 2.",
+   "keywords": [
+    "different-sized subnets",
+    "less waste"
+   ]
+  },
+  "ni.4.A11": {
+   "nudge": "One can travel worldwide; one stays on its own cable.",
+   "keywords": [
+    "routable, 2000::/3",
+    "FE80, local only"
+   ]
+  },
+  "ni.4.A12": {
+   "nudge": "Think about how many addresses there are, and how hosts set themselves up.",
+   "keywords": [
+    "128-bit space",
+    "S.L.A.A.C., no broadcasts"
+   ]
+  },
+  "ni.4.A13": {
+   "nudge": "Think about running both side by side, or wrapping one in the other.",
+   "keywords": [
+    "dual stack",
+    "tunnelling"
+   ]
+  },
+  "ni.4.B1a": {
+   "nudge": "You borrow two bits. Write out the last octet: 128 64 32 16 8 4 2 1.",
+   "keywords": [
+    "255.255.255.192",
+    "/26",
+    "62 hosts",
+    "…20.64"
+   ]
+  },
+  "ni.4.B1b": {
+   "nudge": "Four odd ones: to everyone, to yourself, when nobody hands one out, and held back.",
+   "keywords": [
+    "last address, all hosts",
+    "127.0.0.1",
+    "169.254, no D.H.C.P.",
+    "special uses"
+   ]
+  },
+  "ni.5.A1": {
+   "nudge": "It's the seven-layer one; think of the worldwide body behind it.",
+   "keywords": [
+    "Open Systems Interconnection",
+    "I.S.O."
+   ]
+  },
+  "ni.5.A2": {
+   "nudge": "Layer 2 works with MAC addresses. What do you call its data unit?",
+   "keywords": [
+    "frame",
+    "switch"
+   ]
+  },
+  "ni.5.A3": {
+   "nudge": "Think of putting a letter into envelope after envelope on its way to the cable.",
+   "keywords": [
+    "header added per layer",
+    "reaches right destination"
+   ]
+  },
+  "ni.5.A4": {
+   "nudge": "Use a memory trick, top to bottom. Then compare with the four-layer one.",
+   "keywords": [
+    "all seven named",
+    "in order",
+    "both layered",
+    "both encapsulate"
+   ]
+  },
+  "ni.5.A5": {
+   "nudge": "Think of the 802 family, then about cables, addressing and speeds.",
+   "keywords": [
+    "802.3",
+    "wired, Layers 1–2",
+    "frames with MACs",
+    "twisted pair or fibre"
+   ]
+  },
+  "ni.5.A6": {
+   "nudge": "Think of a web server: what does a browser connect to?",
+   "keywords": [
+    "e.g. 80 for H.T.T.P."
+   ]
+  },
+  "ni.5.A7": {
+   "nudge": "Think of typing a website's name instead of its numbers.",
+   "keywords": [
+    "names to I.P. addresses"
+   ]
+  },
+  "ni.5.A8": {
+   "nudge": "Think of who sets the Wi-Fi rules, and who sets the rules of the Net.",
+   "keywords": [
+    "I.E.E.E., I.E.T.F.",
+    "writes 802 standards"
+   ]
+  },
+  "ni.5.A9": {
+   "nudge": "Think of a printer from one company working with a laptop from another.",
+   "keywords": [
+    "agreed rules",
+    "makers work together"
+   ]
+  },
+  "ni.5.A10": {
+   "nudge": "Think about learning in steps, and fixing faults step by step.",
+   "keywords": [
+    "smaller, simpler parts",
+    "troubleshoot by layer"
+   ]
+  },
+  "ni.5.A11": {
+   "nudge": "Think about how traffic finds the correct app, and what happens when a piece goes missing.",
+   "keywords": [
+    "segments, ports",
+    "T.C.P. reliable, U.D.P. fast"
+   ]
+  },
+  "ni.5.A12": {
+   "nudge": "Think about I.P. and the devices that pick the way from one office to another.",
+   "keywords": [
+    "I.P. addressing",
+    "best path, routers"
+   ]
+  },
+  "ni.5.A13": {
+   "nudge": "Layer 4 and Layer 3 each have their own name for a unit of data.",
+   "keywords": [
+    "segment",
+    "packet"
+   ]
+  },
+  "ni.5.A14": {
+   "nudge": "Count the steps in each, and ask which one the Net really runs on.",
+   "keywords": [
+    "7 vs 4",
+    "reference vs practical"
+   ]
+  },
+  "ni.5.A15": {
+   "nudge": "Think about a file download compared with a live video call.",
+   "keywords": [
+    "reliable, resends",
+    "fast, no checks"
+   ]
+  },
+  "ni.5.A16": {
+   "nudge": "Think about which address each box reads: MAC or I.P.",
+   "keywords": [
+    "router: Layer 3",
+    "switch: Layer 2"
+   ]
+  },
+  "ni.5.A17": {
+   "nudge": "Think about what any two computers need to share something.",
+   "keywords": [
+    "data between devices",
+    "sender, receiver, medium, rules"
+   ]
+  },
+  "ni.5.B1a": {
+   "nudge": "Go from the top down: web, delivery, addressing, the cable or radio.",
+   "keywords": [
+    "Application: H.T.T.P.",
+    "Transport: T.C.P.",
+    "Internet: I.P.",
+    "Network Access: Ethernet"
+   ]
+  },
+  "ni.5.B1b": {
+   "nudge": "Each layer down has its own name for the data. What is added at the bottom?",
+   "keywords": [
+    "segment",
+    "packet",
+    "frame",
+    "MACs and F.C.S."
+   ]
+  },
+  "ni.6.A1": {
+   "nudge": "Think about keeping one copy in the building and one somewhere else.",
+   "keywords": [
+    "on site: N.A.S.",
+    "off site: cloud"
+   ]
+  },
+  "ni.6.A2": {
+   "nudge": "Think about one box doing the work of many.",
+   "keywords": [
+    "many on one machine",
+    "saves hardware, power"
+   ]
+  },
+  "ni.6.A3": {
+   "nudge": "A spare in case something breaks, a figure for how long kit lasts, and a safe tunnel to the office.",
+   "keywords": [
+    "spare takes over",
+    "Mean Time Between Failures",
+    "encrypted connection"
+   ]
+  },
+  "ni.6.A4": {
+   "nudge": "Think of a building full of racks, and what keeps them going.",
+   "keywords": [
+    "servers, storage, network",
+    "power, cooling, security"
+   ]
+  },
+  "ni.6.A5": {
+   "nudge": "Think about what the client is guaranteed in writing.",
+   "keywords": [
+    "contract",
+    "uptime, repair times"
+   ]
+  },
+  "ni.6.A6": {
+   "nudge": "Think about what keeps going if the electricity or a cable fails.",
+   "keywords": [
+    "dual power, U.P.S.",
+    "spare links, R.A.I.D."
+   ]
+  },
+  "ni.6.A7": {
+   "nudge": "Work out 0.01% of 365 days.",
+   "keywords": [
+    "time it is working",
+    "≈53 minutes yearly"
+   ]
+  },
+  "ni.6.A8": {
+   "nudge": "Think about finding out about a fault ahead of the users ringing you.",
+   "keywords": [
+    "alerts, quick fixes",
+    "trends, prevention"
+   ]
+  },
+  "ni.6.A9": {
+   "nudge": "All of it again, or only what has changed?",
+   "keywords": [
+    "all, quick restore",
+    "changes only, fast"
+   ]
+  },
+  "ni.6.A10": {
+   "nudge": "Think about a new technician fixing a fault at 2 a.m.",
+   "keywords": [
+    "diagrams, settings",
+    "reports show issues"
+   ]
+  },
+  "ni.6.A11": {
+   "nudge": "Think about next year's staff, apps and data.",
+   "keywords": [
+    "future needs",
+    "avoid overload"
+   ]
+  },
+  "ni.6.A12": {
+   "nudge": "Think about a new box that won't talk to the old ones.",
+   "keywords": [
+    "works with existing kit",
+    "smooth upgrades"
+   ]
+  },
+  "ni.6.A13": {
+   "nudge": "Think of splitting the office into groups, such as sales and accounts, without new kit.",
+   "keywords": [
+    "logical networks, one switch",
+    "security, less broadcast"
+   ]
+  },
+  "ni.6.A14": {
+   "nudge": "Think of working from home: what's good about it, and what's harder?",
+   "keywords": [
+    "secure remote access",
+    "slower, set-up"
+   ]
+  },
+  "ni.6.B1a": {
+   "nudge": "Think: spare kit, storage, copies, and someone watching.",
+   "keywords": [
+    "dual power, U.P.S.",
+    "R.A.I.D.",
+    "tested backups",
+    "monitoring alerts"
+   ]
+  },
+  "ni.6.B1b": {
+   "nudge": "Fewer boxes is good, but what if that one box fails?",
+   "keywords": [
+    "lower costs",
+    "snapshots, recovery",
+    "single point of failure",
+    "skills, licences"
+   ]
+  }
+ }
+}

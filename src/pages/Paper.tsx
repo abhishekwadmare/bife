@@ -11,14 +11,35 @@ import { highlight, spotted } from '../lib/marking'
 import type { ModuleId, Paper, Question } from '../content/types'
 import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme, cx } from '../components/ui'
 
-type Item = { q: Question; no: string; section: 'A' | 'B' }
+/** `group`: the Section B question a part belongs to (0, 1, 2), so "answer any 2 of 3" can count the best ones. */
+type Item = { q: Question; no: string; section: 'A' | 'B'; group?: number; first?: boolean }
 
 /** The paper's questions in exam order, numbered as on the real paper (A1–A10, B1(a) …). */
 function itemsOf(p: Paper, byId: Map<string, Question>): Item[] {
+  // As printed on the paper: B1(a), B2(b)(i), B3(a)(i)–(iii).
+  const label = (i: number, j: number, id: string) => p.bLabels?.[i]?.[j] ?? byId.get(id)!.partLabel ?? 'abcdef'[j]
   return [
     ...p.A.map((id, i) => ({ q: byId.get(id)!, no: `${i + 1}`, section: 'A' as const })),
-    ...p.B.flatMap((g, i) => g.map((id, j) => ({ q: byId.get(id)!, no: `${i + 1}(${byId.get(id)!.partLabel ?? 'abcdef'[j]})`, section: 'B' as const }))),
+    ...p.B.flatMap((g, i) => g.map((id, j) => ({ q: byId.get(id)!, no: `${i + 1}${label(i, j, id).replace(/^([a-f])/, '($1)')}`, section: 'B' as const, group: i, first: j === 0 }))),
   ]
+}
+
+const bAnswer = (p: Paper) => p.bAnswer ?? p.B.length
+const groupMarks = (items: Item[], g: number) => items.filter((it) => it.group === g).reduce((t, it) => t + it.q.marks, 0)
+/** Marks for one Section B question (the most any of them is worth). */
+const bEach = (items: Item[], p: Paper) => Math.max(...p.B.map((_, g) => groupMarks(items, g)))
+
+/**
+ * The Section B questions that count: all of them, or with "answer any 2 of 3" the best two by score (on a tie, the one
+ * the learner wrote more in). As in the real exam, answering all three can't lose marks.
+ */
+function countedGroups(p: Paper, items: Item[], scoreOf: (it: Item) => number, text: Record<string, string>): Set<number> {
+  const g = p.B.map((_, i) => {
+    const parts = items.filter((it) => it.group === i)
+    return { i, score: parts.reduce((t, it) => t + scoreOf(it), 0), written: parts.filter((it) => text[it.q.id]?.trim()).length }
+  })
+  g.sort((a, b) => b.score - a.score || b.written - a.written || a.i - b.i)
+  return new Set(g.slice(0, bAnswer(p)).map((x) => x.i))
 }
 
 const timeLeft = (row: PaperRow, minutes: number, now: number) => Math.max(0, Math.round((Date.parse(row.started_at) + minutes * 60_000 - now) / 1000))
@@ -145,12 +166,20 @@ function Sitting({
               This is {paper.title} {paper.source}, with a timer and marking on screen.
             </p>
           )}
+          {paper.note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm ring-1 ring-amber-200">{paper.note}</p>}
           <ul className="mt-2 space-y-1">
             <li>
               <strong>Section A:</strong> {paper.A.length} short questions, {marksEach(paper.aMarks ?? 1)}.
             </li>
             <li>
-              <strong>Section B:</strong> {paper.B.length} longer questions, 10 marks each (parts a, b and c).
+              <strong>Section B:</strong> {paper.B.length} longer questions, {bEach(items, paper)} marks each
+              {bAnswer(paper) < paper.B.length ? (
+                <>
+                  . <strong>Answer any {bAnswer(paper)}</strong>: if you answer all {paper.B.length}, your best {bAnswer(paper)} count.
+                </>
+              ) : (
+                <> (parts {partsText(paper)}).</>
+              )}
             </li>
             <li>
               <strong>{paper.minutes} minutes.</strong> The timer keeps running if you close the page, so start when you have time.
@@ -205,13 +234,39 @@ function BandChip({ name }: { name: string }) {
 }
 
 const marksEach = (m: number) => (m === 1 ? '1 mark each' : `${m} marks each`)
+const partsText = (p: Paper) => {
+  const n = p.B[0]?.length ?? 0
+  const xs = 'abcdef'.slice(0, n).split('')
+  return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs.join('')
+}
 
-function SectionHeading({ s, paper }: { s: 'A' | 'B'; paper: Paper }) {
+function SectionHeading({ s, paper, items }: { s: 'A' | 'B'; paper: Paper; items: Item[] }) {
+  const which =
+    bAnswer(paper) < paper.B.length ? `Answer any ${bAnswer(paper)} of ${paper.B.length}` : paper.B.length === 2 ? 'Answer both questions' : 'Answer all questions'
   return (
     <h2 className="mt-2 border-b-2 border-mod pb-1 text-xl font-extrabold">
-      {s === 'A' ? `Section A · Answer all questions · ${marksEach(paper.aMarks ?? 1)}` : `Section B · Answer both questions · 10 marks each`}
+      {s === 'A' ? `Section A · Answer all questions · ${marksEach(paper.aMarks ?? 1)}` : `Section B · ${which} · ${marksEach(bEach(items, paper))}`}
       <span className="sr-only"> ({s === 'A' ? paper.A.length : paper.B.length} questions)</span>
     </h2>
+  )
+}
+
+/** "Question 2 · 8 marks" above each Section B question; while marking, its score and whether it counts. */
+function GroupHeading({ paper, items, g, score, counted }: { paper: Paper; items: Item[]; g: number; score?: number; counted?: boolean }) {
+  const marks = groupMarks(items, g)
+  const choose = bAnswer(paper) < paper.B.length
+  return (
+    <h3 className="flex flex-wrap items-baseline justify-between gap-2 pt-2 text-lg font-bold">
+      <span>
+        Question {g + 1} <span className="font-mono text-sm font-normal text-ink-soft">· {marks} marks</span>
+      </span>
+      {score !== undefined && (
+        <span className="font-mono text-sm">
+          {score}/{marks}
+          {choose && <span className={cx('ml-2 rounded px-1.5 py-0.5 font-sans text-xs font-bold', counted ? 'bg-emerald-100 text-emerald-900' : 'bg-line/10 text-ink-soft')}>{counted ? 'counts' : 'not counted'}</span>}
+        </span>
+      )}
+    </h3>
   )
 }
 
@@ -232,7 +287,10 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
   const latest = useRef(text)
   latest.current = text
 
-  const answered = items.filter((it) => text[it.q.id]?.trim()).length
+  // With "answer any 2 of 3", the parts of the Section B questions the learner is not doing don't count as blank.
+  const chosen = countedGroups(paper, items, (it) => text[it.q.id]?.trim().length ?? 0, text)
+  const needed = items.filter((it) => it.section === 'A' || chosen.has(it.group!))
+  const answered = needed.filter((it) => text[it.q.id]?.trim()).length
   const finish = async (why: 'button' | 'time') => {
     const r: PaperRow = { ...row, answers: { ...row.answers, text: latest.current, finishedAt: new Date().toISOString() } }
     try {
@@ -281,7 +339,7 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
             ⏱ {clock(left)}
           </span>
           <span className="text-sm text-white/85" aria-live="polite">
-            {answered} of {items.length} answered ·{' '}
+            {answered} of {needed.length} answered ·{' '}
             {status === 'saved' ? '✓ Saved' : status === 'saving' ? 'Saving…' : '⚠ Not saved yet: check your connection'}
           </span>
         </div>
@@ -290,11 +348,13 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
         {low && left > 0 && <Alert kind="info">Less than 5 minutes left. Finish your sentences: short points still earn marks.</Alert>}
         {(['A', 'B'] as const).map((s) => (
           <section key={s} className="space-y-4">
-            <SectionHeading s={s} paper={paper} />
+            <SectionHeading s={s} paper={paper} items={items} />
             {items
               .filter((it) => it.section === s)
               .map((it) => (
-                <div key={it.q.id} className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/10">
+                <div key={it.q.id} className="space-y-3">
+                {it.first && <GroupHeading paper={paper} items={items} g={it.group!} />}
+                <div className="rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/10">
                   <label htmlFor={`a-${it.q.id}`} className="block">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="font-semibold leading-snug">
@@ -315,18 +375,19 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
                     className="mt-2 w-full rounded-xl bg-page p-3 outline-none ring-1 ring-line/20 focus:ring-2 focus:ring-mod-accent"
                   />
                 </div>
+                </div>
               ))}
           </section>
         ))}
         {!confirming ? (
-          <Button size="lg" className="w-full sm:w-auto" onClick={() => (answered < items.length ? setConfirming(true) : void finish('button'))}>
+          <Button size="lg" className="w-full sm:w-auto" onClick={() => (answered < needed.length ? setConfirming(true) : void finish('button'))}>
             I’ve finished: mark my paper
           </Button>
         ) : (
           <div ref={(el) => void el?.scrollIntoView({ block: 'center', behavior: 'smooth' })}>
           <Card className="fade-up ring-2 ring-amber-300">
             <p className="font-semibold">
-              {items.length - answered} question{items.length - answered === 1 ? ' is' : 's are'} still blank. In the exam, a guess can still earn a mark.
+              {needed.length - answered} question{needed.length - answered === 1 ? ' is' : 's are'} still blank. In the exam, a guess can still earn a mark.
             </p>
             <div className="mt-3 flex flex-wrap gap-3">
               <Button variant="secondary" onClick={() => setConfirming(false)}>
@@ -376,8 +437,12 @@ function Marking({ module, paper, items, row, onDone }: { module: ModuleId; pape
   // Step 2 only helps when some model answer says more than its marking points (not so for CSH).
   const needStep2 = items.some((it) => !answerIsPoints(it.q) || it.q.accept.length > 0)
   const scoreOf = (it: Item) => it.q.points.reduce((s, p, i) => s + (state.ticks[it.q.id]?.[i] ? p.marks : 0), 0)
-  const total = items.reduce((s, it) => s + scoreOf(it), 0)
-  const sectionScore = (s: 'A' | 'B') => items.filter((it) => it.section === s).reduce((t, it) => t + scoreOf(it), 0)
+  const counted = countedGroups(paper, items, scoreOf, text)
+  const counts = (it: Item) => it.section === 'A' || counted.has(it.group!)
+  const sectionScore = (s: 'A' | 'B') => items.filter((it) => it.section === s && counts(it)).reduce((t, it) => t + scoreOf(it), 0)
+  const total = sectionScore('A') + sectionScore('B')
+  const sectionMax = (s: 'A' | 'B'): number =>
+    s === 'A' ? items.filter((it) => it.section === 'A').reduce((t, it) => t + it.q.marks, 0) : paper.max - sectionMax('A')
 
   const save = async () => {
     if (saving) return
@@ -422,13 +487,17 @@ function Marking({ module, paper, items, row, onDone }: { module: ModuleId; pape
         </div>
         {(['A', 'B'] as const).map((s) => (
           <section key={s} className="space-y-4">
-            <SectionHeading s={s} paper={paper} />
+            <SectionHeading s={s} paper={paper} items={items} />
             {items
               .filter((it) => it.section === s)
               .map((it) => {
                 const answer = text[it.q.id] ?? ''
                 return (
-                  <div key={it.q.id} className="space-y-2 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/10">
+                  <div key={it.q.id} className="space-y-3">
+                  {it.first && (
+                    <GroupHeading paper={paper} items={items} g={it.group!} score={items.filter((x) => x.group === it.group).reduce((t, x) => t + scoreOf(x), 0)} counted={counted.has(it.group!)} />
+                  )}
+                  <div className="space-y-2 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-line/10">
                     <p className="flex items-baseline justify-between gap-3 font-semibold leading-snug">
                       <span>
                         <span className="mr-2 font-mono text-mod">{s === 'A' ? `A${it.no}` : `B${it.no}`}</span>
@@ -495,10 +564,14 @@ function Marking({ module, paper, items, row, onDone }: { module: ModuleId; pape
                       </div>
                     )}
                   </div>
+                  </div>
                 )
               })}
             <p className="text-right font-semibold">
-              Section {s}: {sectionScore(s)} / {items.filter((it) => it.section === s).reduce((t, it) => t + it.q.marks, 0)}
+              Section {s}: {sectionScore(s)} / {sectionMax(s)}
+              {s === 'B' && bAnswer(paper) < paper.B.length && (
+                <span className="block text-sm font-normal text-ink-soft">Your best {bAnswer(paper)} questions count.</span>
+              )}
             </p>
           </section>
         ))}
@@ -522,10 +595,15 @@ function Marking({ module, paper, items, row, onDone }: { module: ModuleId; pape
 function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper; items: Item[]; row: PaperRow }) {
   const b = band(row.score ?? 0, row.max_score ?? paper.max)
   const scoreOf = (it: Item) => (row.ticks[it.q.id] ?? []).reduce((s, i) => s + (it.q.points[i]?.marks ?? 0), 0)
-  const lost = items.filter((it) => scoreOf(it) < it.q.marks)
+  const text = row.answers?.text ?? {}
+  const counted = countedGroups(paper, items, scoreOf, text)
+  // A Section B question the learner chose not to answer isn't a question to go over.
+  const skipped = (it: Item) => it.section === 'B' && !counted.has(it.group!) && items.filter((x) => x.group === it.group).every((x) => !text[x.q.id]?.trim())
+  const lost = items.filter((it) => scoreOf(it) < it.q.marks && !skipped(it))
   const sec = (s: 'A' | 'B') => {
-    const xs = items.filter((it) => it.section === s)
-    return `${xs.reduce((t, it) => t + scoreOf(it), 0)} / ${xs.reduce((t, it) => t + it.q.marks, 0)}`
+    const xs = items.filter((it) => it.section === s && (s === 'A' || counted.has(it.group!)))
+    const aMax = items.filter((it) => it.section === 'A').reduce((t, it) => t + it.q.marks, 0)
+    return `${xs.reduce((t, it) => t + scoreOf(it), 0)} / ${s === 'A' ? aMax : (row.max_score ?? paper.max) - aMax}`
   }
   useEffect(() => {
     window.scrollTo({ top: 0 })

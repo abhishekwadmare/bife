@@ -206,7 +206,10 @@ function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: At
 const PAPER_CARD: Record<ModuleId, { title: string; text: string }> = {
   csh: { title: 'Mock papers', text: 'The two mock papers from your booklet, timed like the real exam, with no hints. Best done after all six lessons.' },
   ita: { title: 'Past papers', text: 'The 2025 and January 2026 exams, timed like the real one (2 hours), with no hints. Most of their questions come up again.' },
-  ni: { title: 'Practice papers', text: 'Timed like the real exam, with no hints.' },
+  ni: {
+    title: 'Past paper and mocks',
+    text: 'The January 2026 exam (2025 asked the same questions) and two mocks of new questions from your bank. Timed like the real one (2 hours), with no hints.',
+  },
 }
 
 function PapersCard({ module, papers, userId }: { module: ModuleId; papers: Paper[]; userId: string }) {
