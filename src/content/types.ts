@@ -34,6 +34,12 @@ export type Lesson = {
 
 /** A fixed practice exam: Section A question IDs, Section B questions as their parts (a, b, c). */
 export type Paper = {
+  /** Section B part labels as printed on the paper (e.g. "b(i)"), when the parts are Part A questions. */
+  bLabels?: string[][]
+  /** How many Section B questions the learner answers ("any 2 of 3"); only the best ones count. Default: all. */
+  bAnswer?: number
+  /** Something to know before starting, shown on its own line. */
+  note?: string
   id: string
   title: string
   /** Where it comes from, read after the title, e.g. "from your question bank booklet (Part 3)". */
