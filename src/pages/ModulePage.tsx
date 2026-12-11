@@ -200,6 +200,12 @@ function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: At
 }
 
 /** The practice exams, with each one's status: not started, in progress, or the best result so far. */
+const PAPER_CARD: Record<ModuleId, { title: string; text: string }> = {
+  csh: { title: 'Mock papers', text: 'The two mock papers from your booklet, timed like the real exam, with no hints. Best done after all six lessons.' },
+  ita: { title: 'Past papers', text: 'The 2025 and January 2026 exams, timed like the real one (2 hours), with no hints. Most of their questions come up again.' },
+  ni: { title: 'Practice papers', text: 'Timed like the real exam, with no hints.' },
+}
+
 function PapersCard({ module, papers, userId }: { module: ModuleId; papers: Paper[]; userId: string }) {
   const [rows, setRows] = useState<PaperRow[] | null>(null)
   useEffect(() => {
@@ -220,9 +226,9 @@ function PapersCard({ module, papers, userId }: { module: ModuleId; papers: Pape
   return (
     <Card className="h-full">
       <h2 className="text-lg font-bold">
-        <span className="mr-2 font-mono text-mod" aria-hidden="true">⏱</span>Mock papers
+        <span className="mr-2 font-mono text-mod" aria-hidden="true">⏱</span>{PAPER_CARD[module].title}
       </h2>
-      <p className="text-ink-soft">The two mock papers from your booklet, timed like the real exam, with no hints. Best done after all six lessons.</p>
+      <p className="text-ink-soft">{PAPER_CARD[module].text}</p>
       <ul className="mt-3 grid gap-2">
         {papers.map((p) => (
           <li key={p.id}>

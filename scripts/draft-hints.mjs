@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { draftHint, leakedWords } from './lib/hints.mjs'
 
-for (const mod of ['csh']) {
+for (const mod of ['csh', 'ita']) {
   const data = JSON.parse(readFileSync(`src/content/${mod}.json`, 'utf8'))
   const file = `src/content/hints_${mod}.json`
   const hints = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { module: mod, approved: false, approvedBy: null, approvedOn: null, hints: {} }

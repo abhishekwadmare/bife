@@ -17,7 +17,7 @@ type Item = { q: Question; no: string; section: 'A' | 'B' }
 function itemsOf(p: Paper, byId: Map<string, Question>): Item[] {
   return [
     ...p.A.map((id, i) => ({ q: byId.get(id)!, no: `${i + 1}`, section: 'A' as const })),
-    ...p.B.flatMap((g, i) => g.map((id) => ({ q: byId.get(id)!, no: `${i + 1}(${byId.get(id)!.partLabel})`, section: 'B' as const }))),
+    ...p.B.flatMap((g, i) => g.map((id, j) => ({ q: byId.get(id)!, no: `${i + 1}(${byId.get(id)!.partLabel ?? 'abcdef'[j]})`, section: 'B' as const }))),
   ]
 }
 
@@ -139,12 +139,12 @@ function Sitting({
           <h2 className="text-lg font-bold">Just like the real theory exam</h2>
           {paper.source && (
             <p className="mt-1 text-ink-soft">
-              This is {paper.title} from your question bank booklet (Part 3), with a timer and marking on screen.
+              This is {paper.title} {paper.source}, with a timer and marking on screen.
             </p>
           )}
           <ul className="mt-2 space-y-1">
             <li>
-              <strong>Section A:</strong> {paper.A.length} short questions, 1 mark each.
+              <strong>Section A:</strong> {paper.A.length} short questions, {marksEach(paper.aMarks ?? 1)}.
             </li>
             <li>
               <strong>Section B:</strong> {paper.B.length} longer questions, 10 marks each (parts a, b and c).
@@ -201,10 +201,12 @@ function BandChip({ name }: { name: string }) {
   return <span className={cx('rounded-md px-2 py-0.5 text-sm font-bold ring-1', style)}>{name}</span>
 }
 
+const marksEach = (m: number) => (m === 1 ? '1 mark each' : `${m} marks each`)
+
 function SectionHeading({ s, paper }: { s: 'A' | 'B'; paper: Paper }) {
   return (
     <h2 className="mt-2 border-b-2 border-mod pb-1 text-xl font-extrabold">
-      {s === 'A' ? `Section A · Answer all questions · 1 mark each` : `Section B · Answer both questions · 10 marks each`}
+      {s === 'A' ? `Section A · Answer all questions · ${marksEach(paper.aMarks ?? 1)}` : `Section B · Answer both questions · 10 marks each`}
       <span className="sr-only"> ({s === 'A' ? paper.A.length : paper.B.length} questions)</span>
     </h2>
   )
@@ -525,7 +527,7 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [])
-  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with Mixed: all lessons.' : 'Go over the questions below, then try the other mock paper.'
+  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with Mixed: all lessons.' : 'Go over the questions below, then try the other paper.'
   return (
     <div className="bg-grid min-h-screen">
       <main className="fade-up mx-auto max-w-3xl space-y-5 px-4 py-8">
