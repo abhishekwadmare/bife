@@ -1,6 +1,6 @@
 # IT Administration (6N0735): hints for approval
 
-Status: **DRAFT, waiting for Abhi**. 122 questions; ★ = matches the 2025-26 paper.
+Status: **approved by Claude (hand review of all 122, approved at Abhishek Wadmare's request) on 2026-12-11**. 122 questions; ★ = matches the 2025-26 paper.
 
 To change a hint, edit `src/content/hints_ita.json` (or tell Claude). To approve, set `approved` to true with your name and the date.
 
