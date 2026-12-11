@@ -13,7 +13,8 @@ async function niLearner(tag: string) {
 test('Revision replaces Mixed on the module page; flash cards turn over and move on', async ({ page }) => {
   await signIn(page, await niLearner('revcards'))
   await expect(page.getByRole('link', { name: /Mixed: all lessons/ })).toHaveCount(0)
-  await page.getByRole('link', { name: /Revision/ }).click()
+  await expect(page.getByRole('heading', { name: 'Revision' })).toBeVisible()
+  await page.getByRole('link', { name: /Flash cards/ }).click()
   await expect(page.getByText('Card 1 of 91')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Give two examples of networking hardware.' })).toBeVisible()
   await expect(page.getByText('Model answer')).toHaveCount(0)
@@ -30,8 +31,8 @@ test('Revision replaces Mixed on the module page; flash cards turn over and move
 
 test('Revision answer list: one lesson, answers hidden until tapped, and the choice is kept', async ({ page }) => {
   await signIn(page, await niLearner('revlist'))
-  await page.goto('#/ni/revise')
-  await page.getByRole('button', { name: 'Answer list' }).click()
+  await page.getByRole('link', { name: /Answer list/ }).click()
+  await expect(page.getByRole('button', { name: 'Answer list' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByLabel('Lessons').selectOption({ label: 'Lesson 4 · Network Addressing' })
   await expect(page.getByText('15 questions')).toBeVisible()
   await expect(page.getByText('Model answer')).toHaveCount(15)
