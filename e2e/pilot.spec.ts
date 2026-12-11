@@ -127,14 +127,16 @@ test('hints come one at a time, in order, after a 5-second pause, with no "show 
   await expect(page.getByText(/^(First letters|Keyword 1):/)).toBeVisible({ timeout: 7000 })
 })
 
-test('"I\'m stuck" goes straight to marking and shows "Shown answer"', async ({ page }) => {
+test('"I\'m stuck" saves in one tap and shows the answer, with no extra Save step', async ({ page }) => {
   const email = await newLearner('stuck', true)
   await signIn(page, email)
   await page.goto('#/csh/lesson/2/A')
   await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Here’s the answer' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
-  await page.getByRole('button', { name: 'Save my result' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Shown answer' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save my result' })).toHaveCount(0)
+  await expect(page.getByText('No answer typed')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
   expect(sql(`select shown_answer || ',' || score from public.attempts where user_id = (select id from public.profiles where email = '${email}');`)).toBe('true,0')
 })
 
@@ -255,11 +257,10 @@ test('after "I\'m stuck", the learner writes the answer in their own words, then
   await signIn(page, email)
   await page.goto('#/csh/lesson/1/A')
   await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
-  await page.getByRole('button', { name: 'Save my result' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
   await page.getByRole('button', { name: 'Cover the model answer' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toHaveCount(0)
-  await page.getByLabel('Now write it in your own words').fill('It is the power supply unit')
+  await page.getByLabel(/in your own words/).fill('It is the power supply unit')
   await expect(page.getByText('✓ Well done.')).toBeVisible()
   await page.getByRole('button', { name: 'Show the model answer' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
@@ -272,7 +273,6 @@ test('end of a part: each listed question opens your answer and the model answer
   await page.goto('#/csh/lesson/1/B')
   for (let i = 0; i < 6; i++) {
     await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
-    await page.getByRole('button', { name: 'Save my result' }).click()
     await page.getByRole('button', { name: 'Next question' }).click()
   }
   await expect(page.getByRole('heading', { name: 'Part finished' })).toBeVisible()

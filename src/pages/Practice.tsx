@@ -33,12 +33,15 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
   const part: PartKey = mixed ? 'M' : params.part === 'B' ? 'B' : 'A'
   const lessonN = mixed ? 0 : Number(params.lesson)
 
+  // Depends on the learner's id, not the profile object, so a background refresh doesn't reload the page's data.
+  const userId = profile?.id
+  const canOpen = access === 'open' || access === 'preview'
   useEffect(() => {
-    if (!module || !profile || !(access === 'open' || access === 'preview')) return
-    loadAttempts(profile.id, module)
+    if (!module || !userId || !canOpen) return
+    loadAttempts(userId, module)
       .then(setAttempts)
       .catch(() => setError('Could not load your progress. Check your connection and reload the page.'))
-  }, [module, profile, access])
+  }, [module, userId, canOpen])
 
   const ids = useMemo(() => {
     if (!data) return []
@@ -183,8 +186,11 @@ function QuestionScreen({
   }
 
   const savingRef = useRef(false)
-  const save = async () => {
+  // `over` is the last change, saved with it: "I'm stuck" saves in one tap (there is nothing to mark).
+  const save = async (over: Partial<Draft> = {}) => {
     if (savingRef.current) return // a double tap must not save twice
+    const x = { ...d, ...over }
+    const xScore = x.shown ? 0 : q.points.reduce((s, p, i) => s + (x.ticks[i] ? p.marks : 0), 0)
     savingRef.current = true
     setSaving(true)
     setError(null)
@@ -194,16 +200,16 @@ function QuestionScreen({
         lesson: q.lesson,
         part,
         round,
-        answer: d.text,
-        ticks: d.shown ? [] : d.ticks.flatMap((t, i) => (t ? [i] : [])),
-        score,
+        answer: x.text,
+        ticks: x.shown ? [] : x.ticks.flatMap((t, i) => (t ? [i] : [])),
+        score: xScore,
         max_score: q.marks,
-        hints_used: d.hints,
-        shown_answer: d.shown,
+        hints_used: x.hints,
+        shown_answer: x.shown,
       })
       clearDraft(userId, q.id, round)
       setSaved(a)
-      set({ phase: 'result' })
+      set({ ...over, phase: 'result' })
     } catch {
       setError('Could not save. Check your connection and press the button again.')
     }
@@ -317,15 +323,16 @@ function QuestionScreen({
                 {draftHints && <p className="mt-1 text-xs font-semibold text-amber-800">Draft hints: only you see these until they are approved.</p>}
               </div>
             )}
-            <Button variant="ghost" size="sm" onClick={() => set({ phase: 'model', shown: true })}>
+            <Button variant="ghost" size="sm" loading={saving} onClick={() => save({ shown: true })}>
               I’m stuck, show me
             </Button>
+            {error && <Alert kind="error">{error}</Alert>}
             <Timer seconds={timerSeconds(q)} />
           </div>
         </>
       )}
 
-      {d.phase !== 'answer' && (
+      {d.phase !== 'answer' && !(d.shown && !d.text.trim()) && (
         <Card className="bg-page">
           <p className="text-sm font-semibold text-ink-soft">Your answer {d.shown && '(you chose “I’m stuck”)'}</p>
           <p className="mt-1 whitespace-pre-wrap">
@@ -433,7 +440,7 @@ function QuestionScreen({
             </p>
           )}
           {error && <Alert kind="error">{error}</Alert>}
-          <Button size="lg" className="w-full sm:w-auto" loading={saving} onClick={save}>
+          <Button size="lg" className="w-full sm:w-auto" loading={saving} onClick={() => save()}>
             Save my result
           </Button>
         </>
@@ -452,8 +459,10 @@ function QuestionScreen({
             )}
             role="status"
           >
-            {d.shown ? '📖 ' : score === q.marks ? '✓ ' : ''}
-            {resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}
+            {d.shown ? '📖 Here’s the answer' : <>{score === q.marks ? '✓ ' : ''}{resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}</>}
+            {d.shown && (
+              <span className="mt-1 block text-base font-normal">Getting stuck is part of learning. Read it now and you’ll know it next time.</span>
+            )}
           </p>
           {/* The model answer stays on screen: the moment after a miss is the best time to learn it. */}
           {score < q.marks || d.shown ? (
@@ -467,15 +476,40 @@ function QuestionScreen({
                 </Card>
               ) : (
                 <Card className="border-l-8 border-mod">
+                  {d.shown && q.points.length > 1 && (
+                    <>
+                      <h2 className="text-lg font-bold">The points that earn marks</h2>
+                      <ul className="mt-1 mb-3 list-disc space-y-0.5 pl-6">
+                        {q.points.map((p, i) => (
+                          <li key={i}>
+                            {p.text} <span className="text-sm text-ink-soft">({p.marks} mark{p.marks === 1 ? '' : 's'})</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   <h2 className="text-lg font-bold">Model answer</h2>
                   <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+                  {d.shown && q.accept.length > 0 && (
+                    <>
+                      <h3 className="mt-3 font-semibold">Also accept</h3>
+                      <ul className="list-disc pl-6">
+                        {q.accept.map((a) => (
+                          <li key={a}>{a}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </Card>
               )}
               <section className="space-y-2">
                 <label htmlFor={`own-${q.id}`} className="block">
-                  <span className="block text-lg font-bold">Now write it in your own words</span>
+                  <span className="block text-lg font-bold">
+                    {d.shown ? 'Your turn: try it in your own words' : 'Want it to stick? Write it in your own words'}{' '}
+                    <span className="text-base font-normal text-ink-soft">(optional)</span>
+                  </span>
                   <span className="block text-sm text-ink-soft">
-                    Read the model answer once, cover it, then write it your way. It isn’t marked: writing it once helps it stick.
+                    Not marked. Cover the answer and write it your way: it’s the quickest way to remember it. Or go straight on.
                   </span>
                 </label>
                 <textarea

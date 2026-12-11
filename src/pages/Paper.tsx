@@ -33,12 +33,15 @@ export default function PaperPage() {
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<PaperRow | null>(null)
 
+  // Depends on the learner's id, not the profile object, so a background refresh doesn't reload the page's data.
+  const userId = profile?.id
+  const canOpen = access === 'open' || access === 'preview'
   useEffect(() => {
-    if (!module || !profile || !(access === 'open' || access === 'preview')) return
-    loadPapers(profile.id, module)
+    if (!module || !userId || !canOpen) return
+    loadPapers(userId, module)
       .then(setRows)
       .catch(() => setError('Could not load your papers. Check your connection and reload the page.'))
-  }, [module, profile, access])
+  }, [module, userId, canOpen])
 
   if (access !== 'open' && access !== 'preview') return <Navigate to={module ? `/${module}` : '/modules'} replace />
   if (error) return <div className="p-6"><Alert kind="error">{error}</Alert></div>

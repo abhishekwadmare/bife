@@ -61,8 +61,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       supabase.from('profiles').select('*').eq('id', s.user.id).maybeSingle(),
       supabase.from('enrolments').select('*').eq('user_id', s.user.id),
     ])
-    setProfile((p.data as Profile) ?? null)
-    setEnrolments((e.data as Enrolment[]) ?? [])
+    // Keep the same objects when nothing changed: this re-runs every 30 s while a request is pending, and a new
+    // object would make open pages reload (a practice screen would skip past the answer the learner is reading).
+    const same = <T,>(next: T) => (prev: T) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next)
+    setProfile(same<Profile | null>((p.data as Profile) ?? null))
+    setEnrolments(same((e.data as Enrolment[]) ?? []))
   }, [])
 
   useEffect(() => {
