@@ -1,8 +1,8 @@
 {
  "module": "ita",
- "approved": false,
- "approvedBy": null,
- "approvedOn": null,
+ "approved": true,
+ "approvedBy": "Claude (hand review of all 122, approved at Abhishek Wadmare's request)",
+ "approvedOn": "2026-12-11",
  "hints": {
   "ita.1.A1": {
    "nudge": "Picture a new office: who sets the kit up, and who is called when it breaks?",
