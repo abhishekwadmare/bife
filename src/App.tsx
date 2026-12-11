@@ -12,6 +12,7 @@ import { MyModules } from './pages/MyModules'
 
 const ModulePage = lazy(() => import('./pages/ModulePage'))
 const Practice = lazy(() => import('./pages/Practice'))
+const Revision = lazy(() => import('./pages/Revision'))
 const Review = lazy(() => import('./pages/Review'))
 const PaperPage = lazy(() => import('./pages/Paper'))
 const Admin = lazy(() => import('./pages/Admin'))
@@ -71,7 +72,9 @@ export default function App() {
             </Route>
             {/* Practice screens have their own slim header: question count, module name, back to lessons. */}
             <Route path="/:module/lesson/:lesson/:part" element={<RequireSignIn><Practice /></RequireSignIn>} />
+            {/* Mixed practice is no longer on the module page (Revision replaced it); the link still works. */}
             <Route path="/:module/mixed" element={<RequireSignIn><Practice mixed /></RequireSignIn>} />
+            <Route path="/:module/revise" element={<RequireSignIn><Revision /></RequireSignIn>} />
             <Route path="/:module/paper/:paperId" element={<RequireSignIn><PaperPage /></RequireSignIn>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
