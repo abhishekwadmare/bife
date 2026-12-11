@@ -205,20 +205,34 @@ function RevisionCard({ module, total }: { module: ModuleId; total: number }) {
       </div>
       <p className="mt-3 text-ink-soft">Go over everything before the exam: one lesson or all of them, in order or shuffled.</p>
       <div className="mt-4 grid gap-3">
-        <ButtonLink to={`/${module}/revise?mode=cards`} size="lg" className="w-full justify-between">
-          <span>
-            <span aria-hidden="true">🃏 </span>Flash cards
+        {/* Both the same style; Flash cards carries a label (recall beats re-reading), not a different look. */}
+        <div className="relative pt-2">
+          <ButtonLink to={`/${module}/revise?mode=cards`} size="lg" className="w-full justify-between">
+            <span>
+              <span aria-hidden="true">🃏 </span>Flash cards
+              <span className="sr-only"> (recommended)</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </ButtonLink>
+          {/* A tag on the button's top edge, so the button text never wraps on a phone. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-0.5 right-4 rounded-full bg-amber-300 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-amber-950 shadow-sm ring-2 ring-surface"
+          >
+            ★ Recommended
           </span>
-          <span aria-hidden="true">→</span>
-        </ButtonLink>
-        <ButtonLink to={`/${module}/revise?mode=list`} variant="secondary" size="lg" className="w-full justify-between">
+        </div>
+        <ButtonLink to={`/${module}/revise?mode=list`} size="lg" className="w-full justify-between">
           <span>
             <span aria-hidden="true">📋 </span>Answer list
           </span>
           <span aria-hidden="true">→</span>
         </ButtonLink>
       </div>
-      <p className="mt-2 text-sm text-ink-soft">Flash cards: think of the answer, then turn the card over. Answer list: read them all, or hide the answers to test yourself.</p>
+      <p className="mt-2 text-sm text-ink-soft">
+        <strong>Flash cards</strong> are recommended: thinking of the answer before you turn the card over is what makes it stick. <strong>Answer list</strong>:
+        read them all, or hide the answers to test yourself.
+      </p>
     </Card>
   )
 }
