@@ -19,12 +19,15 @@ export default function ModulePage() {
   const [attempts, setAttempts] = useState<Attempt[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  // Depends on the learner's id, not the profile object, so a background refresh doesn't reload the page's data.
+  const userId = profile?.id
+  const canOpen = access === 'open' || access === 'preview'
   useEffect(() => {
-    if (!module || !profile || !(access === 'open' || access === 'preview')) return
-    loadAttempts(profile.id, module)
+    if (!module || !userId || !canOpen) return
+    loadAttempts(userId, module)
       .then(setAttempts)
       .catch(() => setError('Could not load your progress. Check your connection and reload the page.'))
-  }, [module, profile, access])
+  }, [module, userId, canOpen])
 
   if (access !== 'open' && access !== 'preview')
     return (

@@ -75,3 +75,18 @@ test('IT Admin past paper: 2 hours, 10 × 2 marks and 2 × 10, marked and banded
   await expect(page.getByText('Not yet a pass')).toBeVisible()
   expect(sql(`select score || '/' || max_score from public.papers where module = 'ita' and submitted_at is not null and user_id = (select id from public.profiles where email = '${email}');`)).toContain('2/40')
 })
+
+test('the result screen stays put when the page re-checks a pending request (window focus)', async ({ page }) => {
+  // NC learners usually have Network Infrastructure still pending, so the site re-checks on focus and every 30 s.
+  await signIn(page, await ncLearner('itafocus'))
+  await page.goto('#/ita/lesson/1/A')
+  await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  const reloads = page.waitForResponse((r) => r.url().includes('/rest/v1/enrolments'))
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await reloads
+  await page.waitForTimeout(1500)
+  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  await expect(page.getByText('Question 1 of')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
+})
