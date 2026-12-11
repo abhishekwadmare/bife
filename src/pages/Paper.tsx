@@ -798,7 +798,7 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [])
-  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with Mixed: all lessons.' : 'Go over the questions below, then try the other paper.'
+  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with the flash cards in Revision.' : 'Go over the questions below, then try the other paper.'
   return (
     <div className="bg-grid min-h-screen">
       <main className="fade-up mx-auto max-w-3xl space-y-5 px-4 py-8">

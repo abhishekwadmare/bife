@@ -4,7 +4,6 @@ import { useAuth } from '../lib/auth'
 import { ACCESS_TEXT, useModuleAccess, useModuleContent } from '../lib/access'
 import { MODULES } from '../lib/modules'
 import { loadAttempts, loadPapers, type PaperRow, roundsFor, startNewRound, currentRound, type Attempt, type PartKey } from '../lib/store'
-import { mixedIds } from '../lib/practice'
 import type { Lesson, ModuleId, Paper } from '../content/types'
 import { band } from '../lib/practice'
 import { Alert, Button, ButtonLink, Card, FullPageSpinner, ModuleTheme } from '../components/ui'
@@ -92,7 +91,7 @@ export default function ModulePage() {
         </ul>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <MixedCard module={module} attempts={attempts} total={mixedIds(data.content).length} />
+          <RevisionCard module={module} total={data.content.questions.length} />
           <PapersCard module={module} papers={data.content.papers ?? []} userId={profile.id} />
         </div>
       </div>
@@ -190,13 +189,18 @@ function LessonCard({
   )
 }
 
-function MixedCard({ module, attempts, total }: { module: ModuleId; attempts: Attempt[] | null; total: number }) {
+/** Revision: every question with its answer, as a list or flash cards (Abhi, 11 Dec: replaces "Mixed: all lessons"). */
+function RevisionCard({ module, total }: { module: ModuleId; total: number }) {
   return (
-    <Link to={`/${module}/mixed`} className="block rounded-2xl">
+    <Link to={`/${module}/revise`} className="block rounded-2xl">
       <Card className="h-full transition hover:shadow-md hover:ring-mod/30">
-        <h2 className="text-lg font-bold"><span className="mr-2 font-mono text-mod" aria-hidden="true">⇄</span>Mixed: all lessons</h2>
-        <p className="text-ink-soft">Part A questions from every lesson, mixed together. Good for revision.</p>
-        <p className="mt-1 text-sm text-ink-soft">{progressText(attempts, 0, 'M', total)}</p>
+        <h2 className="text-lg font-bold">
+          <span className="mr-2 text-mod" aria-hidden="true">📖</span>Revision
+        </h2>
+        <p className="text-ink-soft">
+          Every question with its model answer, as a list or as flash cards. One lesson or all of them, in order or shuffled.
+        </p>
+        <p className="mt-1 text-sm text-ink-soft">{total} questions · not marked</p>
       </Card>
     </Link>
   )

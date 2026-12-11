@@ -635,7 +635,7 @@ function Summary({
           </ul>
         </section>
       ) : (
-        r?.complete && <Alert kind="ok">Full marks on every question. Try the next lesson, or Mixed: all lessons.</Alert>
+        r?.complete && <Alert kind="ok">Full marks on every question. Try the next lesson, or the flash cards in Revision.</Alert>
       )}
       {right.length > 0 && review.length > 0 && (
         <details className="rounded-xl bg-surface p-3 ring-1 ring-line/10">
