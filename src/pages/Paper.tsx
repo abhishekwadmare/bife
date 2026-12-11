@@ -1,11 +1,11 @@
 // A practice exam in real exam conditions: one timer, no hints, answers autosave. Then the learner
 // self-marks in the same two steps as lesson practice (tick the points, then check with the model answers).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../lib/auth'
 import { useModuleAccess, useModuleContent } from '../lib/access'
 import { MODULES } from '../lib/modules'
-import { loadPapers, savePaperAnswers, startPaper, submitPaper, type PaperRow } from '../lib/store'
+import { extendPaper, loadPapers, savePaperAnswers, startPaper, stopPaper, submitPaper, type PaperRow } from '../lib/store'
 import { answerIsPoints, band } from '../lib/practice'
 import { highlight, spotted } from '../lib/marking'
 import type { ModuleId, Paper, Question } from '../content/types'
@@ -42,7 +42,11 @@ function countedGroups(p: Paper, items: Item[], scoreOf: (it: Item) => number, t
   return new Set(g.slice(0, bAnswer(p)).map((x) => x.i))
 }
 
-const timeLeft = (row: PaperRow, minutes: number, now: number) => Math.max(0, Math.round((Date.parse(row.started_at) + minutes * 60_000 - now) / 1000))
+/** The paper's end: start + its minutes, or later if the learner took extra time after it ran out. */
+const deadline = (row: PaperRow, minutes: number) =>
+  Math.max(Date.parse(row.started_at) + minutes * 60_000, row.answers.extendedTo ? Date.parse(row.answers.extendedTo) : 0)
+const timeLeft = (row: PaperRow, minutes: number, now: number) => Math.max(0, Math.round((deadline(row, minutes) - now) / 1000))
+const extraText = (row: PaperRow) => (row.answers.extraMinutes ? `+${row.answers.extraMinutes} min extra time` : '')
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 export default function PaperPage() {
@@ -53,6 +57,7 @@ export default function PaperPage() {
   const [rows, setRows] = useState<PaperRow[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<PaperRow | null>(null)
+  const navigate = useNavigate()
 
   // Depends on the learner's id, not the profile object, so a background refresh doesn't reload the page's data.
   const userId = profile?.id
@@ -74,6 +79,20 @@ export default function PaperPage() {
   const mine = rows.filter((r) => r.answers?.paper === paper.id)
   const open = mine.find((r) => !r.submitted_at) ?? null
   const update = (row: PaperRow) => setRows((xs) => [...(xs ?? []).filter((r) => r.id !== row.id), row])
+  // Stop the open paper: leave without marking, or start a fresh copy. Throws if it couldn't be saved.
+  const stop = async (row: PaperRow, why: 'left' | 'restarted') => {
+    await stopPaper(module, row, why)
+    localStorage.removeItem(`bife-paper-draft:${row.id}`)
+    localStorage.removeItem(`bife-paper-ticks:${row.id}`)
+    sessionStorage.removeItem('bife-paper-timeup')
+    if (why === 'restarted') {
+      const fresh = await startPaper(profile.id, module, paper.id)
+      setRows((xs) => [...(xs ?? []).filter((r) => r.id !== row.id), fresh])
+    } else {
+      setRows((xs) => (xs ?? []).filter((r) => r.id !== row.id))
+      navigate(`/${module}`)
+    }
+  }
 
   return (
     <ModuleTheme m={MODULES[module]}>
@@ -89,6 +108,7 @@ export default function PaperPage() {
         done={mine.filter((r) => r.submitted_at)}
         userId={profile.id}
         onChange={update}
+        onStop={(why) => stop(open!, why)}
         onSubmitted={(r) => {
           setResult(r)
           // The submitted row may be a new copy (before migration 0003): drop the old draft too.
@@ -109,6 +129,7 @@ function Sitting({
   userId,
   onChange,
   onSubmitted,
+  onStop,
 }: {
   module: ModuleId
   paper: Paper
@@ -118,17 +139,16 @@ function Sitting({
   userId: string
   onChange: (r: PaperRow) => void
   onSubmitted: (r: PaperRow) => void
+  onStop: (why: 'left' | 'restarted') => Promise<void>
 }) {
   const [starting, setStarting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const now = Date.now()
-
   if (open) {
-    const writing = !open.answers.finishedAt && timeLeft(open, paper.minutes, now) > 0
-    return writing ? (
-      <Writing module={module} paper={paper} items={items} row={open} onChange={onChange} />
+    // When the time has run out, Writing asks: mark it now, or take extra time.
+    return !open.answers.finishedAt ? (
+      <Writing module={module} paper={paper} items={items} row={open} onChange={onChange} onStop={onStop} />
     ) : (
-      <Marking module={module} paper={paper} items={items} row={open} onDone={onSubmitted} />
+      <Marking module={module} paper={paper} items={items} row={open} onDone={onSubmitted} onStop={onStop} />
     )
   }
 
@@ -207,6 +227,7 @@ function Sitting({
                         {r.score} / {r.max_score}
                       </strong>{' '}
                       · {b.pct}% · <BandChip name={b.name} />
+                      {extraText(r) && <span className="ml-1 text-sm text-ink-soft">· {extraText(r)}</span>}
                     </span>
                     <span className="text-sm text-ink-soft">{new Date(r.submitted_at!).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })}</span>
                     {r.admin_comment && <p className="w-full rounded-lg bg-mod-tint p-2 text-sm">Your lecturer: {r.admin_comment}</p>}
@@ -270,9 +291,138 @@ function GroupHeading({ paper, items, g, score, counted }: { paper: Paper; items
   )
 }
 
+/** A modal popup (native <dialog>: focus stays inside, Esc closes it unless `locked`). */
+function Popup({ open, onClose, locked, labelledBy, children }: { open: boolean; onClose?: () => void; locked?: boolean; labelledBy: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={labelledBy}
+      onCancel={(e) => {
+        e.preventDefault()
+        if (!locked) onClose?.()
+      }}
+      className="m-auto w-[min(34rem,calc(100%-2rem))] rounded-2xl bg-surface p-5 text-ink shadow-xl backdrop:bg-black/50"
+    >
+      {children}
+    </dialog>
+  )
+}
+
+/** "Stop or start again": leave without marking, or a fresh copy of the paper. Explains what happens first. */
+function StopPaper({ minutes, phase, onStop }: { minutes: number; phase: 'writing' | 'marking'; onStop: (why: 'left' | 'restarted') => Promise<void> }) {
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState<'left' | 'restarted' | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const run = async (why: 'left' | 'restarted') => {
+    setBusy(why)
+    setError(null)
+    try {
+      await onStop(why)
+    } catch {
+      setError('That didn’t work. Check your connection and try again.')
+      setBusy(null)
+    }
+  }
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="min-h-11 rounded-lg px-3 text-sm font-semibold text-white ring-1 ring-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
+      >
+        Stop or start again
+      </button>
+      <Popup open={open} onClose={() => !busy && setOpen(false)} labelledBy="stop-title">
+        <h2 id="stop-title" className="text-xl font-extrabold">
+          Stop this paper?
+        </h2>
+        <p className="mt-2">
+          If you stop, your answers{phase === 'marking' ? ' and ticks' : ''} so far are <strong>not marked and not kept</strong> in your results. You
+          can’t get them back.
+        </p>
+        <ul className="mt-4 space-y-3">
+          <li className="rounded-xl bg-page p-3 ring-1 ring-line/10">
+            <Button className="w-full sm:w-auto" loading={busy === 'restarted'} disabled={!!busy} onClick={() => void run('restarted')}>
+              Start again
+            </Button>
+            <p className="mt-1 text-sm text-ink-soft">A fresh copy of this paper, with blank answers and the full {minutes} minutes.</p>
+          </li>
+          <li className="rounded-xl bg-page p-3 ring-1 ring-line/10">
+            <Button variant="secondary" className="w-full sm:w-auto" loading={busy === 'left'} disabled={!!busy} onClick={() => void run('left')}>
+              Leave without marking
+            </Button>
+            <p className="mt-1 text-sm text-ink-soft">Back to the module page. You can start this paper again any time.</p>
+          </li>
+        </ul>
+        {error && (
+          <div className="mt-3">
+            <Alert kind="error">{error}</Alert>
+          </div>
+        )}
+        <Button variant="ghost" className="mt-3 w-full sm:w-auto" disabled={!!busy} onClick={() => setOpen(false)} autoFocus>
+          No, keep going
+        </Button>
+      </Popup>
+    </>
+  )
+}
+
+/** Shown when the timer reaches 0: mark the paper now, or (it's practice) take extra time. */
+function TimeUp({ extraMinutes, busy, error, onMark, onExtend }: { extraMinutes: number; busy: boolean; error: string | null; onMark: () => void; onExtend: (m: number) => void }) {
+  return (
+    <Popup open locked labelledBy="timeup-title">
+      <h2 id="timeup-title" className="text-xl font-extrabold">
+        ⏱ Time’s up
+      </h2>
+      <p className="mt-2">Your answers are saved. In the real exam you would stop writing now.</p>
+      <p className="mt-2 text-ink-soft">
+        This is practice, so you can take extra time to finish. Your result will show how much extra time you took
+        {extraMinutes ? ` (so far: ${extraMinutes} minutes)` : ''}.
+      </p>
+      {error && (
+        <div className="mt-3">
+          <Alert kind="error">{error}</Alert>
+        </div>
+      )}
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Button onClick={onMark} disabled={busy} autoFocus>
+          Mark my paper now
+        </Button>
+        <Button variant="secondary" loading={busy} onClick={() => onExtend(10)}>
+          10 more minutes
+        </Button>
+        <Button variant="secondary" disabled={busy} onClick={() => onExtend(30)}>
+          30 more minutes
+        </Button>
+      </div>
+    </Popup>
+  )
+}
+
 // ---- Writing ---------------------------------------------------------------------------------
 
-function Writing({ module, paper, items, row, onChange }: { module: ModuleId; paper: Paper; items: Item[]; row: PaperRow; onChange: (r: PaperRow) => void }) {
+function Writing({
+  module,
+  paper,
+  items,
+  row,
+  onChange,
+  onStop,
+}: {
+  module: ModuleId
+  paper: Paper
+  items: Item[]
+  row: PaperRow
+  onChange: (r: PaperRow) => void
+  onStop: (why: 'left' | 'restarted') => Promise<void>
+}) {
   // Words typed just before the page closed may only be in this browser's copy: keep them.
   const [text, setText] = useState<Record<string, string>>(() => {
     try {
@@ -302,19 +452,28 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
     onChange(r)
   }
 
-  // Timer: when it reaches 0 the paper closes and marking starts.
+  // Timer. At 0 the learner chooses: mark the paper now, or take extra time (it's practice; the result says so).
+  const rowRef = useRef(row)
+  rowRef.current = row
   useEffect(() => {
-    const t = setInterval(() => {
-      const s = timeLeft(row, paper.minutes, Date.now())
-      setLeft(s)
-      if (s === 0) {
-        clearInterval(t)
-        void finish('time')
-      }
-    }, 1000)
+    const t = setInterval(() => setLeft(timeLeft(rowRef.current, paper.minutes, Date.now())), 1000)
     return () => clearInterval(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [paper.minutes])
+  const timeUp = left === 0
+  const [extending, setExtending] = useState(false)
+  const [extendError, setExtendError] = useState<string | null>(null)
+  const extend = async (minutes: number) => {
+    setExtending(true)
+    setExtendError(null)
+    try {
+      const r = await extendPaper(module, { ...row, answers: { ...row.answers, text: latest.current, extendedTo: new Date(Date.now() + minutes * 60_000).toISOString() } }, minutes)
+      onChange(r)
+      setLeft(timeLeft(r, paper.minutes, Date.now()))
+    } catch {
+      setExtendError('Could not add the time. Check your connection and try again.')
+    }
+    setExtending(false)
+  }
 
   // Autosave a second after typing stops (and keep a copy in this browser in case the connection drops).
   useEffect(() => {
@@ -337,7 +496,9 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
           <span className="font-semibold">{paper.title}</span>
           <span className={cx('rounded-lg px-2 py-1 font-mono text-lg font-bold tabular-nums', low ? 'bg-rose-600' : 'bg-black/25')} role="timer" aria-label={`Time left ${clock(left)}`}>
             ⏱ {clock(left)}
+            {row.answers.extraMinutes ? <span className="ml-1 font-sans text-xs font-normal">(+{row.answers.extraMinutes} min)</span> : null}
           </span>
+          <StopPaper minutes={paper.minutes} phase="writing" onStop={onStop} />
           <span className="text-sm text-white/85" aria-live="polite">
             {answered} of {needed.length} answered ·{' '}
             {status === 'saved' ? '✓ Saved' : status === 'saving' ? 'Saving…' : '⚠ Not saved yet: check your connection'}
@@ -346,6 +507,15 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
       </header>
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
         {low && left > 0 && <Alert kind="info">Less than 5 minutes left. Finish your sentences: short points still earn marks.</Alert>}
+        {timeUp && (
+          <TimeUp
+            extraMinutes={row.answers.extraMinutes ?? 0}
+            busy={extending}
+            error={extendError}
+            onMark={() => void finish('time')}
+            onExtend={(m) => void extend(m)}
+          />
+        )}
         {(['A', 'B'] as const).map((s) => (
           <section key={s} className="space-y-4">
             <SectionHeading s={s} paper={paper} items={items} />
@@ -370,6 +540,7 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
                     id={`a-${it.q.id}`}
                     value={text[it.q.id] ?? ''}
                     onChange={(e) => setText((x) => ({ ...x, [it.q.id]: e.target.value }))}
+                    readOnly={timeUp}
                     rows={it.q.marks <= 1 ? 2 : it.q.marks + 2}
                     maxLength={5000}
                     className="mt-2 w-full rounded-xl bg-page p-3 outline-none ring-1 ring-line/20 focus:ring-2 focus:ring-mod-accent"
@@ -405,7 +576,21 @@ function Writing({ module, paper, items, row, onChange }: { module: ModuleId; pa
 
 // ---- Marking ---------------------------------------------------------------------------------
 
-function Marking({ module, paper, items, row, onDone }: { module: ModuleId; paper: Paper; items: Item[]; row: PaperRow; onDone: (r: PaperRow) => void }) {
+function Marking({
+  module,
+  paper,
+  items,
+  row,
+  onDone,
+  onStop,
+}: {
+  module: ModuleId
+  paper: Paper
+  items: Item[]
+  row: PaperRow
+  onDone: (r: PaperRow) => void
+  onStop: (why: 'left' | 'restarted') => Promise<void>
+}) {
   const draftKey = `bife-paper-ticks:${row.id}`
   // Answers typed in this browser after the last save still count.
   const text = useMemo<Record<string, string>>(() => {
@@ -471,10 +656,15 @@ function Marking({ module, paper, items, row, onDone }: { module: ModuleId; pape
           <span className="font-mono text-lg font-bold tabular-nums" aria-live="polite">
             {total} / {paper.max}
           </span>
+          <StopPaper minutes={paper.minutes} phase="marking" onStop={onStop} />
         </div>
       </header>
       <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
-        {timeUp && state.step === 1 && <Alert kind="info">Time’s up. Your answers were saved. Now mark your paper.</Alert>}
+        {timeUp && state.step === 1 && (
+          <Alert kind="info">
+            Time’s up. Your answers were saved. Now mark your paper.{row.answers.extraMinutes ? ` (You took ${row.answers.extraMinutes} extra minutes.)` : ''}
+          </Alert>
+        )}
         <div>
           <h1 className="text-2xl font-extrabold">
             {!needStep2 ? 'Mark your paper: tick each point you made' : state.step === 1 ? 'Step 1: tick each point you made' : 'Step 2: check with the model answers'}
@@ -623,6 +813,11 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
           <p className="mt-2 text-ink-soft">
             Section A: {sec('A')} · Section B: {sec('B')}
           </p>
+          {row.answers.extraMinutes ? (
+            <p className="mt-1 text-sm text-ink-soft">
+              You took {row.answers.extraMinutes} extra minutes. In the real exam you’d have {paper.minutes} minutes in all.
+            </p>
+          ) : null}
           <p className="mt-3">{next}</p>
           <p className="mt-1 text-xs text-ink-soft">Bands: Distinction 80%+, Merit 65–79%, Pass 50–64%.</p>
         </Card>

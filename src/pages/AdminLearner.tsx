@@ -206,6 +206,7 @@ function Papers({ papers, byId, defs, onPaper }: { module: ModuleId; papers: Adm
                     <span className="font-semibold">{def?.title ?? p.answers?.paper ?? 'Paper'}</span>
                     <span className="text-sm">
                       {b ? `${p.score}/${p.max_score} · ${b.pct}% · ${b.name}` : 'In progress'} · started {new Date(p.started_at).toLocaleString('en-IE')}
+                      {p.answers?.extraMinutes ? ` · +${p.answers.extraMinutes} min extra time` : ''}
                       {p.admin_comment ? ' · 💬' : ''}
                     </span>
                   </summary>

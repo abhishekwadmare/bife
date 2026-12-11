@@ -126,8 +126,14 @@ export type PaperAnswers = {
   paper: string
   text: Record<string, string>
   finishedAt?: string | null
-  /** A draft replaced by a submitted copy (only before migration 0003 is run). Hidden everywhere. */
+  /** A draft replaced by a submitted copy (only before migration 0003 is run), or one the learner stopped. Hidden everywhere. */
   closed?: boolean
+  /** Why the learner stopped it: left without marking, or started again. */
+  stopped?: 'left' | 'restarted'
+  /** Minutes added after the time ran out (practice only; the result says so). */
+  extraMinutes?: number
+  /** With extra time, when the paper now ends. */
+  extendedTo?: string
 }
 export type PaperRow = {
   id: number
@@ -147,7 +153,7 @@ const putLocalPaper = (m: ModuleId, row: PaperRow) =>
 const PAPER_COLS = 'id,answers,ticks,score,max_score,started_at,submitted_at,admin_comment'
 
 export async function loadPapers(userId: string, module: ModuleId): Promise<PaperRow[]> {
-  if (local()) return localPapers(module)
+  if (local()) return localPapers(module).filter((r) => !r.answers?.closed)
   const { data, error } = await supabase.from('papers').select(PAPER_COLS).eq('user_id', userId).eq('module', module).order('started_at')
   if (error) throw error
   return (data as PaperRow[]).filter((r) => !r.answers?.closed)
@@ -165,11 +171,45 @@ export async function startPaper(userId: string, module: ModuleId, paper: string
   return data as PaperRow
 }
 
+// Saves for one paper run one after another, in the order they were asked for, so a late autosave can't land
+// after (and undo) a stop. Once a paper is stopped, later saves for it are dropped.
+const queue = new Map<number, Promise<unknown>>()
+const stoppedIds = new Set<number>()
+function inOrder<T>(id: number, job: () => Promise<T>): Promise<T> {
+  const run = (queue.get(id) ?? Promise.resolve()).catch(() => undefined).then(job)
+  queue.set(id, run)
+  return run
+}
+
 /** Saves typed answers (and finishedAt) while the paper is open. */
-export async function savePaperAnswers(module: ModuleId, row: PaperRow): Promise<void> {
-  if (local()) return putLocalPaper(module, row)
-  const { error } = await supabase.from('papers').update({ answers: row.answers }).eq('id', row.id)
-  if (error) throw error
+export function savePaperAnswers(module: ModuleId, row: PaperRow): Promise<void> {
+  return inOrder(row.id, async () => {
+    if (stoppedIds.has(row.id) && !row.answers.closed) return
+    if (local()) return putLocalPaper(module, row)
+    const { error } = await supabase.from('papers').update({ answers: row.answers }).eq('id', row.id)
+    if (error) throw error
+  })
+}
+
+/**
+ * The learner stops an unsubmitted paper (leave without marking, or start again). The row is closed, not deleted
+ * (learners can't delete rows): it is hidden from the learner's results and the admin's lists.
+ */
+export async function stopPaper(module: ModuleId, row: PaperRow, why: 'left' | 'restarted'): Promise<void> {
+  stoppedIds.add(row.id)
+  try {
+    await savePaperAnswers(module, { ...row, answers: { ...row.answers, closed: true, stopped: why, finishedAt: row.answers.finishedAt ?? new Date().toISOString() } })
+  } catch (e) {
+    stoppedIds.delete(row.id) // not saved: the paper is still open, so its autosaves must go on
+    throw e
+  }
+}
+
+/** Adds minutes after the time has run out; the paper's text is saved with it. */
+export async function extendPaper(module: ModuleId, row: PaperRow, minutes: number): Promise<PaperRow> {
+  const r: PaperRow = { ...row, answers: { ...row.answers, extraMinutes: (row.answers.extraMinutes ?? 0) + minutes } }
+  await savePaperAnswers(module, r)
+  return r
 }
 
 /** Saves the learner's ticks and score; the row is locked after this. */
