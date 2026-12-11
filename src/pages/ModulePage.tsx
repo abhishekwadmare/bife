@@ -190,19 +190,36 @@ function LessonCard({
 }
 
 /** Revision: every question with its answer, as a list or flash cards (Abhi, 11 Dec: replaces "Mixed: all lessons"). */
+// Two clear buttons, not a whole-card link: a plain card didn't look clickable (Abhi, 11 Dec).
 function RevisionCard({ module, total }: { module: ModuleId; total: number }) {
   return (
-    <Link to={`/${module}/revise`} className="block rounded-2xl">
-      <Card className="h-full transition hover:shadow-md hover:ring-mod/30">
-        <h2 className="text-lg font-bold">
-          <span className="mr-2 text-mod" aria-hidden="true">📖</span>Revision
-        </h2>
-        <p className="text-ink-soft">
-          Every question with its model answer, as a list or as flash cards. One lesson or all of them, in order or shuffled.
-        </p>
-        <p className="mt-1 text-sm text-ink-soft">{total} questions · not marked</p>
-      </Card>
-    </Link>
+    <Card className="h-full border-t-4 border-mod-accent">
+      <div className="flex items-start gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mod text-xl" aria-hidden="true">
+          📖
+        </span>
+        <div>
+          <h2 className="text-xl font-bold leading-snug">Revision</h2>
+          <p className="text-sm font-semibold text-ink-soft">{total} questions with their model answers · not marked</p>
+        </div>
+      </div>
+      <p className="mt-3 text-ink-soft">Go over everything before the exam: one lesson or all of them, in order or shuffled.</p>
+      <div className="mt-4 grid gap-3">
+        <ButtonLink to={`/${module}/revise?mode=cards`} size="lg" className="w-full justify-between">
+          <span>
+            <span aria-hidden="true">🃏 </span>Flash cards
+          </span>
+          <span aria-hidden="true">→</span>
+        </ButtonLink>
+        <ButtonLink to={`/${module}/revise?mode=list`} variant="secondary" size="lg" className="w-full justify-between">
+          <span>
+            <span aria-hidden="true">📋 </span>Answer list
+          </span>
+          <span aria-hidden="true">→</span>
+        </ButtonLink>
+      </div>
+      <p className="mt-2 text-sm text-ink-soft">Flash cards: think of the answer, then turn the card over. Answer list: read them all, or hide the answers to test yourself.</p>
+    </Card>
   )
 }
 

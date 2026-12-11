@@ -1,7 +1,7 @@
 // Revision: every question with its model answer, as a list or as flash cards. One lesson or all of them, in order
 // or shuffled. Nothing is marked or saved to the account; the learner's choices and place are kept in this browser.
 import { useEffect, useMemo, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useModuleAccess, useModuleContent } from '../lib/access'
 import { MODULES, audioUrl, type ModuleData } from '../lib/modules'
 import { marksLabel } from '../lib/practice'
@@ -37,7 +37,13 @@ export default function Revision() {
   const params = useParams()
   const { access, module } = useModuleAccess(params.module)
   const data = useModuleContent(access === 'open' || access === 'preview' ? module : null)
-  const [s, setS] = useState<Settings>(() => (module ? load(module) : DEFAULTS))
+  // ?mode=cards or ?mode=list: the button the learner tapped on the module page wins over the saved choice.
+  const [search] = useSearchParams()
+  const [s, setS] = useState<Settings>(() => {
+    const saved = module ? load(module) : DEFAULTS
+    const mode = search.get('mode')
+    return mode === 'cards' || mode === 'list' ? { ...saved, mode } : saved
+  })
   useEffect(() => {
     if (module) localStorage.setItem(key(module), JSON.stringify(s))
   }, [s, module])
