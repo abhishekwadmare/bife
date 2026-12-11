@@ -2,11 +2,12 @@
 // Run: npm run data
 // In CI the bank folders are not there: the script then only confirms the committed JSON exists.
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs'
-import { buildPapers } from './lib/papers.mjs'
+import { buildPapers, buildItaPapers } from './lib/papers.mjs'
 import { join } from 'node:path'
 import { overlap } from './lib/text.mjs'
 
 const CSH_DIR = process.env.CSH_DIR ?? 'D:/Projects/csh'
+const ITA_DIR = process.env.ITA_DIR ?? 'D:/Projects/it admin'
 const OUT = 'src/content'
 
 function buildCsh() {
@@ -137,4 +138,90 @@ function buildCsh() {
   for (const p of out.papers) console.log(`${p.title}: A ${p.A.join(' ')} | B ${p.B.map((g) => g[0].replace(/a$/, '')).join(' ')} | ${p.max} marks`)
 }
 
+
+/** A light tint of a lesson colour (the bank gives only dark + accent). */
+function tint(hex, keep = 0.12) {
+  const n = parseInt(hex.replace('#', ''), 16)
+  const ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(255 - (255 - v) * keep))
+  return '#' + ch.map((v) => v.toString(16).padStart(2, '0')).join('')
+}
+
+// IT Administration (6N0735): bank/data_aligned.json. IDs are frozen in the bank; teacher_note is dropped.
+function buildIta() {
+  const bankFile = join(ITA_DIR, 'bank/data_aligned.json')
+  if (!existsSync(bankFile)) {
+    if (!existsSync(join(OUT, 'ita.json'))) throw new Error(`IT Admin bank not found at ${bankFile} and no src/content/ita.json`)
+    console.log('ita: bank folder not here (CI?); keeping the committed src/content/ita.json')
+    return
+  }
+  const bank = JSON.parse(readFileSync(bankFile, 'utf8'))
+  const pts = (p) => p.map(([text, marks]) => ({ text, marks }))
+  const questions = []
+  const lessons = bank.map((s) => {
+    const n = s.section
+    const A = s.A.map((q) => ({
+      id: `ita.${q.id}`,
+      module: 'ita',
+      lesson: n,
+      part: 'A',
+      lo: q.lo,
+      type: 'short',
+      marks: q.marks,
+      q: q.q,
+      points: pts(q.points),
+      accept: q.accept ?? [],
+      answer: q.answer,
+      pastPaper: (q.exam ?? []).length > 0,
+    }))
+    // Skip the past-paper rebuilds (parts_from): their parts are Part A questions already, and they are the past papers.
+    const B = s.B.filter((b) => !b.parts_from && b.parts.every((p) => p.points)).flatMap((b) =>
+      b.parts.map((p) => ({
+        id: `ita.${b.id}${p.label}`,
+        module: 'ita',
+        lesson: n,
+        part: 'B',
+        lo: b.lo,
+        type: 'structured',
+        marks: p.marks,
+        q: p.q,
+        scenario: b.scenario,
+        group: `ita.${b.id}`,
+        partLabel: p.label,
+        points: pts(p.points),
+        accept: p.accept ?? [],
+        answer: p.answer,
+        pastPaper: (b.exam ?? []).length > 0,
+      })),
+    )
+    // The bank already puts ★ past-paper questions first in each section.
+    questions.push(...A, ...B)
+    return {
+      n,
+      title: s.title,
+      lo: (s.lo ?? []).join(', '),
+      intro: s.intro,
+      theme: s.theme ? { dark: `#${s.theme.dark}`, accent: `#${s.theme.accent}`, tint: tint(`#${s.theme.dark}`) } : null,
+      A: A.map((x) => x.id),
+      B: B.map((x) => x.id),
+    }
+  })
+  const out = {
+    module: 'ita',
+    code: '6N0735',
+    title: 'IT Administration',
+    level: 'Level 6',
+    group: 'NC',
+    exam: { date: '2026-12-22', time: '09:00–11:00', room: 'E3-10' },
+    source: 'D:/Projects/it admin/bank/data_aligned.json',
+    lessons,
+    questions,
+    papers: buildItaPapers(questions),
+  }
+  writeFileSync(join(OUT, 'ita.json'), JSON.stringify(out, null, 1) + '\n')
+  const past = questions.filter((q) => q.pastPaper)
+  console.log(`ita: ${lessons.length} lessons, ${questions.length} questions (${past.length} ★ past paper)`)
+  for (const p of out.papers) console.log(`${p.title}: A ${p.A.join(' ')} | B ${p.B.map((g) => g.join('+')).join(' ')} | ${p.max} marks`)
+}
+
 buildCsh()
+buildIta()

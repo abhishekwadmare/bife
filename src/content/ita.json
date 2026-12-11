@@ -1,0 +1,3674 @@
+{
+ "module": "ita",
+ "code": "6N0735",
+ "title": "IT Administration",
+ "level": "Level 6",
+ "group": "NC",
+ "exam": {
+  "date": "2026-12-22",
+  "time": "09:00–11:00",
+  "room": "E3-10"
+ },
+ "source": "D:/Projects/it admin/bank/data_aligned.json",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Who Runs the Network",
+   "lo": "LO1",
+   "intro": "The people who plan, build, run and fix a computer network: the network architect, engineer, administrator and technician, what each one does, and how the roles overlap in a small business.",
+   "theme": {
+    "dark": "#0B3C49",
+    "accent": "#E76F51",
+    "tint": "#e2e8e9"
+   },
+   "A": [
+    "ita.1.A1",
+    "ita.1.A2",
+    "ita.1.A3",
+    "ita.1.A4",
+    "ita.1.A5",
+    "ita.1.A6",
+    "ita.1.A7",
+    "ita.1.A8",
+    "ita.1.A9",
+    "ita.1.A10",
+    "ita.1.A11",
+    "ita.1.A12"
+   ],
+   "B": [
+    "ita.1.B1a",
+    "ita.1.B1b",
+    "ita.1.B1c",
+    "ita.1.B2a",
+    "ita.1.B2b",
+    "ita.1.B2c"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Server Room",
+   "lo": "LO3, LO14",
+   "intro": "What a server room needs and how to evaluate one for a small business: location and size, power, cooling and damp resistance, fire and flood, physical security, usage policies, cable runs and flexibility for expansion.",
+   "theme": {
+    "dark": "#1A8F8A",
+    "accent": "#F4A259",
+    "tint": "#e4f2f1"
+   },
+   "A": [
+    "ita.2.A1",
+    "ita.2.A2",
+    "ita.2.A3",
+    "ita.2.A4",
+    "ita.2.A5",
+    "ita.2.A6",
+    "ita.2.A7",
+    "ita.2.A8",
+    "ita.2.A9",
+    "ita.2.A10",
+    "ita.2.A11",
+    "ita.2.A12",
+    "ita.2.A13",
+    "ita.2.A14",
+    "ita.2.A15"
+   ],
+   "B": [
+    "ita.2.B1a",
+    "ita.2.B1b",
+    "ita.2.B1c",
+    "ita.2.B2a",
+    "ita.2.B2b",
+    "ita.2.B2c"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Network Media and Cabling",
+   "lo": "LO3, LO14",
+   "intro": "Choosing network media by speed, cost, interference and distance: twisted pair (U.T.P. and S.T.P.), cable categories, plenum cable, fibre optic, Wi-Fi standards and the structured cabling path from wall jack to patch panel to switch.",
+   "theme": {
+    "dark": "#5B6CC9",
+    "accent": "#E76F51",
+    "tint": "#ebedf9"
+   },
+   "A": [
+    "ita.3.A1",
+    "ita.3.A2",
+    "ita.3.A3",
+    "ita.3.A4",
+    "ita.3.A5",
+    "ita.3.A6",
+    "ita.3.A7",
+    "ita.3.A8",
+    "ita.3.A9",
+    "ita.3.A10",
+    "ita.3.A11",
+    "ita.3.A12",
+    "ita.3.A13",
+    "ita.3.A14",
+    "ita.3.A15",
+    "ita.3.A16"
+   ],
+   "B": [
+    "ita.3.B1a",
+    "ita.3.B1b",
+    "ita.3.B1c",
+    "ita.3.B2a",
+    "ita.3.B2b",
+    "ita.3.B2c"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Redundancy, Storage and High Availability",
+   "lo": "LO4",
+   "intro": "How a network keeps running when a part fails: redundancy and single points of failure, availability and M.T.B.F., R.A.I.D. and JBOD, onsite external drives (NAS, USB) and a dedicated server, hardware redundancy, the U.P.S. and virtualisation.",
+   "theme": {
+    "dark": "#8E5BB5",
+    "accent": "#E9C46A",
+    "tint": "#f1ebf6"
+   },
+   "A": [
+    "ita.4.A1",
+    "ita.4.A2",
+    "ita.4.A3",
+    "ita.4.A4",
+    "ita.4.A5",
+    "ita.4.A6",
+    "ita.4.A7",
+    "ita.4.A8",
+    "ita.4.A9",
+    "ita.4.A10",
+    "ita.4.A11",
+    "ita.4.A12",
+    "ita.4.A13",
+    "ita.4.A14",
+    "ita.4.A15",
+    "ita.4.A16"
+   ],
+   "B": [
+    "ita.4.B1a",
+    "ita.4.B1b",
+    "ita.4.B1c",
+    "ita.4.B2a",
+    "ita.4.B2b",
+    "ita.4.B2c"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Backup and Disaster Recovery",
+   "lo": "LO4",
+   "intro": "What a disaster can destroy and how to recover: backup types, onsite and offsite backups (cloud, different building), server imaging and virtual machines, backing up a client-server network, the Disaster Recovery Plan and testing your backups.",
+   "theme": {
+    "dark": "#C0392B",
+    "accent": "#F4A259",
+    "tint": "#f7e7e6"
+   },
+   "A": [
+    "ita.5.A1",
+    "ita.5.A2",
+    "ita.5.A3",
+    "ita.5.A4",
+    "ita.5.A5",
+    "ita.5.A6",
+    "ita.5.A7",
+    "ita.5.A8",
+    "ita.5.A9",
+    "ita.5.A10",
+    "ita.5.A11",
+    "ita.5.A12",
+    "ita.5.A13",
+    "ita.5.A14"
+   ],
+   "B": [
+    "ita.5.B1a",
+    "ita.5.B1b",
+    "ita.5.B1c",
+    "ita.5.B2a",
+    "ita.5.B2b",
+    "ita.5.B2c"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Policies, Procedures and Documentation",
+   "lo": "LO5, LO13",
+   "intro": "The policies and procedures every network needs and how to put them in place: permissions and access to the network, servers and data, acceptable use, software installation, anti-malware, equipment inventories, the network map and documentation, and how to assess a policy's impact and plan its rollout.",
+   "theme": {
+    "dark": "#2E8B57",
+    "accent": "#1A8F8A",
+    "tint": "#e6f1eb"
+   },
+   "A": [
+    "ita.6.A1",
+    "ita.6.A2",
+    "ita.6.A3",
+    "ita.6.A4",
+    "ita.6.A5",
+    "ita.6.A6",
+    "ita.6.A7",
+    "ita.6.A8",
+    "ita.6.A9",
+    "ita.6.A10",
+    "ita.6.A11",
+    "ita.6.A12",
+    "ita.6.A13"
+   ],
+   "B": [
+    "ita.6.B1a",
+    "ita.6.B1b",
+    "ita.6.B1c",
+    "ita.6.B2a",
+    "ita.6.B2b",
+    "ita.6.B2c"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ita.1.A1",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two duties of a network Engineer.",
+   "points": [
+    {
+     "text": "Designs, installs and deploys networks, e.g. configures routers, switches and firewalls",
+     "marks": 1
+    },
+    {
+     "text": "Maintains and troubleshoots production/test networks, working with ISPs, telecoms and vendors to keep them running",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Plans and sets up VLANs and Wi-Fi",
+    "Works with users to bring networks up",
+    "Upgrades network infrastructure"
+   ],
+   "answer": "A network engineer designs, installs and deploys networks: for example, configuring the routers, switches, firewalls and Wi-Fi when a new office is set up. A network engineer also maintains and troubleshoots production and test networks, working with internet service providers, telecoms companies and hardware or software vendors to bring the network up and keep it running.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.1.A2",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two roles that may be performed by a Network Technician.",
+   "points": [
+    {
+     "text": "Sets up, maintains and upgrades network hardware and software (cabling, patching, installing devices)",
+     "marks": 1
+    },
+    {
+     "text": "Troubleshoots faults / first-line support, or reports to management on the need for upgrades",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Creates and maintains present and future network hardware and software",
+    "Tests cables and connections",
+    "Supports users with network problems"
+   ],
+   "answer": "A network technician sets up, maintains and upgrades the network hardware and software, for example running and patching cables, installing switches and replacing faulty parts. A technician also troubleshoots faults as first-line support and prepares reports or presentations to tell management when network resources need upgrading.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.1.A3",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 3,
+   "q": "Give any three examples of tasks carried out by a Network Administrator.",
+   "points": [
+    {
+     "text": "Install, configure and maintain PCs, network equipment and network operating systems",
+     "marks": 1
+    },
+    {
+     "text": "Create user accounts and control system access and security levels",
+     "marks": 1
+    },
+    {
+     "text": "Housekeeping: run backups, monitor performance and recover after a system failure",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Monitor and configure the network to optimise performance and resolve faults",
+    "Provide training and support for system software",
+    "Plan and carry out maintenance and upgrades",
+    "Maintain peripheral devices such as printers and scanners",
+    "Monitor file access"
+   ],
+   "answer": "A network administrator installs, configures and maintains PCs, network equipment and the network operating system. They monitor the network to keep performance high and fix faults, and they set up user accounts and control access and security levels. They also run housekeeping such as system backups and take recovery action if a system fails.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.1.A4",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Why does a business network need people to manage it? Give two reasons.",
+   "points": [
+    {
+     "text": "Someone must plan, build and set up the network, and keep it secure and backed up",
+     "marks": 1
+    },
+    {
+     "text": "Someone must fix faults quickly and plan upgrades as the business grows",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Create user accounts and support users",
+    "Keep downtime low so staff can work"
+   ],
+   "answer": "A network does not run itself: someone must plan, build and set it up, and then keep it secure, backed up and working every day. When something breaks, someone must find and fix the fault quickly, and as the business grows someone must plan upgrades.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A5",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term network architect?",
+   "points": [
+    {
+     "text": "Designs the overall (big-picture) network and its long-term plan",
+     "marks": 1
+    },
+    {
+     "text": "Chooses technologies, standards, security design and budget, working with management",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Plans for future growth",
+    "Does not usually configure devices day to day"
+   ],
+   "answer": "A network architect is the senior person who designs the big picture of a network. They create the long-term plan: which technologies, standards and security design to use, how the network will grow and what it will cost, and they work closely with management. They rarely configure devices day to day.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A6",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a network architect and a network engineer.",
+   "points": [
+    {
+     "text": "Architect: designs the overall network and long-term plan (rarely configures devices)",
+     "marks": 1
+    },
+    {
+     "text": "Engineer: builds, configures and troubleshoots the network from that design",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The network architect designs the big picture: the long-term plan, technologies and budget. The network engineer turns that design into a working network: installing, configuring and troubleshooting the routers, switches and firewalls.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A7",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two security duties of a network administrator.",
+   "points": [
+    {
+     "text": "Creates user accounts and sets access levels / permissions",
+     "marks": 1
+    },
+    {
+     "text": "Controls security: password policy, updates, anti-virus, monitoring file access",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Disables accounts when staff leave",
+    "Reviews security logs"
+   ],
+   "answer": "The administrator creates user accounts and gives each user only the access and permissions they need. They also control security levels, for example setting password policies, keeping anti-virus and updates current and checking who accesses files.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A8",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by housekeeping in the work of a network administrator? Give an example.",
+   "points": [
+    {
+     "text": "Regular routine tasks that keep the network running smoothly",
+     "marks": 1
+    },
+    {
+     "text": "Example, e.g. system backups, setting up user accounts, monitoring file access",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Clearing old files / checking disk space",
+    "Checking logs"
+   ],
+   "answer": "Housekeeping means the regular routine jobs that keep the network tidy, safe and working. Examples are running and checking the nightly backups, setting up and removing user accounts and monitoring file access and disk space.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A9",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a network administrator and a network technician.",
+   "points": [
+    {
+     "text": "Administrator: runs the network day to day (accounts, access, security, backups, performance)",
+     "marks": 1
+    },
+    {
+     "text": "Technician: hands-on support (cabling, hardware setup and repair, first-line fixes)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "The technician often reports to the administrator"
+   ],
+   "answer": "The network administrator manages the day-to-day running of the network: user accounts, access, security, backups and performance. The network technician does the hands-on support work: cabling, patching, setting up and repairing hardware and first-line troubleshooting.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A10",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "A switch in the office stops working. Which role would normally replace it, and which role would check that the network is performing correctly afterwards?",
+   "points": [
+    {
+     "text": "Technician replaces the switch",
+     "marks": 1
+    },
+    {
+     "text": "Administrator monitors/checks network performance afterwards",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Engineer, if the switch needs new configuration (VLANs)"
+   ],
+   "answer": "The network technician would normally replace the faulty switch and re-patch the cables. The network administrator would then monitor the network to check that performance is back to normal and users can work.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A11",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "A company is planning a new office that will open in two years. Which network role leads this work? Give a reason.",
+   "points": [
+    {
+     "text": "Network architect",
+     "marks": 1
+    },
+    {
+     "text": "Reason: long-term design, technologies, budget and growth",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The network architect leads the work. Planning a new office is long-term, big-picture design: choosing technologies, the layout, the budget and room for growth.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.A12",
+   "module": "ita",
+   "lesson": 1,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why one person may carry out several network roles in a small business.",
+   "points": [
+    {
+     "text": "A small business cannot afford (or need) a separate person for each role",
+     "marks": 1
+    },
+    {
+     "text": "The network is small, so one IT person can plan, build, run and fix it (with outside help when needed)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A small business, such as a 40-person accountancy firm, cannot afford a separate architect, engineer, administrator and technician. The network is small enough that one IT person can plan, install, run and fix it, perhaps with help from an outside IT company for bigger projects.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B1a",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe the role of a network architect and a network engineer in the firm.",
+   "scenario": "A 40-person accountancy firm is growing and wants to hire IT staff to look after its network.",
+   "group": "ita.1.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Architect: designs the long-term plan for the network",
+     "marks": 1
+    },
+    {
+     "text": "Architect: chooses technologies, standards, security and budget with management",
+     "marks": 1
+    },
+    {
+     "text": "Engineer: designs/installs and configures routers, switches, firewalls",
+     "marks": 1
+    },
+    {
+     "text": "Engineer: maintains and troubleshoots, working with ISPs and vendors",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The network architect designs the big picture: a long-term plan for the network, the technologies and standards to use, the security design and the budget, agreed with management. The network engineer builds that design: installing and configuring routers, switches, firewalls and Wi-Fi, and troubleshooting the network with the ISP and vendors.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B1b",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Give three examples of tasks carried out by a Network Administrator.",
+   "scenario": "A 40-person accountancy firm is growing and wants to hire IT staff to look after its network.",
+   "group": "ita.1.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "User accounts, access and security levels",
+     "marks": 1
+    },
+    {
+     "text": "Backups / housekeeping",
+     "marks": 1
+    },
+    {
+     "text": "Monitor performance and resolve faults",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Install and maintain PCs and network operating systems",
+    "Training and support",
+    "Plan upgrades",
+    "Maintain printers and scanners"
+   ],
+   "answer": "Create user accounts and set access and security levels. Run housekeeping such as backups and monitor file access. Monitor the network to optimise performance and fix faults.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B1c",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three roles that may be performed by a Network Technician.",
+   "scenario": "A 40-person accountancy firm is growing and wants to hire IT staff to look after its network.",
+   "group": "ita.1.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Set up / maintain / upgrade hardware and cabling",
+     "marks": 1
+    },
+    {
+     "text": "Troubleshoot faults, first-line support",
+     "marks": 1
+    },
+    {
+     "text": "Report to management on the need for upgrades",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Install and update network software"
+   ],
+   "answer": "Set up, maintain and upgrade network hardware such as switches and cabling. Troubleshoot faults and give first-line support to users. Report to management on when the network needs upgrading.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B2a",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 4,
+   "q": "For each of the four jobs, name the network role that would normally do it.",
+   "scenario": "The firm's IT manager gets four jobs on Monday: a new office floor must be planned for next year; a switch has failed; a new accountant starts today; the firewall needs a new rule for a cloud app.",
+   "group": "ita.1.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "New floor plan: architect",
+     "marks": 1
+    },
+    {
+     "text": "Failed switch: technician",
+     "marks": 1
+    },
+    {
+     "text": "New accountant's account: administrator",
+     "marks": 1
+    },
+    {
+     "text": "Firewall rule: engineer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Firewall rule: administrator (in small firms)"
+   ],
+   "answer": "Planning the new floor: network architect. Replacing the failed switch: network technician. Setting up the new accountant: network administrator. The new firewall rule: network engineer.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B2b",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain why these roles often overlap in a small business.",
+   "scenario": "The firm's IT manager gets four jobs on Monday: a new office floor must be planned for next year; a switch has failed; a new accountant starts today; the firewall needs a new rule for a cloud app.",
+   "group": "ita.1.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Cost: cannot afford a specialist for each role",
+     "marks": 1
+    },
+    {
+     "text": "The network is small, so one person can do several roles",
+     "marks": 1
+    },
+    {
+     "text": "Outside contractors can be used for big jobs",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A small business cannot afford four specialists, and its network is small enough for one or two people. So the same IT person may plan, install, run and fix the network. Big projects may be given to an outside IT company.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.1.B2c",
+   "module": "ita",
+   "lesson": 1,
+   "part": "B",
+   "lo": "LO1",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three duties of the network administrator after the switch has been replaced.",
+   "scenario": "The firm's IT manager gets four jobs on Monday: a new office floor must be planned for next year; a switch has failed; a new accountant starts today; the firewall needs a new rule for a cloud app.",
+   "group": "ita.1.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Check users can connect and work again",
+     "marks": 1
+    },
+    {
+     "text": "Monitor performance",
+     "marks": 1
+    },
+    {
+     "text": "Update documentation (inventory, network map, change log)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Check the switch configuration is backed up"
+   ],
+   "answer": "Check that every user can log in and reach the servers and printers again. Monitor the network's performance to make sure it is back to normal. Update the documentation, such as the equipment inventory and network map, with the new switch.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A1",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 4,
+   "q": "Describe briefly any four factors to be considered when designing a server room for a network.",
+   "points": [
+    {
+     "text": "Size: space for racks, staff and future expansion",
+     "marks": 1
+    },
+    {
+     "text": "Power supply requirements: enough power, dedicated circuits, U.P.S.",
+     "marks": 1
+    },
+    {
+     "text": "Heat / cooling: dedicated air conditioning",
+     "marks": 1
+    },
+    {
+     "text": "Humidity / damp: about 40–60% relative humidity",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cost",
+    "Physical security (locked door, access control)",
+    "Location (not a basement, away from water pipes)",
+    "Fire detection and suppression",
+    "Cable runs"
+   ],
+   "answer": "Size: the room must hold the racks with space for staff to work and for growth. Power supply: enough power on dedicated circuits, with a U.P.S. Cooling: dedicated air conditioning to remove the heat from the equipment. Humidity: kept at about 40–60% so there is no static or condensation. Physical security and cost also matter.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.2.A2",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term rack unit (U)?",
+   "points": [
+    {
+     "text": "The standard unit of height for rack equipment",
+     "marks": 1
+    },
+    {
+     "text": "1U = 1.75 in (44.45 mm); a full rack is usually 42U",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A rack unit (U) is the standard measure of height for equipment in a server rack. 1U is 1.75 inches (44.45 mm); a full-height rack is usually 42U, so a 2U server takes two units of space.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A3",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two things to consider when choosing the location of a server room.",
+   "points": [
+    {
+     "text": "Away from flood risk: not a basement, not under water pipes",
+     "marks": 1
+    },
+    {
+     "text": "Central for cable runs / no outside windows / delivery access / strong floor",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Floor strong enough for the racks",
+    "Away from public areas"
+   ],
+   "answer": "It should not be in a basement or under water pipes, where it could flood. It should be central in the building so cable runs to every floor are short, with no outside windows and easy access to deliver equipment.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A4",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by flexibility for expansion when designing a server room?",
+   "points": [
+    {
+     "text": "The room can grow with the business without rebuilding",
+     "marks": 1
+    },
+    {
+     "text": "Spare space, power, cooling and cable capacity",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The room is designed so the business can grow without moving or rebuilding it. There should be spare space for extra racks, spare power and cooling capacity and room to add cables later.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A5",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two power supply requirements of a server room.",
+   "points": [
+    {
+     "text": "Enough power for all devices plus growth, on dedicated circuits",
+     "marks": 1
+    },
+    {
+     "text": "Protected by a U.P.S. / generator / surge protection",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Servers with redundant (dual) power supplies",
+    "PDUs in each rack"
+   ],
+   "answer": "There must be enough power for every device plus room to grow, supplied on dedicated circuits so other office equipment cannot trip them. The equipment must be protected by a U.P.S. (and a generator for long outages) and surge protection.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A6",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why a server room needs dedicated air conditioning.",
+   "points": [
+    {
+     "text": "The equipment produces a lot of heat, 24/7",
+     "marks": 1
+    },
+    {
+     "text": "Overheating causes failures; office units cannot run non-stop / remove enough heat",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Servers and switches turn nearly all the power they use into heat, and they run 24 hours a day. An ordinary office unit is not designed to run non-stop or remove that much heat, and overheating causes failures and shortens equipment life.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A7",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "State the recommended temperature range and relative humidity range for a server room.",
+   "points": [
+    {
+     "text": "Temperature about 18–27 °C",
+     "marks": 1
+    },
+    {
+     "text": "Relative humidity about 40–60%",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Around 20–24 °C as a target"
+   ],
+   "answer": "Temperature: about 18–27 °C (the ASHRAE recommended range). Relative humidity: about 40–60%.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A8",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain what can happen to network equipment if the humidity in a server room is too low or too high.",
+   "points": [
+    {
+     "text": "Too low (dry): static electricity can damage components",
+     "marks": 1
+    },
+    {
+     "text": "Too high (damp): condensation, short circuits and corrosion",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "If the air is too dry, static electricity builds up and a discharge can damage components. If it is too damp, water condenses on the equipment, causing short circuits and corrosion.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A9",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the hot aisle / cold aisle layout.",
+   "points": [
+    {
+     "text": "Rack fronts face a cold aisle (cool air in), backs face a hot aisle (hot air out)",
+     "marks": 1
+    },
+    {
+     "text": "Hot and cold air are kept apart, so cooling is more efficient",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Blanking panels fill empty rack spaces so hot air does not loop back"
+   ],
+   "answer": "Racks are placed in rows so that the fronts of two rows face each other across a cold aisle, where cool air is supplied, and their backs face each other across a hot aisle, where hot exhaust air is taken away. Hot and cold air do not mix, so cooling works better.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A10",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two ways of making a server room damp resistant.",
+   "points": [
+    {
+     "text": "Location away from water (no basement, no pipes overhead)",
+     "marks": 1
+    },
+    {
+     "text": "Humidity control / dehumidifier / leak detection / raised floor",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Sealed walls and floor"
+   ],
+   "answer": "Choose a room away from water: not a basement or under pipes, toilets or kitchens. Control humidity with dedicated air conditioning / dehumidifiers, and fit leak detection under a raised floor.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A11",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why a gas (clean-agent) fire suppression system is used in a server room instead of water sprinklers.",
+   "points": [
+    {
+     "text": "Water would damage the electrical equipment and data",
+     "marks": 1
+    },
+    {
+     "text": "Gas puts out the fire without damaging electronics / leaves no residue",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "CO2 extinguishers for electrical fires"
+   ],
+   "answer": "Water conducts electricity and would destroy the servers and their data. A clean-agent gas puts out the fire without damaging the electronics and leaves no residue, so the equipment can often keep working.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A12",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two physical security measures for a server room.",
+   "points": [
+    {
+     "text": "Locked door with access control (key card, PIN, biometrics)",
+     "marks": 1
+    },
+    {
+     "text": "CCTV / visitor log / locked racks / no windows",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A locked door with access control, such as a key card, PIN or fingerprint reader, so only authorised staff get in. CCTV and a visitor log record who enters, and the racks themselves can be locked.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A13",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two rules that could be included in a server room usage policy.",
+   "points": [
+    {
+     "text": "Rule 1, e.g. only authorised staff; visitors sign in and are escorted",
+     "marks": 1
+    },
+    {
+     "text": "Rule 2, e.g. no food or drink / no storage / keep cables tidy / door kept locked",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Regular checks of the room"
+   ],
+   "answer": "Only authorised IT staff may enter, and every visitor must sign in and be accompanied. No food or drink is allowed in the room, and nothing may be stored there.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A14",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two good practices for cable runs in a server room.",
+   "points": [
+    {
+     "text": "Label both ends; terminate runs at patch panels",
+     "marks": 1
+    },
+    {
+     "text": "Use cable trays, keep away from power, leave room to add cables",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Test cables after installation"
+   ],
+   "answer": "Every cable run is labelled at both ends and arrives at a patch panel in the rack, so it is easy to trace. Cables are kept tidy in cable trays, away from power cables, with spare capacity to add cables later.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.A15",
+   "module": "ita",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO14",
+   "type": "short",
+   "marks": 2,
+   "q": "A small firm keeps its server in a store cupboard with a window and no air conditioning. Identify two problems and suggest how to fix each.",
+   "points": [
+    {
+     "text": "Window: security risk and heat; fix by moving or securing/blocking it",
+     "marks": 1
+    },
+    {
+     "text": "No cooling: overheating; fix with dedicated air conditioning and sensors",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "No lock: add access control",
+    "Cupboard too small: no room to grow"
+   ],
+   "answer": "The window is a security risk and lets in sunlight and heat: move to a room with no outside window, or block and secure it. With no air conditioning the server will overheat: fit dedicated air conditioning with a temperature sensor.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B1a",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 4,
+   "q": "Evaluate the cupboard as a server room: identify four problems and explain why each matters.",
+   "scenario": "A 40-person accountancy firm keeps its server, switch and router in a ground-floor store cupboard. It has an outside window, a normal door lock, no air conditioning, a water pipe across the ceiling and boxes of paper on the floor.",
+   "group": "ita.2.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Window: break-in risk and heat from the sun",
+     "marks": 1
+    },
+    {
+     "text": "No cooling: overheating and failures",
+     "marks": 1
+    },
+    {
+     "text": "Water pipe: flood / leak damage",
+     "marks": 1
+    },
+    {
+     "text": "Paper boxes: fire risk / blocks airflow",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Weak lock: anyone with a key can enter",
+    "No room to grow",
+    "No U.P.S."
+   ],
+   "answer": "The window is a security risk and lets in heat. No air conditioning: the equipment will overheat and fail. The water pipe could leak onto the equipment. The boxes of paper are a fire risk and block airflow. The normal lock gives weak physical security.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B1b",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three improvements to the environment of the room.",
+   "scenario": "A 40-person accountancy firm keeps its server, switch and router in a ground-floor store cupboard. It has an outside window, a normal door lock, no air conditioning, a water pipe across the ceiling and boxes of paper on the floor.",
+   "group": "ita.2.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Dedicated air conditioning with temperature/humidity sensors",
+     "marks": 1
+    },
+    {
+     "text": "Remove the water risk: move room or pipe, leak detection",
+     "marks": 1
+    },
+    {
+     "text": "Fire protection: detection, gas suppression, no storage",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Add a U.P.S. and surge protection"
+   ],
+   "answer": "Fit dedicated air conditioning to keep it at about 18–27 °C and 40–60% humidity, with sensors and alerts. Move the pipe or the room, and add leak detection. Add smoke detection and gas suppression, and remove all stored paper.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B1c",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three rules for a server room usage policy.",
+   "scenario": "A 40-person accountancy firm keeps its server, switch and router in a ground-floor store cupboard. It has an outside window, a normal door lock, no air conditioning, a water pipe across the ceiling and boxes of paper on the floor.",
+   "group": "ita.2.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Authorised staff only; visitors sign in and are escorted",
+     "marks": 1
+    },
+    {
+     "text": "No food, drink or storage",
+     "marks": 1
+    },
+    {
+     "text": "Tidy, labelled cables and regular checks",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Only authorised IT staff may enter, using a key card; visitors sign a log and are escorted. No food, drink or storage is allowed in the room. Cables must be kept tidy and labelled, and the room is checked regularly.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B2a",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four power supply requirements for the new server room.",
+   "scenario": "The firm is building a new server room for two racks of equipment.",
+   "group": "ita.2.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Enough capacity for all devices plus growth",
+     "marks": 1
+    },
+    {
+     "text": "Dedicated circuits",
+     "marks": 1
+    },
+    {
+     "text": "U.P.S. (and generator for long outages)",
+     "marks": 1
+    },
+    {
+     "text": "PDUs / redundant PSUs / surge protection",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Enough power for every device with room to grow. Dedicated circuits for the server room only. A U.P.S. to keep the equipment running through short outages, with a generator for long ones. PDUs in each rack and servers with redundant power supplies, plus surge protection.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B2b",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three ways of keeping the equipment at the right temperature.",
+   "scenario": "The firm is building a new server room for two racks of equipment.",
+   "group": "ita.2.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Dedicated air conditioning",
+     "marks": 1
+    },
+    {
+     "text": "Hot aisle / cold aisle, blanking panels",
+     "marks": 1
+    },
+    {
+     "text": "Temperature sensors with alerts",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Raised floor for cool air",
+    "Keep the door closed"
+   ],
+   "answer": "Dedicated air conditioning that runs 24/7. A hot aisle / cold aisle layout with blanking panels so hot and cold air do not mix. Temperature sensors that alert the administrator if the room gets too hot.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.2.B2c",
+   "module": "ita",
+   "lesson": 2,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three ways the room can be protected against fire, flood and dust.",
+   "scenario": "The firm is building a new server room for two racks of equipment.",
+   "group": "ita.2.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Fire: detection and gas suppression",
+     "marks": 1
+    },
+    {
+     "text": "Flood: location, raised floor, leak detection",
+     "marks": 1
+    },
+    {
+     "text": "Dust: sealed room, filters, cleaning, no storage",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Fire: smoke detectors and a gas (clean-agent) suppression system, not water sprinklers. Flood: not in a basement or under pipes, with a raised floor and leak detection. Dust: a sealed room with filtered air, kept clean, with no storage.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A1",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe any 2 key differences between Fibre Optic cable and Cat 6 cable.",
+   "points": [
+    {
+     "text": "Distance: fibre goes much further (km) than Cat 6 (100 m maximum)",
+     "marks": 1
+    },
+    {
+     "text": "Speed/interference: fibre is faster and immune to electrical interference; Cat 6 is copper and is not",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Fibre uses light, Cat 6 uses electrical signals",
+    "Fibre is dearer and harder to install/terminate",
+    "Fibre is harder to tap (more secure)"
+   ],
+   "answer": "Fibre optic cable carries data as light through glass, so it is much faster and goes much further: kilometres, compared with 100 m for Cat 6 (which runs 10 Gbps only up to about 55 m). Fibre is also immune to electrical interference, while Cat 6 is copper and can be affected by it; but fibre costs more and is harder to terminate.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.3.A2",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe the key differences between Cat 5e and Cat 6 cable.",
+   "points": [
+    {
+     "text": "Speed/frequency: Cat 5e 1 Gbps at 100 MHz; Cat 6 up to 10 Gbps (to ~55 m) at 250 MHz",
+     "marks": 1
+    },
+    {
+     "text": "Construction: Cat 6 has tighter twists and a spline, less crosstalk; thicker and dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Both have a 100 m maximum run at 1 Gbps",
+    "Cat 6 is better for future growth"
+   ],
+   "answer": "Cat 6 supports higher performance: 250 MHz and up to 10 Gbps over about 55 m, while Cat 5e supports 100 MHz and up to 1 Gbps (both 100 m). Cat 6 is built to a tighter standard, with tighter twists and often a plastic spline separating the pairs, so it has less crosstalk, but it is thicker and costs more.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.3.A3",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain the relevance of the terms 802.11ac and 802.11ax.",
+   "points": [
+    {
+     "text": "802.11ac = Wi-Fi 5: 5 GHz, up to about 6.9 Gbps (theoretical)",
+     "marks": 1
+    },
+    {
+     "text": "802.11ax = Wi-Fi 6/6E: 2.4/5 (+6) GHz, up to about 9.6 Gbps (theoretical), better in busy areas",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Both are wireless standards from the IEEE"
+   ],
+   "answer": "Both are IEEE 802.11 standards for wireless (Wi-Fi) networking. 802.11ac is Wi-Fi 5: it uses the 5 GHz band with a theoretical maximum of about 6.9 Gbps. 802.11ax is Wi-Fi 6 (Wi-Fi 6E adds the 6 GHz band): it uses 2.4 and 5 GHz with a theoretical maximum of about 9.6 Gbps and works better with many devices.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.3.A4",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "In relation to network cabling, explain the difference between plenum cabling and U.T.P. cabling.",
+   "points": [
+    {
+     "text": "Plenum cable: fire-retardant, low-smoke jacket, used in plenum (air-handling) spaces",
+     "marks": 1
+    },
+    {
+     "text": "Standard U.T.P. (PVC jacket) gives off toxic fumes when alight, so it is not suitable there",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Plenum cable costs more"
+   ],
+   "answer": "Plenum cabling has a fire-retardant, low-smoke jacket and is used where fire-resistant cable is required, such as the plenum air space above a suspended ceiling or under a raised floor. Standard U.T.P. (Unshielded Twisted Pair) cable has a PVC jacket that gives off toxic fumes when it burns, so it is not suitable in those spaces.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.3.A5",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a patch panel and a switch in a network installation.",
+   "points": [
+    {
+     "text": "Patch panel: passive; terminates the cable runs from the wall jacks in the comms cabinet",
+     "marks": 1
+    },
+    {
+     "text": "Switch: active; reads each frame/packet and forwards it to the right destination port",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Patch cords connect patch panel ports to switch ports",
+    "A switch uses MAC addresses"
+   ],
+   "answer": "A patch panel is passive: it is where the cable runs from the wall jacks are terminated in the communications cabinet, so they can be labelled and patched. A switch is active: it reads the destination (MAC) address of each frame it receives and forwards it only to the port where that device is connected.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.3.A6",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two factors to consider when choosing network media.",
+   "points": [
+    {
+     "text": "Factor 1 explained, e.g. speed (bandwidth needed)",
+     "marks": 1
+    },
+    {
+     "text": "Factor 2 explained, e.g. distance (100 m copper limit)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cost of cable and installation",
+    "Interference (EMI) in the area",
+    "Ease of installation",
+    "Security"
+   ],
+   "answer": "Speed: the media must carry data fast enough for the users, e.g. 1 Gbps to desks and 10 Gbps between switches. Distance: copper twisted pair is limited to 100 m, so longer runs need fibre. Cost and interference also matter.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A7",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why the wires in twisted pair cable are twisted.",
+   "points": [
+    {
+     "text": "Twisting cancels interference (EMI) and crosstalk between pairs",
+     "marks": 1
+    },
+    {
+     "text": "Cleaner signal: fewer errors, higher speeds",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Twisting each pair of wires together cancels out electromagnetic interference from outside and crosstalk from the neighbouring pairs. This keeps the signal clean, so data can travel faster and with fewer errors.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A8",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between U.T.P. and S.T.P. cable.",
+   "points": [
+    {
+     "text": "U.T.P. = Unshielded Twisted Pair: no shielding, cheaper, most common",
+     "marks": 1
+    },
+    {
+     "text": "S.T.P. = Shielded Twisted Pair: foil/braid shield, better against interference, dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "S.T.P. used near machinery or power cables"
+   ],
+   "answer": "U.T.P. (Unshielded Twisted Pair) has no metal shielding; it is cheap, flexible and used in most offices. S.T.P. (Shielded Twisted Pair) has foil or braid shielding around the pairs, giving better protection from interference, but it costs more and must be earthed.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A9",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is the maximum length of a twisted-pair Ethernet cable run, and what happens if it is exceeded?",
+   "points": [
+    {
+     "text": "100 m (90 m permanent link + patch cords)",
+     "marks": 1
+    },
+    {
+     "text": "Signal weakens (attenuation): errors or no link",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Use fibre or a switch to go further"
+   ],
+   "answer": "The maximum is 100 metres (90 m permanent link plus patch cords). Beyond that the signal becomes too weak (attenuation), causing errors, slow speeds or a link that does not work.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A10",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between Cat 6 and Cat 6a cable.",
+   "points": [
+    {
+     "text": "Cat 6: 10 Gbps only to about 55 m, 250 MHz",
+     "marks": 1
+    },
+    {
+     "text": "Cat 6a: 10 Gbps to 100 m, 500 MHz; thicker and dearer",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Cat 6 carries 10 Gbps only up to about 55 m and is rated to 250 MHz. Cat 6a (augmented) carries 10 Gbps the full 100 m and is rated to 500 MHz, but it is thicker and dearer.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A11",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term plenum space?",
+   "points": [
+    {
+     "text": "Air space above a suspended ceiling / below a raised floor",
+     "marks": 1
+    },
+    {
+     "text": "Used for air circulation, so cables there must be plenum-rated (fire-retardant, low smoke)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A plenum space is the air space above a suspended ceiling or below a raised floor that is used to circulate air for heating and air conditioning. Because smoke from a fire would spread through it, cables there must be plenum-rated.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A12",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between single-mode and multimode fibre.",
+   "points": [
+    {
+     "text": "Single-mode: thin core, one light path (laser), long distances (km)",
+     "marks": 1
+    },
+    {
+     "text": "Multimode: wider core, many paths, shorter (few hundred metres), cheaper",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Single-mode fibre has a very thin core and a laser sends light down one path, so it carries data for kilometres or tens of kilometres. Multimode fibre has a wider core where light takes many paths, so it reaches only a few hundred metres at 10 Gbps, but it is cheaper.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A13",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two advantages of fibre optic cable over copper cable.",
+   "points": [
+    {
+     "text": "Immune to electrical interference (EMI)",
+     "marks": 1
+    },
+    {
+     "text": "Faster / much longer distances / more secure",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Fibre is immune to electrical interference because it carries light, not electricity. It is also much faster and goes much further than copper (kilometres instead of 100 m), and it is hard to tap.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A14",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is 802.11be, and give one way it improves on earlier Wi-Fi?",
+   "points": [
+    {
+     "text": "802.11be = Wi-Fi 7 (2.4/5/6 GHz)",
+     "marks": 1
+    },
+    {
+     "text": "Improvement, e.g. up to ~46 Gbps theoretical / 320 MHz channels / several bands at once",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Lower latency"
+   ],
+   "answer": "802.11be is Wi-Fi 7, the newest Wi-Fi standard, using the 2.4, 5 and 6 GHz bands. It is much faster (theoretical maximum about 46 Gbps), using wider 320 MHz channels and connecting over several bands at once.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A15",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between the 2.4 GHz and 5 GHz Wi-Fi bands.",
+   "points": [
+    {
+     "text": "2.4 GHz: longer range, better through walls, but slower and more interference",
+     "marks": 1
+    },
+    {
+     "text": "5 GHz: faster, more channels, but shorter range",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "2.4 GHz has a longer range and passes through walls better, but it is slower and more crowded, with more interference. 5 GHz is faster with more channels, but its range is shorter and walls block it more.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.A16",
+   "module": "ita",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO3",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term structured cabling?",
+   "points": [
+    {
+     "text": "A standard, organised cabling system: wall jack → cable run → patch panel → patch cord → switch",
+     "marks": 1
+    },
+    {
+     "text": "Labelled and tested, so moves and changes are easy",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Structured cabling is a standard, organised way of cabling a building: cable runs go from each wall jack to a patch panel in the communications cabinet, and short patch cords connect the patch panel to the switch. Every run is labelled and tested, so changes are easy.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B1a",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four factors the firm should consider when choosing the network media.",
+   "scenario": "The accountancy firm is moving into two buildings 400 m apart, and must cable both of them.",
+   "group": "ita.3.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Speed / bandwidth needed",
+     "marks": 1
+    },
+    {
+     "text": "Distance (100 m copper limit)",
+     "marks": 1
+    },
+    {
+     "text": "Interference (EMI)",
+     "marks": 1
+    },
+    {
+     "text": "Cost of cable and installation",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Ease of installation",
+    "Security",
+    "Future growth"
+   ],
+   "answer": "Speed: how much bandwidth the users and servers need. Distance: copper is limited to 100 m, so the 400 m link needs fibre. Interference: electrical noise near power cables or machinery affects copper but not fibre. Cost: fibre and Cat 6a cost more than Cat 6.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B1b",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 3,
+   "q": "Recommend a media type for the link between the two buildings and justify your choice.",
+   "scenario": "The accountancy firm is moving into two buildings 400 m apart, and must cable both of them.",
+   "group": "ita.3.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Fibre optic",
+     "marks": 1
+    },
+    {
+     "text": "Copper's 100 m limit is exceeded; fibre goes hundreds of metres/km",
+     "marks": 1
+    },
+    {
+     "text": "Immune to interference; fast (10 Gbps+)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Fibre optic cable (multimode is enough for 400 m at 10 Gbps; single-mode for longer). Copper cannot go 400 m (100 m limit). Fibre is also immune to interference and lightning-induced surges between buildings.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B1c",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO14",
+   "type": "structured",
+   "marks": 3,
+   "q": "The cables to the desks run above a suspended ceiling used for air circulation. Explain what type of cable must be used there and why.",
+   "scenario": "The accountancy firm is moving into two buildings 400 m apart, and must cable both of them.",
+   "group": "ita.3.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Plenum-rated cable",
+     "marks": 1
+    },
+    {
+     "text": "The ceiling is a plenum (air-handling) space: smoke would spread",
+     "marks": 1
+    },
+    {
+     "text": "Plenum jacket is fire-retardant, low-smoke; PVC gives toxic fumes",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Plenum-rated cable must be used. The ceiling void is a plenum space used for air circulation, so smoke from a fire would spread through the building. Plenum cable has a fire-retardant, low-smoke jacket; standard PVC cable gives off toxic fumes when it burns.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B2a",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 4,
+   "q": "Explain the relevance of the terms 802.11ac and 802.11ax to the firm's choice of access points.",
+   "scenario": "The firm wants Wi-Fi throughout its office for laptops and visitors.",
+   "group": "ita.3.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Both are IEEE 802.11 wireless standards",
+     "marks": 1
+    },
+    {
+     "text": "802.11ac = Wi-Fi 5, 5 GHz, ~6.9 Gbps theoretical",
+     "marks": 1
+    },
+    {
+     "text": "802.11ax = Wi-Fi 6/6E, ~9.6 Gbps theoretical, better with many devices",
+     "marks": 1
+    },
+    {
+     "text": "Recommendation: 802.11ax or newer",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Wi-Fi 7 (802.11be) as a future-proof choice"
+   ],
+   "answer": "Both are IEEE wireless standards. 802.11ac is Wi-Fi 5: 5 GHz, up to about 6.9 Gbps theoretical. 802.11ax is Wi-Fi 6/6E: 2.4 and 5 GHz (6E adds 6 GHz), up to about 9.6 Gbps theoretical. The firm should buy 802.11ax (or newer) access points, because they are faster and handle many devices better.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B2b",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe the difference between the 2.4 GHz, 5 GHz and 6 GHz bands.",
+   "scenario": "The firm wants Wi-Fi throughout its office for laptops and visitors.",
+   "group": "ita.3.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "2.4 GHz: long range, slower, crowded",
+     "marks": 1
+    },
+    {
+     "text": "5 GHz: faster, shorter range",
+     "marks": 1
+    },
+    {
+     "text": "6 GHz: fastest, least interference, shortest range, newer devices only",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "2.4 GHz: longest range, best through walls, but slowest and most crowded. 5 GHz: faster with more channels, shorter range. 6 GHz (Wi-Fi 6E/7): fastest and least crowded, but shortest range and needs newer devices.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.3.B2c",
+   "module": "ita",
+   "lesson": 3,
+   "part": "B",
+   "lo": "LO3",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three causes of poor Wi-Fi performance and how each can be reduced.",
+   "scenario": "The firm wants Wi-Fi throughout its office for laptops and visitors.",
+   "group": "ita.3.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Distance: more access points",
+     "marks": 1
+    },
+    {
+     "text": "Walls/obstacles: better placement",
+     "marks": 1
+    },
+    {
+     "text": "Interference: change channel / use 5 or 6 GHz",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Too many users on one access point: add access points"
+   ],
+   "answer": "Distance from the access point: add more access points. Walls and metal blocking the signal: place access points well, e.g. on ceilings in open areas. Interference from neighbouring networks or microwaves: choose clear channels or use 5/6 GHz.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A1",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give a description of R.A.I.D. in a network system.",
+   "points": [
+    {
+     "text": "Full name: Redundant Array of Independent Disks: several disks working together as one drive",
+     "marks": 1
+    },
+    {
+     "text": "Names and explains a level, e.g. R.A.I.D. 1 = mirroring: the same data on two disks, so the data survives if one disk fails",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Redundant Array of Inexpensive Disks (the original name)",
+    "R.A.I.D. 0 = striping across disks for speed (no redundancy)",
+    "R.A.I.D. 5 = striping with parity, survives one disk failure",
+    "Purpose: redundancy / fault tolerance so the server keeps working when a disk fails"
+   ],
+   "answer": "R.A.I.D. stands for Redundant Array of Independent Disks. Several physical hard disks are joined together so the server sees them as one drive. Depending on the R.A.I.D. level this gives redundancy (the data survives if a disk fails) and/or more speed. For example, R.A.I.D. 1 is mirroring: the same data is written to two disks, so if one disk fails the other still holds all the data.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A2",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term R.A.I.D. and explain what is meant by R.A.I.D. 1?",
+   "points": [
+    {
+     "text": "R.A.I.D. = Redundant Array of Independent Disks: several disks working as one unit for redundancy and/or speed",
+     "marks": 1
+    },
+    {
+     "text": "R.A.I.D. 1 = mirroring: the same data is written to two disks, so if one disk fails the other still has all the data",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "R.A.I.D. 1 needs at least two disks and only half the total space is usable",
+    "R.A.I.D. 1 gives fault tolerance for one disk failure"
+   ],
+   "answer": "R.A.I.D. (Redundant Array of Independent Disks) means several hard disks working together as one unit, to protect data and/or improve speed. R.A.I.D. 1 is mirroring: every piece of data is written to two disks at the same time, so each disk is an exact copy of the other. If one disk fails, the server keeps running from the other disk and no data is lost.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A3",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term JBOD?",
+   "points": [
+    {
+     "text": "Full name: Just a Bunch Of Disks: several disks used separately or joined (spanned) into one large volume",
+     "marks": 1
+    },
+    {
+     "text": "No R.A.I.D. / no redundancy: if one disk fails, its data is lost",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Uses the full capacity of every disk (nothing is lost to mirroring or parity)",
+    "Disks of different sizes can be combined",
+    "Also called spanning or a spanned volume"
+   ],
+   "answer": "JBOD stands for Just a Bunch Of Disks. The disks are not set up as a R.A.I.D. array: each disk is used on its own, or the disks are joined (spanned) into one large volume. There is no striping, mirroring or parity, so there is no redundancy: if a disk fails, the data on it is lost (and with spanning the whole volume can be lost).",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A4",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly how virtualization can be used in the optimization of resources in a server room environment.",
+   "points": [
+    {
+     "text": "A number of virtual servers (virtual machines) can run on one physical host using a hypervisor",
+     "marks": 1
+    },
+    {
+     "text": "Only one physical machine is needed, saving the cost of hardware, power, cooling and space",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Better use of the host's CPU and RAM (old servers sit mostly idle)",
+    "New servers can be created quickly without buying hardware",
+    "Snapshots and VM backups make recovery faster"
+   ],
+   "answer": "With virtualisation, software called a hypervisor runs several virtual servers (virtual machines) on one physical server. For example, a file server, print server and email server can all run on one host instead of three separate machines. This means fewer physical machines are needed, which saves money on hardware, electricity, cooling and rack space in the server room.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A5",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term U.P.S. and describe its purpose.",
+   "points": [
+    {
+     "text": "Full name: Uninterruptible Power Supply",
+     "marks": 1
+    },
+    {
+     "text": "Purpose: keeps a constant, reliable power supply to a device such as a server, using its batteries during a power cut so the server can keep running or shut down safely",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Protects equipment from surges, spikes and dips (brownouts)",
+    "Gives time for a generator to start",
+    "Prevents data loss or corruption from a sudden power loss"
+   ],
+   "answer": "U.P.S. stands for Uninterruptible Power Supply. It is a battery unit placed between the mains power and a device such as a network server. Its purpose is to give the server a constant, reliable power supply: if the mains fails, the batteries take over at once so the server keeps running long enough to shut down safely (or for a generator to start). It also protects against power surges, spikes and dips.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A6",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "In a network environment, explain briefly the meaning of the following three terms: (a) Availability (b) M.T.B.F. (c) Redundancy.",
+   "points": [
+    {
+     "text": "Availability: the system or service can be accessed by its users as and when they need it, e.g. a print server (often given as a % uptime)",
+     "marks": 1
+    },
+    {
+     "text": "M.T.B.F. = Mean Time Between Failures: the average time a system runs (works) between one failure and the next; higher = more reliable",
+     "marks": 1
+    },
+    {
+     "text": "Redundancy: a backup / spare of a system or component that is ready to take over, e.g. a backup server or a backup of the data files",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Availability = M.T.B.F. ÷ (M.T.B.F. + M.T.T.R.)",
+    "Redundancy: duplicate components such as R.A.I.D. disks, dual power supplies, a second switch"
+   ],
+   "answer": "(a) Availability means a system or service can be used by its users when they need it, for example a print server that is up during working hours. It is often given as a percentage of time, such as 99.9%.\n(b) M.T.B.F. stands for Mean Time Between Failures. It is the average time a system works between one failure and the next; the higher the M.T.B.F., the more reliable the system.\n(c) Redundancy means having a backup (spare) of a system or component ready to take over if it fails, for example a backup server, a second power supply or a backup copy of the data files.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.4.A7",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term single point of failure? Give an example.",
+   "points": [
+    {
+     "text": "One component with no backup: if it fails, the whole system or service stops",
+     "marks": 1
+    },
+    {
+     "text": "A valid example, e.g. one switch, one server, one power supply, one internet connection, one disk",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Removed by adding redundancy (a spare ready to take over)"
+   ],
+   "answer": "A single point of failure is one part of a system that, if it fails, stops the whole system or service from working, because there is no spare to take over. For example, if a small office has only one switch, a fault in that switch cuts every user off the network.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A8",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "A server is described as having 99.9% availability. Explain what this means.",
+   "points": [
+    {
+     "text": "The server is available (working and usable) 99.9% of the time",
+     "marks": 1
+    },
+    {
+     "text": "It may be down for 0.1% of the time: about 8.8 hours a year",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "About 43 minutes a month",
+    "99.99% ≈ 53 minutes a year; 99.999% ≈ 5 minutes a year"
+   ],
+   "answer": "It means the server is up and usable by its users 99.9% of the time. The other 0.1% is downtime: over a year (8,760 hours) that is about 8.8 hours when the server is not available. Each extra 9 (99.99%, 99.999%) means much less downtime.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A9",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe R.A.I.D. 0 and give one disadvantage.",
+   "points": [
+    {
+     "text": "Striping: data split across two or more disks for speed (all space usable)",
+     "marks": 1
+    },
+    {
+     "text": "Disadvantage: no redundancy: one disk failure loses all the data",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Riskier than a single disk, because more disks = more chances of a failure"
+   ],
+   "answer": "R.A.I.D. 0 is striping: data is split into blocks and spread across two or more disks, so the disks are read and written at the same time and the array is fast, with all the space usable. The disadvantage is that there is no redundancy: if any one disk fails, all the data in the array is lost.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A10",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain how R.A.I.D. 5 protects data.",
+   "points": [
+    {
+     "text": "Striping with distributed parity across at least three disks",
+     "marks": 1
+    },
+    {
+     "text": "If one disk fails, its data is rebuilt from the parity on the other disks (survives one disk failure)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Usable space = number of disks − 1",
+    "A second failure before the rebuild finishes loses the array"
+   ],
+   "answer": "R.A.I.D. 5 stripes data across at least three disks and also writes parity information, spread across all the disks. If one disk fails, the missing data is rebuilt from the data and parity on the other disks, so the server keeps running and no data is lost. The space of one disk is used for parity.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A11",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why R.A.I.D. is not a backup.",
+   "points": [
+    {
+     "text": "Changes, deletions, corruption or viruses are copied to all the disks at once, so there is no older copy to go back to",
+     "marks": 1
+    },
+    {
+     "text": "All the disks are in the same server/room: fire, theft, flood or a controller failure loses everything",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "R.A.I.D. protects against disk failure only (availability), not data loss"
+   ],
+   "answer": "R.A.I.D. copies every change to the other disks straight away, so if a file is deleted, corrupted or encrypted by ransomware, the damage is on every disk too. It also keeps all the copies in the same server, so a fire, theft, flood or a failed R.A.I.D. controller can destroy all of them. A backup is a separate copy, kept elsewhere, that you can restore from.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A12",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term NAS? Describe how it can be used in a network.",
+   "points": [
+    {
+     "text": "Full name: Network Attached Storage: a storage device with its own disks connected directly to the network (LAN)",
+     "marks": 1
+    },
+    {
+     "text": "Use: shared file storage or a target for scheduled onsite backups of the servers",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Usually has several disks in R.A.I.D. for redundancy",
+    "Accessed over the network by many users / servers"
+   ],
+   "answer": "NAS stands for Network Attached Storage. It is a storage box with its own disks (often in R.A.I.D.) that connects to the LAN through a network cable and has its own IP address. Servers and PCs can save files to it, and the servers can be backed up to it every night as an onsite backup.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A13",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of onsite external drives that can be used to back up a server.",
+   "points": [
+    {
+     "text": "NAS (Network Attached Storage) on the LAN",
+     "marks": 1
+    },
+    {
+     "text": "External USB hard drive (or SSD) connected to the server",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "External R.A.I.D. storage enclosure",
+    "Tape drive (LTO)"
+   ],
+   "answer": "A NAS (Network Attached Storage) device on the local network, which the server backs up to over the LAN. An external USB hard drive plugged into the server, which can be unplugged and locked away (or taken offsite) after the backup.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A14",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the purpose of a dedicated server for backups in a network.",
+   "points": [
+    {
+     "text": "A server used only to receive and store backups of the other servers (runs the backup software)",
+     "marks": 1
+    },
+    {
+     "text": "Keeps the backups separate from the live servers, so data can be restored if a server fails",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Can be placed in a different room or building for extra protection",
+    "Can stand in for a failed server"
+   ],
+   "answer": "A dedicated backup server is a server used only to store backups of the other servers and to run the backup software. Because it does no other job, it is not slowed down by users, it can be kept separate (even in another room or building), and if a main server fails its data can be restored from the dedicated server.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A15",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of hardware redundancy in a network server.",
+   "points": [
+    {
+     "text": "Example 1 with what it protects against, e.g. dual power supplies: the server runs on if one PSU fails",
+     "marks": 1
+    },
+    {
+     "text": "Example 2 with what it protects against, e.g. R.A.I.D. disks: the data survives a disk failure",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Dual NICs (network cards) teamed together",
+    "Hot spare / hot-swap disks",
+    "ECC memory",
+    "Two servers in a failover cluster",
+    "Spare parts kept on site"
+   ],
+   "answer": "Two redundant (dual) power supplies, so the server keeps running if one power supply fails. Disks in a R.A.I.D. array (for example R.A.I.D. 1), so the server keeps its data if one disk fails.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.A16",
+   "module": "ita",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term hypervisor?",
+   "points": [
+    {
+     "text": "Software that creates and runs virtual machines on a physical host",
+     "marks": 1
+    },
+    {
+     "text": "Shares the host's hardware (CPU, RAM, disk, network) between the VMs, e.g. Hyper-V, VMware ESXi",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Type 1 runs directly on the hardware (bare metal); type 2 runs on top of an operating system, e.g. VirtualBox"
+   ],
+   "answer": "A hypervisor is the software that creates and runs virtual machines. It shares out the physical host's CPU, memory, storage and network between the virtual machines and keeps them separate from each other. Examples are Microsoft Hyper-V and VMware ESXi.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B1a",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe how R.A.I.D. 1 and R.A.I.D. 5 would each protect the data on this server.",
+   "scenario": "A 40-person accountancy firm keeps all its client files on one file server with a single hard disk.",
+   "group": "ita.4.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "R.A.I.D. 1: mirroring: the same data is written to two disks",
+     "marks": 1
+    },
+    {
+     "text": "R.A.I.D. 1 survives one disk failure; only 50% of the space is usable",
+     "marks": 1
+    },
+    {
+     "text": "R.A.I.D. 5: striping with distributed parity across at least three disks",
+     "marks": 1
+    },
+    {
+     "text": "R.A.I.D. 5 survives one disk failure: the lost data is rebuilt from parity (n − 1 disks usable)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "R.A.I.D. 1 (mirroring) writes the same data to two disks. If one disk fails, the other disk still has all the data and the server keeps running, but only half the total disk space can be used.\nR.A.I.D. 5 stripes the data across at least three disks with parity spread across them. If one disk fails, its data is rebuilt from the parity on the others; the space of one disk is used for parity.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B1b",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Give three other examples of hardware redundancy the firm could add to the server.",
+   "scenario": "A 40-person accountancy firm keeps all its client files on one file server with a single hard disk.",
+   "group": "ita.4.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Dual / redundant power supplies",
+     "marks": 1
+    },
+    {
+     "text": "Dual NICs (network cards) teamed together",
+     "marks": 1
+    },
+    {
+     "text": "Hot spare or hot-swap disks",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "A U.P.S.",
+    "A second server in a failover cluster",
+    "Spare parts kept on site",
+    "ECC memory"
+   ],
+   "answer": "Dual (redundant) power supplies, so the server runs on if one fails. Two network cards teamed together, so a failed card or cable does not cut the server off. A hot spare disk that the R.A.I.D. array rebuilds onto automatically.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B1c",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "The manager says: \"Now that we have R.A.I.D., we don't need backups any more.\" Explain why the manager is wrong.",
+   "scenario": "A 40-person accountancy firm keeps all its client files on one file server with a single hard disk.",
+   "group": "ita.4.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Deletions, corruption and viruses/ransomware are copied to all the disks straight away",
+     "marks": 1
+    },
+    {
+     "text": "All the copies are in one server: fire, flood, theft or controller failure loses everything",
+     "marks": 1
+    },
+    {
+     "text": "A separate backup with older versions is still needed, e.g. NAS onsite + cloud offsite",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "R.A.I.D. gives availability, a backup gives recovery"
+   ],
+   "answer": "R.A.I.D. copies every change to all the disks at once, so a deleted, corrupted or ransomware-encrypted file is damaged on every disk. All the disks are in the same server, so fire, flood, theft or a controller failure destroys every copy. The firm still needs separate backups with older versions, for example nightly to a NAS onsite plus a copy offsite in the cloud.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B2a",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe how virtualisation could be used to optimise the resources in the firm's server room.",
+   "scenario": "The firm has five old physical servers in its server room: a domain controller, a file server, a print server, an email server and an accounts server.",
+   "group": "ita.4.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "A hypervisor runs several virtual servers (VMs) on one physical host",
+     "marks": 1
+    },
+    {
+     "text": "Fewer physical servers: lower hardware and maintenance cost",
+     "marks": 1
+    },
+    {
+     "text": "Less power, cooling and rack space needed",
+     "marks": 1
+    },
+    {
+     "text": "Better use of CPU/RAM; new servers can be added quickly without new hardware",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A hypervisor (such as Hyper-V) is installed on one powerful physical host, and each of the five servers becomes a virtual machine on it. Five machines become one or two, so the firm buys and maintains less hardware. Fewer machines use less electricity, produce less heat (less cooling) and take less rack space. The host's CPU and memory are used properly instead of five servers sitting mostly idle, and new servers can be created in minutes.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B2b",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three ways virtualisation can help with backup and recovery.",
+   "scenario": "The firm has five old physical servers in its server room: a domain controller, a file server, a print server, an email server and an accounts server.",
+   "group": "ita.4.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Snapshots: roll a VM back to an earlier state",
+     "marks": 1
+    },
+    {
+     "text": "A whole VM is a set of files: easy to back up and restore onto any host",
+     "marks": 1
+    },
+    {
+     "text": "VMs can be moved or replicated to another host or site",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Server images of VMs can be kept as a ready-to-run copy"
+   ],
+   "answer": "Snapshots save the state of a VM before a change, so it can be rolled back if the change goes wrong. A whole VM is stored as files, so it can be backed up and restored quickly onto any host. VMs can be moved or replicated to another host (even in another building), so a failed host does not mean a long outage.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.4.B2c",
+   "module": "ita",
+   "lesson": 4,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain one risk of running all the servers on one physical host and describe how it can be reduced.",
+   "scenario": "The firm has five old physical servers in its server room: a domain controller, a file server, a print server, an email server and an accounts server.",
+   "group": "ita.4.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Risk: the host is a single point of failure: if it fails, every VM stops",
+     "marks": 1
+    },
+    {
+     "text": "Reduce it with a second host / failover cluster so the VMs move over",
+     "marks": 1
+    },
+    {
+     "text": "Plus hardware redundancy on the host (R.A.I.D., dual PSUs, U.P.S.) and regular VM backups",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "The host becomes a single point of failure: if its hardware fails, all five servers stop at once. The risk can be reduced by adding a second host in a failover cluster, so the VMs restart on the other host. The host should also have R.A.I.D., redundant power supplies and a U.P.S., and the VMs should be backed up regularly.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A1",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of a business's resources that can be affected in a disaster.",
+   "points": [
+    {
+     "text": "Example 1, e.g. data and records",
+     "marks": 1
+    },
+    {
+     "text": "Example 2, e.g. IT equipment / the building / staff / communications",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Money and reputation",
+    "Phone and internet links",
+    "Stock"
+   ],
+   "answer": "The business's data and records, such as client files and accounts, which may be lost or destroyed. Its IT equipment, such as servers and PCs, and its building (physical space) can also be damaged so staff cannot work.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.5.A2",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 4,
+   "q": "What is meant by the term Disaster Recovery Plan in a networking context and describe two stages in the development of a D.R.P.",
+   "points": [
+    {
+     "text": "D.R.P.: a plan for business continuity after a disaster",
+     "marks": 1
+    },
+    {
+     "text": "…that destroys part or all of the business's resources (IT equipment, data records, physical space)",
+     "marks": 1
+    },
+    {
+     "text": "Stage 1, e.g. understand the organisation's activities and how its resources are interconnected",
+     "marks": 1
+    },
+    {
+     "text": "Stage 2, e.g. assess vulnerabilities / short-term plan / long-term plan with priorities / test and update the plan",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Understand how every level of the organisation would be affected",
+    "Develop a short-term recovery plan",
+    "Develop a long-term recovery plan, prioritising which functions return first",
+    "Test, maintain and update the plan as the business changes"
+   ],
+   "answer": "A Disaster Recovery Plan (D.R.P.) is a plan for business continuity if a disaster destroys part or all of a business's resources, including IT equipment, data records and the physical space of the organisation. Two stages in developing it: first, understand the organisation's activities and how all its resources are connected; then assess its vulnerability in every area (procedures, physical space and equipment, data, contingency plans). Later stages are short-term and long-term recovery plans and testing the plan.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.5.A3",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "Describe three methods that can be employed to perform a backup of data on a file server in a network environment.",
+   "points": [
+    {
+     "text": "NAS / external drive onsite",
+     "marks": 1
+    },
+    {
+     "text": "Tape (or removable drive taken offsite)",
+     "marks": 1
+    },
+    {
+     "text": "Cloud backup offsite",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Backup to a RAID array",
+    "Backup to a dedicated backup server",
+    "Server imaging",
+    "Full / incremental / differential backups"
+   ],
+   "answer": "Back up to a NAS (Network Attached Storage) device on the network every night, as an onsite copy. Back up to tape (or an external USB drive) that is taken offsite. Back up to the cloud, so a copy is kept in another location over the internet.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.5.A4",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 3,
+   "q": "In a client-server environment, describe effective back-up options for the network.",
+   "points": [
+    {
+     "text": "Data saved centrally on the server, so the servers are what is backed up",
+     "marks": 1
+    },
+    {
+     "text": "Scheduled automatic backups to onsite storage (NAS / external drive)",
+     "marks": 1
+    },
+    {
+     "text": "An offsite copy (cloud / different building), tested regularly",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Full weekly + incremental nightly",
+    "3-2-1 rule",
+    "Back up Active Directory and server configurations",
+    "Server images / VM backups"
+   ],
+   "answer": "Make users save their work on the server (home and shared folders), so backing up the servers protects everyone's data. Schedule automatic server backups, for example with Windows Server Backup, to a NAS onsite every night. Keep a second copy offsite, in the cloud or another building, and test restores regularly.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.5.A5",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two examples of disasters that could stop a business's network, one natural and one caused by people.",
+   "points": [
+    {
+     "text": "Natural disaster, e.g. fire, flood, storm",
+     "marks": 1
+    },
+    {
+     "text": "Human-caused, e.g. ransomware/virus, theft, human error",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Hardware failure",
+    "Power outage"
+   ],
+   "answer": "Natural: a flood or storm that damages the building and the server room. Caused by people: a ransomware attack that encrypts the files, or a member of staff deleting important data by mistake.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A6",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a full backup and an incremental backup.",
+   "points": [
+    {
+     "text": "Full: copies everything each time (slow, most space, simple restore)",
+     "marks": 1
+    },
+    {
+     "text": "Incremental: only changes since the last backup (fast, small, restore needs full + all incrementals)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A full backup copies all the selected data every time: slow and uses the most space, but a restore needs only that one backup. An incremental backup copies only what has changed since the last backup of any kind: fast and small, but a restore needs the last full backup plus every incremental since.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A7",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a differential backup and an incremental backup.",
+   "points": [
+    {
+     "text": "Differential: changes since the last FULL backup; restore = full + last differential",
+     "marks": 1
+    },
+    {
+     "text": "Incremental: changes since the last backup of any kind; restore = full + every incremental",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A differential backup copies everything that has changed since the last full backup, so it grows each day, but a restore needs only the full backup plus the latest differential. An incremental backup copies only the changes since the last backup of any kind, so it stays small, but a restore needs the full backup plus every incremental.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A8",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the 3-2-1 backup rule?",
+   "points": [
+    {
+     "text": "3 copies of the data on 2 different media types",
+     "marks": 1
+    },
+    {
+     "text": "1 copy offsite, so one disaster cannot destroy every copy",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Keep 3 copies of your data (the original and two backups), on 2 different types of media (for example a NAS and the cloud), with 1 copy kept offsite. Then one disaster cannot destroy every copy.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A9",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between an onsite backup and an offsite backup.",
+   "points": [
+    {
+     "text": "Onsite: same building (NAS, USB), fast to restore",
+     "marks": 1
+    },
+    {
+     "text": "Offsite: different building or cloud, survives a disaster at the main site",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "An onsite backup is kept in the same building, on external drives such as a NAS or USB drive: it is fast to back up and restore. An offsite backup is kept somewhere else, such as a different building or the cloud, so it survives a fire, flood or theft at the main site.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A10",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Give one advantage and one disadvantage of backing up to the cloud.",
+   "points": [
+    {
+     "text": "Advantage, e.g. automatically offsite / no media to handle / scalable",
+     "marks": 1
+    },
+    {
+     "text": "Disadvantage, e.g. slow over the internet / ongoing cost / data held by a third party",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Advantage: the backup is automatically offsite, in another location, so it survives a fire or theft at the office, with no media to carry. Disadvantage: it depends on the internet connection, so large backups and restores can be slow, and there is a monthly cost.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A11",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the term server imaging?",
+   "points": [
+    {
+     "text": "A complete copy of the server's disk: OS, settings, programs and data",
+     "marks": 1
+    },
+    {
+     "text": "Can be restored onto new hardware quickly (bare-metal restore)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "VM snapshots/backups do the same for virtual servers"
+   ],
+   "answer": "Server imaging takes a complete copy (image) of a server's disk: the operating system, settings, programs and data. If the server fails, the image can be restored onto new hardware (a bare-metal restore) so the server is back quickly without reinstalling everything.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A12",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why users in a client-server network should save their files on the server rather than on their own PC.",
+   "points": [
+    {
+     "text": "The server is backed up centrally; PCs usually are not",
+     "marks": 1
+    },
+    {
+     "text": "Data survives a PC failure/theft and can be reached from any PC",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Home folders / folder redirection"
+   ],
+   "answer": "Files on the server are backed up automatically every night, while files on a PC usually are not. If a PC is lost, stolen or fails, nothing is lost, and the user can reach their files from any PC.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A13",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a hot site and a cold site.",
+   "points": [
+    {
+     "text": "Hot site: fully equipped and up to date, ready almost at once, expensive",
+     "marks": 1
+    },
+    {
+     "text": "Cold site: empty space only, takes days to set up, cheap",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Warm site: in between, some equipment ready"
+   ],
+   "answer": "A hot site is a fully equipped second location with up-to-date systems and data, ready to take over within minutes or hours, but it is expensive. A cold site is just a space with power and network connections; equipment must be brought in and data restored, so it takes days, but it is cheap.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.A14",
+   "module": "ita",
+   "lesson": 5,
+   "part": "A",
+   "lo": "LO4",
+   "type": "short",
+   "marks": 2,
+   "q": "Explain why backups should be tested by restoring them.",
+   "points": [
+    {
+     "text": "Backups can fail silently (failed jobs, faulty media, missing files)",
+     "marks": 1
+    },
+    {
+     "text": "A test restore proves the data can be recovered (and how long it takes)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Check backup logs",
+    "Verify the offsite copy"
+   ],
+   "answer": "A backup can fail without anyone noticing: the job may have stopped, the media may be faulty or files may be missing. A scheduled test restore proves the data really can be recovered, and shows how long recovery takes, before a real disaster happens.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B1a",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four stages in developing a Disaster Recovery Plan for the firm.",
+   "scenario": "After a flood in a nearby business, the accountancy firm's partners ask for a Disaster Recovery Plan.",
+   "group": "ita.5.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Understand activities and how resources are interconnected",
+     "marks": 1
+    },
+    {
+     "text": "Assess vulnerabilities in every area",
+     "marks": 1
+    },
+    {
+     "text": "Short-term and long-term recovery plans with priorities",
+     "marks": 1
+    },
+    {
+     "text": "Test, maintain and update the plan",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Understand how each level of the business would be affected"
+   ],
+   "answer": "Understand the firm's activities and how its resources (staff, data, IT, building) depend on each other. Assess its vulnerabilities in every area, such as the server room's flood risk. Develop a short-term recovery plan to keep key work going, and a long-term plan with priorities for what is restored first. Test, maintain and update the plan as the business changes.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B1b",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Give three examples of the firm's resources that a flood could affect, and the effect on each.",
+   "scenario": "After a flood in a nearby business, the accountancy firm's partners ask for a Disaster Recovery Plan.",
+   "group": "ita.5.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Data/records and the effect",
+     "marks": 1
+    },
+    {
+     "text": "IT equipment and the effect",
+     "marks": 1
+    },
+    {
+     "text": "Building/staff/communications and the effect",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Data and records: client files lost if the only copy is on site. IT equipment: servers and PCs destroyed. The building: staff cannot work there until it is repaired.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B1c",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three ways the firm could make sure it can recover its data after the flood.",
+   "scenario": "After a flood in a nearby business, the accountancy firm's partners ask for a Disaster Recovery Plan.",
+   "group": "ita.5.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Offsite backup (cloud / different building)",
+     "marks": 1
+    },
+    {
+     "text": "Server images / VM backups for fast rebuild",
+     "marks": 1
+    },
+    {
+     "text": "Regular test restores",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Hot/warm site arrangement"
+   ],
+   "answer": "Keep an offsite backup in the cloud or another building (3-2-1 rule). Keep server images so servers can be rebuilt on new hardware. Test restores regularly to prove the backups work.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B2a",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe full, incremental and differential backups and suggest a weekly schedule for the firm.",
+   "scenario": "The firm's file server holds 500 GB of client data and changes about 5 GB a day.",
+   "group": "ita.5.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Full: everything",
+     "marks": 1
+    },
+    {
+     "text": "Incremental: changes since the last backup",
+     "marks": 1
+    },
+    {
+     "text": "Differential: changes since the last full backup",
+     "marks": 1
+    },
+    {
+     "text": "Sensible schedule, e.g. full weekly + incremental nightly",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Full weekly + differential nightly"
+   ],
+   "answer": "Full: copies all 500 GB. Incremental: copies only what changed since the last backup (about 5 GB a night). Differential: copies everything changed since the last full backup, growing each day. Suggested schedule: a full backup every Sunday and an incremental backup every weeknight.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B2b",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe one onsite and one offsite location for the backups, and why both are needed.",
+   "scenario": "The firm's file server holds 500 GB of client data and changes about 5 GB a day.",
+   "group": "ita.5.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Onsite, e.g. NAS / USB drive",
+     "marks": 1
+    },
+    {
+     "text": "Offsite, e.g. cloud / different building",
+     "marks": 1
+    },
+    {
+     "text": "Reason: onsite is fast; offsite survives a disaster at the site",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Onsite: a NAS on the LAN for fast nightly backups and quick restores. Offsite: the cloud or another building. Both are needed because the onsite copy is fast, but a fire or theft could destroy it with the server.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.5.B2c",
+   "module": "ita",
+   "lesson": 5,
+   "part": "B",
+   "lo": "LO4",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain how server imaging or virtual machines would speed up recovery if the server failed.",
+   "scenario": "The firm's file server holds 500 GB of client data and changes about 5 GB a day.",
+   "group": "ita.5.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Image = whole server, restored in one step (bare metal)",
+     "marks": 1
+    },
+    {
+     "text": "A VM backup can be started on another host quickly",
+     "marks": 1
+    },
+    {
+     "text": "Less downtime than reinstalling everything",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A server image holds the whole server (OS, settings, programs and data), so it can be restored onto new hardware in one step instead of reinstalling. If the server is a virtual machine, its backup can be started on another host within minutes. Either way the firm is back working much sooner.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A1",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 4,
+   "q": "Describe how an effective anti-virus implementation may be configured in a network.",
+   "points": [
+    {
+     "text": "Central management server/console with the agent on every client and server",
+     "marks": 1
+    },
+    {
+     "text": "Automatic definition and engine updates",
+     "marks": 1
+    },
+    {
+     "text": "Real-time protection plus scheduled full scans; quarantine infected files",
+     "marks": 1
+    },
+    {
+     "text": "Alerts/reports to the administrator; users cannot disable it; email/web filtering",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Firewall at the gateway",
+    "User awareness training",
+    "Scan USB devices automatically"
+   ],
+   "answer": "Install a central anti-virus management server (console) and put the anti-virus agent on every client and server. Set automatic updates so the virus definitions and engine are always current. Turn on real-time protection and schedule regular full scans, with infected files quarantined. Send alerts and reports to the administrator, lock the settings so users cannot disable it, and filter email and web traffic at the gateway.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.6.A2",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 3,
+   "q": "Explain the term Network Documentation Policy and describe briefly two items of documentation that it may include.",
+   "points": [
+    {
+     "text": "An internal IT policy that defines the requirements for network documentation",
+     "marks": 1
+    },
+    {
+     "text": "Item 1, e.g. which switch ports connect to which rooms/computers",
+     "marks": 1
+    },
+    {
+     "text": "Item 2, e.g. network diagram, IP plan, device configurations, inventory, change log, or who can read/change it",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Who is notified when changes are made"
+   ],
+   "answer": "A Network Documentation Policy is an internal IT policy that defines what network documentation must be kept. It may require documenting which switch ports connect to which rooms and computers, and a network diagram (map) with the IP address plan. It also says who can read the documentation, who can change it and who is told when the network changes.",
+   "pastPaper": true
+  },
+  {
+   "id": "ita.6.A3",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe briefly the difference between a policy and a procedure.",
+   "points": [
+    {
+     "text": "Policy: the rule (what and why)",
+     "marks": 1
+    },
+    {
+     "text": "Procedure: the step-by-step instructions (how)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A policy is the rule: it says what must be done and why, for example \"all passwords must be at least 12 characters\". A procedure is the steps: it says how to carry out the policy, for example the steps a technician follows to reset a password.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A4",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two reasons why every computer network needs policies and procedures.",
+   "points": [
+    {
+     "text": "Security: everyone follows the same rules",
+     "marks": 1
+    },
+    {
+     "text": "Consistency / less downtime / legal compliance",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "They protect the network's security, because everyone follows the same rules for passwords, access and software. They also make work consistent and reduce downtime, because staff know exactly what to do and what is allowed.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A5",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by the principle of least privilege?",
+   "points": [
+    {
+     "text": "Users get only the minimum access they need for their job",
+     "marks": 1
+    },
+    {
+     "text": "Limits the damage from mistakes, misuse or a stolen account",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Each user is given only the access and permissions they need to do their job, and no more. For example, reception staff cannot open the accounts folder, so a stolen or misused account can do less damage.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A6",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two settings that could be included in a password policy.",
+   "points": [
+    {
+     "text": "Length / complexity",
+     "marks": 1
+    },
+    {
+     "text": "Lockout / expiry / history / MFA",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Minimum length and complexity, for example at least 12 characters with a mix of letters, numbers and symbols. Account lockout after a number of wrong attempts, so passwords cannot be guessed; multi-factor authentication (MFA) can also be required.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A7",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe how permissions control access to data on a file server.",
+   "points": [
+    {
+     "text": "Permissions on folders/files say which users or groups can read, write/modify or delete",
+     "marks": 1
+    },
+    {
+     "text": "Example: give groups only the access they need (e.g. read-only)",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Groups make permissions easier to manage"
+   ],
+   "answer": "Permissions are set on each folder and file, saying which users or groups can read, change or delete it. For example, the Accounts group gets Modify on the accounts folder while everyone else gets no access, so only the right people reach the data.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A8",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by an Acceptable Use Policy (AUP)?",
+   "points": [
+    {
+     "text": "Rules for what users may and may not do on the network (email, internet, devices, data)",
+     "marks": 1
+    },
+    {
+     "text": "Users sign it; it states the consequences of breaking it",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "An Acceptable Use Policy is a set of rules that says what users may and may not do with the organisation's network, email, internet, devices and data. Users read and sign it, and it states the consequences of breaking it.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A9",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two rules that should be in a software installation policy for servers and clients.",
+   "points": [
+    {
+     "text": "Only administrators install software",
+     "marks": 1
+    },
+    {
+     "text": "Approved list / licensed only / patches tested before rollout",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Only administrators may install software, so users cannot install unapproved or pirated programs. Only software on the approved list, with a valid licence, may be installed, and updates and patches are tested before they are rolled out.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A10",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "Give four items of information that should be recorded in an equipment inventory.",
+   "points": [
+    {
+     "text": "Any two, e.g. device type/model, serial number",
+     "marks": 1
+    },
+    {
+     "text": "Any two more, e.g. location, purchase date, warranty, owner",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Asset tag number",
+    "IP/MAC address"
+   ],
+   "answer": "For each device: what it is (type and model), its serial number, where it is located, and its purchase date and warranty, plus who it is assigned to.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A11",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO5",
+   "type": "short",
+   "marks": 2,
+   "q": "What is meant by a network map? Give two things it should show.",
+   "points": [
+    {
+     "text": "A diagram of the network's devices and connections",
+     "marks": 1
+    },
+    {
+     "text": "Two things, e.g. devices, links, IP addresses, locations (physical/logical)",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A network map is a diagram of the network. It shows the devices (servers, switches, routers, access points) and how they are connected, and their IP addresses and locations; a physical map shows where things are, a logical map shows how data flows.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A12",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO13",
+   "type": "short",
+   "marks": 2,
+   "q": "A business plans to introduce a stronger password policy. Describe two impacts it could have.",
+   "points": [
+    {
+     "text": "Positive impact, e.g. better security",
+     "marks": 1
+    },
+    {
+     "text": "Negative impact, e.g. more lockouts/help-desk calls, user frustration, time to train",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Cost of MFA tokens or apps"
+   ],
+   "answer": "Security improves, because passwords are much harder to guess or crack. Users may find longer passwords harder to remember, so there could be more lockouts and help-desk calls at first, which affects productivity.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.A13",
+   "module": "ita",
+   "lesson": 6,
+   "part": "A",
+   "lo": "LO13",
+   "type": "short",
+   "marks": 2,
+   "q": "Describe two steps in planning the rollout of a new network policy.",
+   "points": [
+    {
+     "text": "Step 1, e.g. consult, write and get approval",
+     "marks": 1
+    },
+    {
+     "text": "Step 2, e.g. communicate and train, implement, monitor and review",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Consult the people affected and get the written policy approved by management. Then communicate it and train users before it is implemented, and monitor and review it afterwards.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B1a",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO13",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four settings the new password policy should include.",
+   "scenario": "After a staff email account was hacked, the firm decides to bring in a new password policy with multi-factor authentication (MFA).",
+   "group": "ita.6.B1",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Minimum length",
+     "marks": 1
+    },
+    {
+     "text": "Complexity / passphrases",
+     "marks": 1
+    },
+    {
+     "text": "Account lockout",
+     "marks": 1
+    },
+    {
+     "text": "MFA",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Password history (no reuse)",
+    "Change after a breach"
+   ],
+   "answer": "Minimum length of at least 12 characters. Complexity: a mix of upper and lower case, numbers and symbols (or long passphrases). Account lockout after several failed attempts. Multi-factor authentication (MFA), such as an app code, for email and remote access.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B1b",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO13",
+   "type": "structured",
+   "marks": 3,
+   "q": "Assess the impact of the new policy on the firm.",
+   "scenario": "After a staff email account was hacked, the firm decides to bring in a new password policy with multi-factor authentication (MFA).",
+   "group": "ita.6.B1",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Security impact",
+     "marks": 1
+    },
+    {
+     "text": "Impact on users/productivity",
+     "marks": 1
+    },
+    {
+     "text": "Cost / support impact",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Security: much harder for attackers to break into accounts. Users: a few more steps to log in and a learning curve, with possible lockouts. Cost and support: time for training, help-desk calls and possibly MFA licences.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B1c",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO13",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three steps in a plan to action the policy.",
+   "scenario": "After a staff email account was hacked, the firm decides to bring in a new password policy with multi-factor authentication (MFA).",
+   "group": "ita.6.B1",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Write and approve",
+     "marks": 1
+    },
+    {
+     "text": "Communicate and train",
+     "marks": 1
+    },
+    {
+     "text": "Implement, monitor and review",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "Write the policy and get it approved by the partners. Communicate it and train staff (e.g. setting up MFA apps) before the start date. Implement it with Group Policy, then monitor lockouts and review the policy.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B2a",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 4,
+   "q": "Describe four items of documentation the administrator should create.",
+   "scenario": "A new administrator joins the firm and finds no network documentation.",
+   "group": "ita.6.B2",
+   "partLabel": "a",
+   "points": [
+    {
+     "text": "Equipment inventory",
+     "marks": 1
+    },
+    {
+     "text": "Network map / diagram",
+     "marks": 1
+    },
+    {
+     "text": "Port-to-room record / IP address plan",
+     "marks": 1
+    },
+    {
+     "text": "Configurations / change log",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Network documentation policy",
+    "Licence records"
+   ],
+   "answer": "An equipment inventory (asset register) listing every device. A network map showing devices and connections. A record of which switch ports connect to which rooms and computers, with the IP address plan. Device configurations and a change log.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B2b",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "Explain the difference between a physical and a logical network map.",
+   "scenario": "A new administrator joins the firm and finds no network documentation.",
+   "group": "ita.6.B2",
+   "partLabel": "b",
+   "points": [
+    {
+     "text": "Physical: real locations of devices and cables",
+     "marks": 1
+    },
+    {
+     "text": "Logical: data flow, IP addresses, subnets/VLANs",
+     "marks": 1
+    },
+    {
+     "text": "Use: fault-finding / planning changes",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A physical map shows where the equipment and cables actually are: rooms, racks, wall jacks and cable runs. A logical map shows how data flows: subnets, IP addresses, VLANs and how devices communicate. Both help with fault-finding and planning.",
+   "pastPaper": false
+  },
+  {
+   "id": "ita.6.B2c",
+   "module": "ita",
+   "lesson": 6,
+   "part": "B",
+   "lo": "LO5",
+   "type": "structured",
+   "marks": 3,
+   "q": "Describe three ways the documentation helps the firm.",
+   "scenario": "A new administrator joins the firm and finds no network documentation.",
+   "group": "ita.6.B2",
+   "partLabel": "c",
+   "points": [
+    {
+     "text": "Faster troubleshooting",
+     "marks": 1
+    },
+    {
+     "text": "Better planning of changes/upgrades",
+     "marks": 1
+    },
+    {
+     "text": "Tracking assets/warranties; easy handover",
+     "marks": 1
+    }
+   ],
+   "accept": [
+    "Helps disaster recovery"
+   ],
+   "answer": "Faults are found and fixed faster because staff can see how everything connects. Changes and upgrades can be planned properly. Assets, warranties and licences can be tracked, and a new IT person can take over easily.",
+   "pastPaper": false
+  }
+ ],
+ "papers": [
+  {
+   "id": "past2025",
+   "title": "Past paper 1 · 2025",
+   "source": "(the 2025 exam) from the back of your question bank booklet",
+   "minutes": 120,
+   "A": [
+    "ita.5.A1",
+    "ita.4.A1",
+    "ita.3.A1",
+    "ita.3.A3",
+    "ita.3.A4",
+    "ita.3.A5",
+    "ita.4.A4",
+    "ita.1.A1",
+    "ita.4.A5",
+    "ita.1.A2"
+   ],
+   "B": [
+    [
+     "ita.5.A2",
+     "ita.1.A3",
+     "ita.6.A2"
+    ],
+    [
+     "ita.2.A1",
+     "ita.4.A6",
+     "ita.5.A3"
+    ]
+   ],
+   "max": 40,
+   "aMarks": 2
+  },
+  {
+   "id": "past2026",
+   "title": "Past paper 2 · January 2026",
+   "source": "(the January 2026 exam) from the back of your question bank booklet",
+   "minutes": 120,
+   "A": [
+    "ita.5.A1",
+    "ita.4.A2",
+    "ita.3.A2",
+    "ita.4.A3",
+    "ita.3.A4",
+    "ita.3.A5",
+    "ita.4.A4",
+    "ita.1.A1",
+    "ita.4.A5",
+    "ita.1.A2"
+   ],
+   "B": [
+    [
+     "ita.6.A1",
+     "ita.1.A3",
+     "ita.6.A2"
+    ],
+    [
+     "ita.2.A1",
+     "ita.4.A6",
+     "ita.5.A4"
+    ]
+   ],
+   "max": 40,
+   "aMarks": 2
+  }
+ ]
+}

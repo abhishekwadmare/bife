@@ -34,6 +34,43 @@ export function buildPapers(questions) {
       return parts
     })
     const max = [...A, ...B.flat()].reduce((s, id) => s + byId.get(id).marks, 0)
-    return { id: m.id, title: m.title, source: 'Booklet Part 3', minutes: 90, A, B, max }
+    return { id: m.id, title: m.title, source: 'from your question bank booklet (Part 3)', minutes: 90, A, B, max, aMarks: 1 }
+  })
+}
+
+// IT Administration: the 2025 and January 2026 papers, rebuilt from bank IDs in "Past papers" at the back of
+// D:\Projects\it admin\bank\output\6N0735_Theory_Questions_and_Expected_Answers.docx. The booklet tells learners to
+// sit them as mock exams in the last week. Format: Section A 10 × 2 marks; Section B 2 × 10 (a 4, b 3, c 3); 2 hours.
+// Past-paper Section B parts are stored as Section A-style items in their own lessons (bank brief), so B lists A IDs.
+const ITA_PAPERS = [
+  {
+    id: 'past2025',
+    title: 'Past paper 1 · 2025',
+    source: '(the 2025 exam) from the back of your question bank booklet',
+    A: ['5.A1', '4.A1', '3.A1', '3.A3', '3.A4', '3.A5', '4.A4', '1.A1', '4.A5', '1.A2'],
+    B: [['5.A2', '1.A3', '6.A2'], ['2.A1', '4.A6', '5.A3']],
+  },
+  {
+    id: 'past2026',
+    title: 'Past paper 2 · January 2026',
+    source: '(the January 2026 exam) from the back of your question bank booklet',
+    A: ['5.A1', '4.A2', '3.A2', '4.A3', '3.A4', '3.A5', '4.A4', '1.A1', '4.A5', '1.A2'],
+    B: [['6.A1', '1.A3', '6.A2'], ['2.A1', '4.A6', '5.A4']],
+  },
+]
+
+/** @param {{ id: string, marks: number }[]} questions */
+export function buildItaPapers(questions) {
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  const need = (title, n) => {
+    const id = `ita.${n}`
+    if (!byId.has(id)) throw new Error(`${title}: question ${id} is not in the bank`)
+    return id
+  }
+  return ITA_PAPERS.map((p) => {
+    const A = p.A.map((n) => need(p.title, n))
+    const B = p.B.map((g) => g.map((n) => need(p.title, n)))
+    const max = [...A, ...B.flat()].reduce((s, id) => s + byId.get(id).marks, 0)
+    return { id: p.id, title: p.title, source: p.source, minutes: 120, A, B, max, aMarks: 2 }
   })
 }

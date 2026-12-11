@@ -229,10 +229,16 @@ function QuestionScreen({
           <span className="rounded-md bg-line/5 px-2 py-0.5 font-mono text-xs ring-1 ring-line/10">{marksLabel(q)}</span>
           {lessonTitle && <span className="font-normal">{lessonTitle}</span>}
         </p>
+        {/* The scenario comes first, as on the paper: the question refers back to it ("the firm"). */}
+        {q.scenario && (
+          <p className="mt-2 rounded-xl bg-mod-tint p-3">
+            <span className="block text-xs font-bold uppercase tracking-wide text-ink-soft">Scenario</span>
+            {q.scenario}
+          </p>
+        )}
         <h1 ref={heading} tabIndex={-1} className="mt-2 text-xl font-bold leading-snug outline-none sm:text-2xl">
           {q.q}
         </h1>
-        {q.scenario && <p className="mt-2 rounded-xl bg-mod-tint p-3">{q.scenario}</p>}
       </div>
 
       {d.phase === 'answer' && (

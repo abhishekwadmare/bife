@@ -1,0 +1,920 @@
+{
+ "module": "ita",
+ "approved": false,
+ "approvedBy": null,
+ "approvedOn": null,
+ "hints": {
+  "ita.1.A1": {
+   "nudge": "Picture a new office: who sets the kit up, and who is called when it breaks?",
+   "keywords": [
+    "build and set up",
+    "keep it running"
+   ]
+  },
+  "ita.1.A2": {
+   "nudge": "This is the hands-on person with the cables and the toolkit.",
+   "keywords": [
+    "hands-on hardware jobs",
+    "first fixes"
+   ]
+  },
+  "ita.1.A3": {
+   "nudge": "Think about a normal working week: new staff, nightly jobs, and keeping an eye on things.",
+   "keywords": [
+    "PCs and systems",
+    "new staff",
+    "routine jobs"
+   ]
+  },
+  "ita.1.A4": {
+   "nudge": "Imagine the office with nobody in charge of IT for a month.",
+   "keywords": [
+    "set it up safely",
+    "when it breaks"
+   ]
+  },
+  "ita.1.A5": {
+   "nudge": "Think of the person who draws the plans before anyone builds a house.",
+   "keywords": [
+    "the big picture",
+    "which kit and rules"
+   ]
+  },
+  "ita.1.A6": {
+   "nudge": "One draws up the blueprint, the other works from it.",
+   "keywords": [
+    "plans for years",
+    "builds from the plan"
+   ]
+  },
+  "ita.1.A7": {
+   "nudge": "Think about who can log in, and what protects the computers.",
+   "keywords": [
+    "who gets in",
+    "keeping it safe"
+   ]
+  },
+  "ita.1.A8": {
+   "nudge": "Think of the jobs done every day or every night so nothing goes wrong.",
+   "keywords": [
+    "routine jobs",
+    "one real example"
+   ]
+  },
+  "ita.1.A9": {
+   "nudge": "One looks after the network every day, the other is out with the toolkit.",
+   "keywords": [
+    "day-to-day running",
+    "hands-on fixing"
+   ]
+  },
+  "ita.1.A10": {
+   "nudge": "Who carries the screwdriver, and who watches the network afterwards?",
+   "keywords": [
+    "the hands-on role",
+    "who checks afterwards"
+   ]
+  },
+  "ita.1.A11": {
+   "nudge": "Opening in two years means thinking far ahead. Which role does that?",
+   "keywords": [
+    "the planner",
+    "why: long-term"
+   ]
+  },
+  "ita.1.A12": {
+   "nudge": "Think about money and size: a five-person office versus a bank.",
+   "keywords": [
+    "cost",
+    "small network"
+   ]
+  },
+  "ita.1.B1a": {
+   "nudge": "Give two points for each role: one plans ahead, one builds and fixes.",
+   "keywords": [
+    "long-term plan",
+    "chooses kit and budget",
+    "installs and configures",
+    "fixes with suppliers"
+   ]
+  },
+  "ita.1.B1b": {
+   "nudge": "Think about a normal working week for the person who runs the network.",
+   "keywords": [
+    "new staff logins",
+    "nightly jobs",
+    "watching the network"
+   ]
+  },
+  "ita.1.B1c": {
+   "nudge": "This is the hands-on person. What do they install, fix and tell the boss?",
+   "keywords": [
+    "hardware and cabling",
+    "first fixes",
+    "tells management"
+   ]
+  },
+  "ita.1.B2a": {
+   "nudge": "For each job ask: is it planning, building, running, or hands-on fixing?",
+   "keywords": [
+    "floor plan → planner",
+    "broken switch → hands-on",
+    "new login → day-to-day",
+    "firewall rule → builder"
+   ]
+  },
+  "ita.1.B2b": {
+   "nudge": "Think about money, size, and what happens with a really big job.",
+   "keywords": [
+    "money",
+    "small network",
+    "outside help"
+   ]
+  },
+  "ita.1.B2c": {
+   "nudge": "The kit is back. What should the person who runs the network look at and record?",
+   "keywords": [
+    "can users work?",
+    "keep watching",
+    "update the records"
+   ]
+  },
+  "ita.2.A1": {
+   "nudge": "Picture the room: how big, what powers it, how hot it gets, and how wet the air is.",
+   "keywords": [
+    "room size",
+    "electricity",
+    "temperature",
+    "moisture in the air"
+   ]
+  },
+  "ita.2.A2": {
+   "nudge": "Servers in a rack are measured in a fixed size, stacked one above another.",
+   "keywords": [
+    "standard height",
+    "1U in inches"
+   ]
+  },
+  "ita.2.A3": {
+   "nudge": "Think about leaks and floods, and about how far the leads have to run.",
+   "keywords": [
+    "water risk",
+    "central position"
+   ]
+  },
+  "ita.2.A4": {
+   "nudge": "In five years there will be more staff and more kit. Is there room?",
+   "keywords": [
+    "grows with the business",
+    "spare capacity"
+   ]
+  },
+  "ita.2.A5": {
+   "nudge": "Think about how much power, and what happens in a power cut.",
+   "keywords": [
+    "enough, dedicated",
+    "backup power"
+   ]
+  },
+  "ita.2.A6": {
+   "nudge": "Servers run all day and night. What do they give off, and what happens if it builds up?",
+   "keywords": [
+    "heat 24/7",
+    "failures"
+   ]
+  },
+  "ita.2.A7": {
+   "nudge": "One answer is in degrees Celsius, the other in percent.",
+   "keywords": [
+    "about 18 to 27",
+    "about 40 to 60"
+   ]
+  },
+  "ita.2.A8": {
+   "nudge": "Very dry air gives you a shock from a door handle. Very wet air leaves drops on cold windows.",
+   "keywords": [
+    "dry: static",
+    "damp: water on parts"
+   ]
+  },
+  "ita.2.A9": {
+   "nudge": "Think about which side of the server pulls air in, and which side blows it out.",
+   "keywords": [
+    "fronts and backs",
+    "air kept apart"
+   ]
+  },
+  "ita.2.A10": {
+   "nudge": "Think about where the room is, and what controls the moisture in the air.",
+   "keywords": [
+    "away from water",
+    "control the moisture"
+   ]
+  },
+  "ita.2.A11": {
+   "nudge": "What would happen to the servers if sprinklers came on?",
+   "keywords": [
+    "water vs electronics",
+    "no damage"
+   ]
+  },
+  "ita.2.A12": {
+   "nudge": "Think about how you get in, and who is watching.",
+   "keywords": [
+    "controlled entry",
+    "cameras or log"
+   ]
+  },
+  "ita.2.A13": {
+   "nudge": "Think about who may go in, and what must not be brought in.",
+   "keywords": [
+    "who may enter",
+    "what's not allowed"
+   ]
+  },
+  "ita.2.A14": {
+   "nudge": "Think about finding a lead later, and keeping leads tidy and safe.",
+   "keywords": [
+    "label and terminate",
+    "trays and spacing"
+   ]
+  },
+  "ita.2.A15": {
+   "nudge": "Take each problem in turn: what goes wrong, and how would you fix it?",
+   "keywords": [
+    "the window",
+    "no cooling"
+   ]
+  },
+  "ita.2.B1a": {
+   "nudge": "Walk round the cupboard: look at the glass, the air, the ceiling and the floor.",
+   "keywords": [
+    "the window",
+    "the heat",
+    "the pipe",
+    "the boxes"
+   ]
+  },
+  "ita.2.B1b": {
+   "nudge": "Fix the heat, then the leaks, then the smoke danger.",
+   "keywords": [
+    "proper cooling",
+    "water risk",
+    "fire protection"
+   ]
+  },
+  "ita.2.B1c": {
+   "nudge": "Think about who may go in, what can't be brought in, and how the room is kept.",
+   "keywords": [
+    "who may enter",
+    "no food or clutter",
+    "tidy cables"
+   ]
+  },
+  "ita.2.B2a": {
+   "nudge": "Think about how much power, where it comes from, power cuts, and getting it to each rack.",
+   "keywords": [
+    "enough plus growth",
+    "own circuits",
+    "power cuts",
+    "spreading power"
+   ]
+  },
+  "ita.2.B2b": {
+   "nudge": "Think about cooling the air, how the racks face, and knowing when it gets too hot.",
+   "keywords": [
+    "proper cooling",
+    "rack layout",
+    "alarms"
+   ]
+  },
+  "ita.2.B2c": {
+   "nudge": "Take fire, then water, then dust, one at a time.",
+   "keywords": [
+    "fire",
+    "water",
+    "dust"
+   ]
+  },
+  "ita.3.A1": {
+   "nudge": "Think about how far each cable can reach, and what it is made of.",
+   "keywords": [
+    "how far",
+    "light vs electricity"
+   ]
+  },
+  "ita.3.A2": {
+   "nudge": "Think about how fast each one is, and about what is inside.",
+   "keywords": [
+    "speed and frequency",
+    "how it's built"
+   ]
+  },
+  "ita.3.A3": {
+   "nudge": "These are wireless standards. Each one has a Wi-Fi number.",
+   "keywords": [
+    "Wi-Fi 5",
+    "Wi-Fi 6"
+   ]
+  },
+  "ita.3.A4": {
+   "nudge": "Think about the gap above a ceiling, and what comes off burning plastic.",
+   "keywords": [
+    "fire-safe jacket",
+    "fumes when burning"
+   ]
+  },
+  "ita.3.A5": {
+   "nudge": "One just connects cables, the other makes decisions about traffic.",
+   "keywords": [
+    "passive, cables end",
+    "active, forwards"
+   ]
+  },
+  "ita.3.A6": {
+   "nudge": "Think about how fast, how far, and what it costs.",
+   "keywords": [
+    "speed needed",
+    "distance"
+   ]
+  },
+  "ita.3.A7": {
+   "nudge": "Think about outside electrical noise, and the wires next to each other.",
+   "keywords": [
+    "cancels noise",
+    "cleaner signal"
+   ]
+  },
+  "ita.3.A8": {
+   "nudge": "Look at the letters: what does the S add?",
+   "keywords": [
+    "no shield, cheap",
+    "shield, dearer"
+   ]
+  },
+  "ita.3.A9": {
+   "nudge": "It is a round number of metres. What happens to anything sent too far?",
+   "keywords": [
+    "one hundred",
+    "signal fades"
+   ]
+  },
+  "ita.3.A10": {
+   "nudge": "Both can do the same top speed. The difference is how far.",
+   "keywords": [
+    "shorter at 10G",
+    "full length at 10G"
+   ]
+  },
+  "ita.3.A11": {
+   "nudge": "Look up in a classroom. What is the gap over your head used for?",
+   "keywords": [
+    "above the ceiling",
+    "air moves there"
+   ]
+  },
+  "ita.3.A12": {
+   "nudge": "Think about how thick the middle of the glass is, and how far it can reach.",
+   "keywords": [
+    "thin core, far",
+    "wide core, shorter"
+   ]
+  },
+  "ita.3.A13": {
+   "nudge": "Fibre carries light, not electricity. What does that make it safe from?",
+   "keywords": [
+    "no interference",
+    "speed or distance"
+   ]
+  },
+  "ita.3.A14": {
+   "nudge": "This is the newest Wi-Fi number after Wi-Fi 6.",
+   "keywords": [
+    "Wi-Fi 7",
+    "one improvement"
+   ]
+  },
+  "ita.3.A15": {
+   "nudge": "One reaches further around the building, the other is quicker.",
+   "keywords": [
+    "range and walls",
+    "speed"
+   ]
+  },
+  "ita.3.A16": {
+   "nudge": "Follow a lead from a desk socket all the way to the comms cabinet.",
+   "keywords": [
+    "standard path",
+    "labelled and tested"
+   ]
+  },
+  "ita.3.B1a": {
+   "nudge": "Think about how fast, how far, noise from machinery, and the budget.",
+   "keywords": [
+    "speed",
+    "distance",
+    "interference",
+    "cost"
+   ]
+  },
+  "ita.3.B1b": {
+   "nudge": "The buildings are further apart than copper can reach.",
+   "keywords": [
+    "which cable",
+    "too far for copper",
+    "no interference"
+   ]
+  },
+  "ita.3.B1c": {
+   "nudge": "Air for the whole office moves through that ceiling. What if a cable there burns?",
+   "keywords": [
+    "special cable",
+    "smoke spreads",
+    "safe jacket"
+   ]
+  },
+  "ita.3.B2a": {
+   "nudge": "Say what both are, give each a Wi-Fi number, then pick one for the firm.",
+   "keywords": [
+    "wireless standards",
+    "Wi-Fi 5",
+    "Wi-Fi 6",
+    "your pick"
+   ]
+  },
+  "ita.3.B2b": {
+   "nudge": "Think about how far each one reaches, how quick it is, and how busy it is.",
+   "keywords": [
+    "2.4: range",
+    "5: speed",
+    "6: newest"
+   ]
+  },
+  "ita.3.B2c": {
+   "nudge": "Think about being far away, things in the way, and other signals.",
+   "keywords": [
+    "too far",
+    "obstacles",
+    "interference"
+   ]
+  },
+  "ita.4.A1": {
+   "nudge": "Say what the letters stand for, then describe one of its numbered types.",
+   "keywords": [
+    "full name",
+    "one level explained"
+   ]
+  },
+  "ita.4.A2": {
+   "nudge": "Give the full name, then think 'mirror'.",
+   "keywords": [
+    "full name",
+    "copy on two disks"
+   ]
+  },
+  "ita.4.A3": {
+   "nudge": "Say what the letters stand for, then whether your files are protected.",
+   "keywords": [
+    "full name",
+    "no protection"
+   ]
+  },
+  "ita.4.A4": {
+   "nudge": "Think about one box doing the work of many.",
+   "keywords": [
+    "many on one",
+    "saves cost and space"
+   ]
+  },
+  "ita.4.A5": {
+   "nudge": "Say what the letters stand for, then think about the lights going out.",
+   "keywords": [
+    "full name",
+    "batteries in a cut"
+   ]
+  },
+  "ita.4.A6": {
+   "nudge": "Do the three terms one by one: can people get at it, how long it keeps going, and what can step in?",
+   "keywords": [
+    "users can get it",
+    "average time running",
+    "a spare ready"
+   ]
+  },
+  "ita.4.A7": {
+   "nudge": "Think of one part with no spare that would stop everything.",
+   "keywords": [
+    "no backup part",
+    "an example"
+   ]
+  },
+  "ita.4.A8": {
+   "nudge": "Turn the percentage around: what does the other 0.1% mean?",
+   "keywords": [
+    "up nearly always",
+    "hours down a year"
+   ]
+  },
+  "ita.4.A9": {
+   "nudge": "Type 0 is about going quicker. What does it give up?",
+   "keywords": [
+    "data split for speed",
+    "one disk fails"
+   ]
+  },
+  "ita.4.A10": {
+   "nudge": "Think about the extra checking information it keeps.",
+   "keywords": [
+    "spread with extra data",
+    "rebuilds a lost disk"
+   ]
+  },
+  "ita.4.A11": {
+   "nudge": "What if you delete a file by mistake, or the building floods?",
+   "keywords": [
+    "mistakes copied too",
+    "all in one place"
+   ]
+  },
+  "ita.4.A12": {
+   "nudge": "Say what the letters stand for, then what the office would use it for.",
+   "keywords": [
+    "full name",
+    "one use"
+   ]
+  },
+  "ita.4.A13": {
+   "nudge": "One sits on the LAN, the other plugs into a USB port.",
+   "keywords": [
+    "on the network",
+    "plugs in"
+   ]
+  },
+  "ita.4.A14": {
+   "nudge": "Think about a machine whose only job is to keep copies.",
+   "keywords": [
+    "only for copies",
+    "kept separate"
+   ]
+  },
+  "ita.4.A15": {
+   "nudge": "Think of parts the server could have two of.",
+   "keywords": [
+    "power",
+    "disks"
+   ]
+  },
+  "ita.4.A16": {
+   "nudge": "Think about what makes it possible to run several VMs on one box.",
+   "keywords": [
+    "runs virtual machines",
+    "shares the hardware"
+   ]
+  },
+  "ita.4.B1a": {
+   "nudge": "Level 1 is the mirror, level 5 uses extra information. Two points for each.",
+   "keywords": [
+    "level 1: how",
+    "level 1: survives",
+    "level 5: how",
+    "level 5: rebuild"
+   ]
+  },
+  "ita.4.B1b": {
+   "nudge": "Think of parts the server could have two of, or one waiting to step in.",
+   "keywords": [
+    "power",
+    "network cards",
+    "spare disks"
+   ]
+  },
+  "ita.4.B1c": {
+   "nudge": "What happens to a mistake or a virus with mirroring? And if the building floods?",
+   "keywords": [
+    "mistakes copied",
+    "one location",
+    "need real backups"
+   ]
+  },
+  "ita.4.B2a": {
+   "nudge": "Think about one box doing the work of many, and what that saves.",
+   "keywords": [
+    "many on one",
+    "less hardware",
+    "less power and space",
+    "better use"
+   ]
+  },
+  "ita.4.B2b": {
+   "nudge": "Think about undoing a bad change, copying a VM, and moving it.",
+   "keywords": [
+    "roll back",
+    "VM is files",
+    "move or copy"
+   ]
+  },
+  "ita.4.B2c": {
+   "nudge": "If that one box breaks, what happens to all the VMs? How do you add another?",
+   "keywords": [
+    "single point of failure",
+    "second host"
+   ]
+  },
+  "ita.5.A1": {
+   "nudge": "Think about what a business would lose in a fire.",
+   "keywords": [
+    "something stored",
+    "something physical"
+   ]
+  },
+  "ita.5.A2": {
+   "nudge": "Define the plan first, then give two steps in making it.",
+   "keywords": [
+    "keep the business going",
+    "after losing resources",
+    "first step",
+    "next step"
+   ]
+  },
+  "ita.5.A3": {
+   "nudge": "Think about where it goes: nearby, off the premises, or online.",
+   "keywords": [
+    "nearby device",
+    "taken away",
+    "online"
+   ]
+  },
+  "ita.5.A4": {
+   "nudge": "Where are the files kept, when does the job run, and is there one somewhere else?",
+   "keywords": [
+    "kept centrally",
+    "automatic schedule",
+    "copy elsewhere"
+   ]
+  },
+  "ita.5.A5": {
+   "nudge": "One comes from nature, one from people.",
+   "keywords": [
+    "nature",
+    "people"
+   ]
+  },
+  "ita.5.A6": {
+   "nudge": "Think about how much is saved on each run.",
+   "keywords": [
+    "everything",
+    "only the changes"
+   ]
+  },
+  "ita.5.A7": {
+   "nudge": "Both save what is new. New compared with which one?",
+   "keywords": [
+    "since the full",
+    "since the last one"
+   ]
+  },
+  "ita.5.A8": {
+   "nudge": "Each number means something: how many, what kinds of storage, and where.",
+   "keywords": [
+    "three and two",
+    "one somewhere else"
+   ]
+  },
+  "ita.5.A9": {
+   "nudge": "Think about where the copy is kept, and what a fire at the office would do.",
+   "keywords": [
+    "same building",
+    "elsewhere"
+   ]
+  },
+  "ita.5.A10": {
+   "nudge": "Think about the connection it needs and who looks after it.",
+   "keywords": [
+    "a plus",
+    "a minus"
+   ]
+  },
+  "ita.5.A11": {
+   "nudge": "Think of a photograph of the whole server, not just the files.",
+   "keywords": [
+    "whole disk copy",
+    "quick to put back"
+   ]
+  },
+  "ita.5.A12": {
+   "nudge": "Which one is copied every night, and which one could be stolen?",
+   "keywords": [
+    "copied centrally",
+    "any PC, safe"
+   ]
+  },
+  "ita.5.A13": {
+   "nudge": "One can be used straight away, the other is just a room.",
+   "keywords": [
+    "ready now, costly",
+    "empty, cheap"
+   ]
+  },
+  "ita.5.A14": {
+   "nudge": "A copy you have never tried might not work.",
+   "keywords": [
+    "can fail quietly",
+    "proves it works"
+   ]
+  },
+  "ita.5.B1a": {
+   "nudge": "Think of four steps, from knowing the business to practising the plan.",
+   "keywords": [
+    "understand",
+    "assess",
+    "plan",
+    "test"
+   ]
+  },
+  "ita.5.B1b": {
+   "nudge": "Think about what is stored, what is plugged in, and the place itself.",
+   "keywords": [
+    "records",
+    "equipment",
+    "building or people"
+   ]
+  },
+  "ita.5.B1c": {
+   "nudge": "Think about a copy the flood can’t reach, getting back up quickly, and practice.",
+   "keywords": [
+    "somewhere else",
+    "fast rebuild",
+    "practise it"
+   ]
+  },
+  "ita.5.B2a": {
+   "nudge": "Explain the three kinds, then plan the week.",
+   "keywords": [
+    "everything",
+    "since last",
+    "since full",
+    "a schedule"
+   ]
+  },
+  "ita.5.B2b": {
+   "nudge": "One near, one far, and why you need both.",
+   "keywords": [
+    "near",
+    "far",
+    "why both"
+   ]
+  },
+  "ita.5.B2c": {
+   "nudge": "Think about putting the server back in one go.",
+   "keywords": [
+    "one-step restore",
+    "start on another host",
+    "less downtime"
+   ]
+  },
+  "ita.6.A1": {
+   "nudge": "Think about managing it from one place, keeping it up to date, scanning, and warnings.",
+   "keywords": [
+    "managed centrally",
+    "updates",
+    "scanning",
+    "alerts"
+   ]
+  },
+  "ita.6.A2": {
+   "nudge": "Say what the policy is, then name two things that get written down.",
+   "keywords": [
+    "what it is",
+    "item 1",
+    "item 2"
+   ]
+  },
+  "ita.6.A3": {
+   "nudge": "One says what must happen, the other says how to do it.",
+   "keywords": [
+    "the what",
+    "the how"
+   ]
+  },
+  "ita.6.A4": {
+   "nudge": "Think about safety, and about doing things the one way.",
+   "keywords": [
+    "safety",
+    "the same way"
+   ]
+  },
+  "ita.6.A5": {
+   "nudge": "Give people only enough to do their job.",
+   "keywords": [
+    "the minimum",
+    "limits damage"
+   ]
+  },
+  "ita.6.A6": {
+   "nudge": "Think about what a password must look like, and what happens after wrong guesses.",
+   "keywords": [
+    "how long, how mixed",
+    "after wrong tries"
+   ]
+  },
+  "ita.6.A7": {
+   "nudge": "Think about who can open, edit or remove a folder.",
+   "keywords": [
+    "read, change, delete",
+    "only what's needed"
+   ]
+  },
+  "ita.6.A8": {
+   "nudge": "Think of what you agree to when you get a college login.",
+   "keywords": [
+    "rules for users",
+    "signed, consequences"
+   ]
+  },
+  "ita.6.A9": {
+   "nudge": "Think about who may put programs on, and which programs.",
+   "keywords": [
+    "who installs",
+    "what's allowed"
+   ]
+  },
+  "ita.6.A10": {
+   "nudge": "Think about what you would need to find a PC or switch, or replace it.",
+   "keywords": [
+    "what it is",
+    "where and when"
+   ]
+  },
+  "ita.6.A11": {
+   "nudge": "It's a drawing of the network. What would you look for on it?",
+   "keywords": [
+    "a drawing",
+    "two things shown"
+   ]
+  },
+  "ita.6.A12": {
+   "nudge": "Give one good effect and one problem it could cause.",
+   "keywords": [
+    "a good effect",
+    "a downside"
+   ]
+  },
+  "ita.6.A13": {
+   "nudge": "Before it starts, and when it starts.",
+   "keywords": [
+    "write and agree",
+    "tell and train"
+   ]
+  },
+  "ita.6.B1a": {
+   "nudge": "Think about how long, the mix of characters, wrong guesses, and a second check.",
+   "keywords": [
+    "length",
+    "complexity",
+    "lockout",
+    "second factor"
+   ]
+  },
+  "ita.6.B1b": {
+   "nudge": "Think about how safe it is, the staff, and the money.",
+   "keywords": [
+    "security",
+    "users",
+    "cost or support"
+   ]
+  },
+  "ita.6.B1c": {
+   "nudge": "Get it agreed, tell people, then put it in and check it.",
+   "keywords": [
+    "write and approve",
+    "communicate",
+    "implement and review"
+   ]
+  },
+  "ita.6.B2a": {
+   "nudge": "Think about a list of kit, a drawing, the ports, and the settings.",
+   "keywords": [
+    "list of kit",
+    "a drawing",
+    "ports or addresses",
+    "settings and changes"
+   ]
+  },
+  "ita.6.B2b": {
+   "nudge": "One shows where things really are, the other how traffic flows.",
+   "keywords": [
+    "where things are",
+    "how data flows",
+    "what it's for"
+   ]
+  },
+  "ita.6.B2c": {
+   "nudge": "Think about fixing faults, the next project, and handing over to someone new.",
+   "keywords": [
+    "faster fixes",
+    "planning",
+    "tracking and handover"
+   ]
+  }
+ }
+}

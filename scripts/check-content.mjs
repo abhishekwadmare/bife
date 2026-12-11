@@ -6,9 +6,12 @@ import { spokenText, textHash } from './lib/audio.mjs'
 
 const errors = []
 const warnings = []
-const ID = { csh: /^csh\.[1-6]\.(A\d+|S\d+|B\d+[a-f])$/ }
+const ID = { csh: /^csh\.[1-6]\.(A\d+|S\d+|B\d+[a-f])$/, ita: /^ita\.[1-6]\.(A\d+|B\d+[a-f])$/ }
+// Paper format per module. CSH: the booklet's two mocks, no shared questions. IT Admin: the 2025 and January 2026
+// papers, which repeat most questions (as the real exams do), so sharing is allowed.
+const FORMAT = { csh: { aMarks: 1, total: 30, shared: false }, ita: { aMarks: 2, total: 40, shared: true } }
 
-for (const mod of ['csh']) {
+for (const mod of ['csh', 'ita']) {
   const data = JSON.parse(readFileSync(`src/content/${mod}.json`, 'utf8'))
   const seen = new Set()
   for (const q of data.questions) {
@@ -35,10 +38,14 @@ for (const mod of ['csh']) {
     const ids = [...p.A, ...p.B.flat()]
     for (const id of ids) {
       if (!byId.has(id)) errors.push(`${at}: unknown question ${id}`)
-      if (inPapers.has(id)) errors.push(`${at}: ${id} is in more than one paper`)
+      if (inPapers.has(id) && !FORMAT[mod].shared) errors.push(`${at}: ${id} is in more than one paper`)
       inPapers.add(id)
     }
-    if (p.A.length !== 10 || p.A.some((id) => byId.get(id)?.marks !== 1)) errors.push(`${at}: Section A needs 10 one-mark questions`)
+    if (p.A.length !== 10 || p.A.some((id) => byId.get(id)?.marks !== FORMAT[mod].aMarks)) errors.push(`${at}: Section A needs 10 questions of ${FORMAT[mod].aMarks} mark(s)`)
+    if (p.aMarks !== FORMAT[mod].aMarks) errors.push(`${at}: aMarks should be ${FORMAT[mod].aMarks}`)
+    if (p.max !== FORMAT[mod].total) errors.push(`${at}: the paper should total ${FORMAT[mod].total} marks`)
+    const parts = p.B.map((g) => g.map((id) => byId.get(id)?.marks).join(','))
+    if (mod === 'ita' && parts.some((x) => x !== '4,3,3')) errors.push(`${at}: Section B parts should be 4, 3, 3 marks`)
     if (p.B.length !== 2 || p.B.some((g) => g.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0) !== 10)) errors.push(`${at}: Section B needs 2 ten-mark questions`)
     const max = ids.reduce((s, id) => s + (byId.get(id)?.marks ?? 0), 0)
     if (max !== p.max) errors.push(`${at}: max ${p.max} but questions add up to ${max}`)

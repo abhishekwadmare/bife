@@ -4304,7 +4304,7 @@
   {
    "id": "mock1",
    "title": "Mock paper 1",
-   "source": "Booklet Part 3",
+   "source": "from your question bank booklet (Part 3)",
    "minutes": 90,
    "A": [
     "csh.1.A9",
@@ -4330,12 +4330,13 @@
      "csh.4.B1c"
     ]
    ],
-   "max": 30
+   "max": 30,
+   "aMarks": 1
   },
   {
    "id": "mock2",
    "title": "Mock paper 2",
-   "source": "Booklet Part 3",
+   "source": "from your question bank booklet (Part 3)",
    "minutes": 90,
    "A": [
     "csh.1.A3",
@@ -4361,7 +4362,8 @@
      "csh.5.B2c"
     ]
    ],
-   "max": 30
+   "max": 30,
+   "aMarks": 1
   }
  ]
 }
