@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
 import { fullName, type Enrolment, type Profile } from '../lib/auth'
+import { allRows } from '../lib/adminData'
 import { MODULE_IDS, MODULES, usualModules } from '../lib/modules'
 import type { GroupCode, ModuleId } from '../content/types'
 import { Link } from 'react-router'
@@ -22,18 +23,28 @@ export default function Admin() {
   const [resets, setResets] = useState<ResetRequest[]>([])
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
+  // The new password to pass on: kept here because its request leaves the list once it's done.
+  const [passOn, setPassOn] = useState<string | null>(null)
   const [modFilter, setModFilter] = useState<ModuleId | 'all'>('all')
   const [groupFilter, setGroupFilter] = useState<GroupCode | 'all'>('all')
 
+  // Two quick actions refresh the page twice: only the newest refresh may show, or an older, slower one puts old data back.
+  const newest = useRef(0)
   const load = useCallback(async () => {
-    const [p, e, r] = await Promise.all([
-      supabase.from('profiles').select('*').order('last_name'),
-      supabase.from('enrolments').select('*').order('requested_at'),
+    const mine = ++newest.current
+    const people = Promise.all([
+      allRows<Profile>((a, b) => supabase.from('profiles').select('*').order('last_name').order('id').range(a, b)),
+      allRows<Enrolment>((a, b) => supabase.from('enrolments').select('*').order('requested_at').order('user_id').order('module').range(a, b)),
+    ]).catch((e: Error) => e)
+    const [pe, r] = await Promise.all([
+      people,
       supabase.from('password_reset_requests').select('id,user_id,email,created_at').eq('status', 'pending').order('created_at'),
     ])
-    if (p.error || e.error) return setError((p.error ?? e.error)!.message)
-    setProfiles(p.data as Profile[])
-    setEnrolments(e.data as Enrolment[])
+    if (mine !== newest.current) return
+    if (pe instanceof Error) return setError(pe.message)
+    setProfiles(pe[0])
+    setEnrolments(pe[1])
+    if (r.error) setError(`Could not load the password requests: ${r.error.message}`)
     setResets((r.data as ResetRequest[]) ?? [])
   }, [])
 
@@ -70,12 +81,20 @@ export default function Admin() {
   const learners = profiles.filter((p) => !p.is_admin)
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6">
       <div>
         <h1 className="text-3xl font-extrabold">Admin</h1>
         <p className="text-ink-soft">Approve module requests, reset passwords and manage learners.</p>
       </div>
       {error && <Alert kind="error">{error}</Alert>}
+      {passOn && (
+        <div className="sticky top-2 z-10 rounded-xl bg-emerald-50 p-4 text-emerald-900 shadow ring-1 ring-emerald-300" role="status">
+          <p>✓ {passOn}</p>
+          <Button size="sm" variant="secondary" className="mt-2" onClick={() => setPassOn(null)}>
+            I’ve noted it
+          </Button>
+        </div>
+      )}
 
       {/* ---------- Module requests ---------- */}
       <section aria-labelledby="req">
@@ -133,12 +152,12 @@ export default function Admin() {
             <table className="w-full text-left text-sm">
               <thead className="bg-page">
                 <tr>
-                  <th className="p-3">Name</th>
-                  <th className="p-3">Group</th>
-                  <th className="p-3">Email</th>
-                  <th className="p-3">Module</th>
-                  <th className="p-3">Asked</th>
-                  <th className="p-3">Decision</th>
+                  <th className="p-2 md:p-3">Name</th>
+                  <th className="hidden p-3 md:table-cell">Group</th>
+                  <th className="hidden p-3 md:table-cell">Email</th>
+                  <th className="p-2 md:p-3">Module</th>
+                  <th className="hidden p-3 md:table-cell">Asked</th>
+                  <th className="p-2 md:p-3">Decision</th>
                 </tr>
               </thead>
               <tbody>
@@ -148,10 +167,16 @@ export default function Admin() {
                   const key = `${e.user_id}:${e.module}`
                   return (
                     <tr key={key} className={cx('border-t border-line/10', unusual && 'bg-amber-50')}>
-                      <td className="p-3 font-semibold">{p ? `${p.last_name}, ${p.first_name}` : '?'}</td>
-                      <td className="p-3">{p?.group_code ?? '–'}</td>
-                      <td className="p-3">{p?.email}</td>
-                      <td className="p-3">
+                      <td className="p-2 md:p-3 font-semibold">
+                        {p ? `${p.last_name}, ${p.first_name}` : '?'}
+                        {/* On a phone these three columns sit under the name, so Approve is on screen without scrolling. */}
+                        <span className="block text-xs font-normal break-all text-ink-soft md:hidden">
+                          {p?.group_code ?? '–'} · {p?.email} · {new Date(e.requested_at).toLocaleDateString('en-IE')}
+                        </span>
+                      </td>
+                      <td className="hidden p-3 md:table-cell">{p?.group_code ?? '–'}</td>
+                      <td className="hidden p-3 md:table-cell">{p?.email}</td>
+                      <td className="p-2 md:p-3">
                         {MODULES[e.module].title}
                         {unusual && (
                           <span className="mt-1 block text-xs font-semibold text-amber-900">
@@ -159,9 +184,9 @@ export default function Admin() {
                           </span>
                         )}
                       </td>
-                      <td className="p-3 whitespace-nowrap">{new Date(e.requested_at).toLocaleDateString('en-IE')}</td>
-                      <td className="p-3">
-                        <div className="flex gap-2">
+                      <td className="hidden p-3 whitespace-nowrap md:table-cell">{new Date(e.requested_at).toLocaleDateString('en-IE')}</td>
+                      <td className="p-2 md:p-3">
+                        <div className="flex flex-col gap-2 whitespace-nowrap md:flex-row">
                           <Button size="sm" variant="success" loading={busy === key} onClick={() => decide([e], 'approved')}>
                             ✓ Approve
                           </Button>
@@ -198,7 +223,10 @@ export default function Admin() {
                   <PasswordForm
                     userId={r.user_id}
                     name={who ? who.first_name : r.email}
-                    onDone={load}
+                    onDone={(text) => {
+                      setPassOn(text)
+                      void load()
+                    }}
                     onDismiss={async () => {
                       await supabase.from('password_reset_requests').update({ status: 'dismissed', resolved_at: new Date().toISOString() }).eq('id', r.id)
                       await load()
@@ -220,10 +248,10 @@ export default function Admin() {
           Learners <span className="text-ink-soft">({learners.length})</span>
         </h2>
         <p className="text-sm text-ink-soft">Accounts, module access and passwords. Open a learner for their progress in detail.</p>
-        <ul className="mt-3 grid gap-3 md:grid-cols-2">
+        <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {learners.map((p) => (
             <li key={p.id}>
-              <LearnerCard learner={p} enrolments={enrolments.filter((e) => e.user_id === p.id)} onChanged={load} onDecide={decide} />
+              <LearnerCard learner={p} enrolments={enrolments.filter((e) => e.user_id === p.id)} onChanged={load} onDecide={decide} onPassOn={setPassOn} />
             </li>
           ))}
         </ul>
@@ -237,11 +265,13 @@ function LearnerCard({
   enrolments,
   onChanged,
   onDecide,
+  onPassOn,
 }: {
   learner: Profile
   enrolments: Enrolment[]
   onChanged: () => Promise<void>
   onDecide: (rows: Enrolment[], status: Enrolment['status']) => Promise<void>
+  onPassOn: (text: string) => void
 }) {
   const [open, setOpen] = useState<'password' | null>(null)
   const [removing, setRemoving] = useState(false)
@@ -295,27 +325,26 @@ function LearnerCard({
           Remove learner
         </Button>
       </div>
-      {open === 'password' && <PasswordForm userId={learner.id} name={learner.first_name} onDone={onChanged} />}
+      {open === 'password' && <PasswordForm userId={learner.id} name={learner.first_name} onDone={(text) => { onPassOn(text); void onChanged() }} />}
       {error && <Alert kind="error">{error}</Alert>}
     </Card>
   )
 }
 
 /** Admin types a new password for a learner (copied from Study IELTS). */
-function PasswordForm({ userId, name, onDone, onDismiss }: { userId: string; name: string; onDone: () => void; onDismiss?: () => void }) {
+function PasswordForm({ userId, name, onDone, onDismiss }: { userId: string; name: string; onDone: (text: string) => void; onDismiss?: () => void }) {
   const [pw, setPw] = useState('')
   const [busy, setBusy] = useState(false)
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [failed, setFailed] = useState<string | null>(null)
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setBusy(true)
-    setMsg(null)
+    setFailed(null)
     const { error } = await supabase.rpc('admin_set_password', { p_user: userId, p_password: pw })
     setBusy(false)
-    if (error) return setMsg({ ok: false, text: error.message })
-    setMsg({ ok: true, text: `Done. Tell ${name} their new password: ${pw}` })
+    if (error) return setFailed(error.message)
     setPw('')
-    onDone()
+    onDone(`Done. Tell ${name} their new password: ${pw}`)
   }
   return (
     <form onSubmit={submit} className="mt-3">
@@ -343,7 +372,7 @@ function PasswordForm({ userId, name, onDone, onDismiss }: { userId: string; nam
           </Button>
         )}
       </div>
-      {msg && <p className={cx('mt-2 rounded-lg px-3 py-2 text-sm', msg.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-800')}>{msg.text}</p>}
+      {failed && <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-800">{failed}</p>}
     </form>
   )
 }

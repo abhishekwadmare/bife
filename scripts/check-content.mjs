@@ -16,6 +16,10 @@ const FORMAT = {
   ni: { aCount: 12, aMarks: 2, total: 40, shared: false, b: { count: 3, answer: 2, marks: 8 } },
 }
 
+// Learning outcomes the theory exam assesses (each module descriptor, section 11c). The rest are skills demos.
+const EXAM_LOS = { csh: [1, 2, 4, 5, 6], ita: [1, 3, 4, 5, 13, 14], ni: [1, 2, 3, 4, 5, 6, 7, 11, 12] }
+const los = (q) => (String(q?.lo).match(/\d+/g) ?? []).map(Number)
+
 for (const mod of ['csh', 'ita', 'ni']) {
   const data = JSON.parse(readFileSync(`src/content/${mod}.json`, 'utf8'))
   const seen = new Set()
@@ -31,7 +35,10 @@ for (const mod of ['csh', 'ita', 'ni']) {
     if (sum !== q.marks) errors.push(`${at}: marking points add up to ${sum}, question is worth ${q.marks}`)
     if ('teacher_note' in q) errors.push(`${at}: teacher_note must never be published`)
     if (!['A', 'B'].includes(q.part)) errors.push(`${at}: part must be A or B`)
+    if (!los(q).length || los(q).some((n) => !EXAM_LOS[mod].includes(n))) errors.push(`${at}: ${q.lo} is not a theory-exam learning outcome`)
   }
+  const covered = new Set(data.questions.flatMap(los))
+  for (const n of EXAM_LOS[mod]) if (!covered.has(n)) errors.push(`${mod}: no question for LO${n}`)
   for (const l of data.lessons)
     for (const id of [...l.A, ...l.B]) if (!seen.has(id)) errors.push(`${mod} lesson ${l.n}: lists unknown question ${id}`)
 
@@ -47,6 +54,12 @@ for (const mod of ['csh', 'ita', 'ni']) {
       inPapers.add(id)
     }
     const F = FORMAT[mod]
+    // NI descriptor 11c: "All learning outcomes must be covered in Section A". The CSH mocks cover theirs too.
+    if (mod !== 'ita') {
+      const inA = new Set(p.A.flatMap((id) => los(byId.get(id))))
+      const missing = EXAM_LOS[mod].filter((n) => !inA.has(n))
+      if (missing.length) errors.push(`${at}: Section A misses ${missing.map((n) => `LO${n}`).join(', ')}`)
+    }
     if (p.A.length !== F.aCount || p.A.some((id) => byId.get(id)?.marks !== F.aMarks)) errors.push(`${at}: Section A needs ${F.aCount} questions of ${F.aMarks} mark(s)`)
     if (p.aMarks !== FORMAT[mod].aMarks) errors.push(`${at}: aMarks should be ${FORMAT[mod].aMarks}`)
     if (p.max !== FORMAT[mod].total) errors.push(`${at}: the paper should total ${FORMAT[mod].total} marks`)

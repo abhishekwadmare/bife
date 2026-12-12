@@ -1,8 +1,8 @@
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { AuthProvider, useAuth } from './lib/auth'
 import { demoMode, supabaseConfigured } from './lib/supabase'
-import { FullPageSpinner } from './components/ui'
+import { Alert, Button, FullPageSpinner } from './components/ui'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Layout } from './components/Layout'
 import { Landing } from './pages/Landing'
@@ -19,12 +19,41 @@ const Admin = lazy(() => import('./pages/Admin'))
 const AdminLearner = lazy(() => import('./pages/AdminLearner'))
 
 function RequireSignIn({ children }: { children: ReactNode }) {
-  const { loading, signedIn, profile } = useAuth()
+  const { loading, signedIn, profile, problem } = useAuth()
   const loc = useLocation()
   if (loading) return <FullPageSpinner />
   if (!signedIn) return <Navigate to="/login" replace state={{ from: loc.pathname }} />
-  if (!profile) return <FullPageSpinner />
+  if (!profile) return problem ? <AccountProblem kind={problem} /> : <FullPageSpinner />
   return <>{children}</>
+}
+
+/** Signed in, but the account didn't load: say why, with a way forward (not an endless spinner). */
+function AccountProblem({ kind }: { kind: 'offline' | 'gone' }) {
+  const { refresh, signOut } = useAuth()
+  const [busy, setBusy] = useState(false)
+  return (
+    <div className="mx-auto max-w-md space-y-4 px-4 py-12">
+      <h1 className="text-2xl font-extrabold">{kind === 'offline' ? 'We couldn’t load your account' : 'This account was removed'}</h1>
+      <Alert kind="info">
+        {kind === 'offline' ? 'Check your internet connection, then try again.' : 'Your lecturer removed this account. If you still need it, ask them, or sign out and create a new one.'}
+      </Alert>
+      <div className="flex flex-wrap gap-3">
+        <Button
+          loading={busy}
+          onClick={async () => {
+            setBusy(true)
+            await refresh()
+            setBusy(false)
+          }}
+        >
+          Try again
+        </Button>
+        <Button variant="secondary" onClick={() => void signOut()}>
+          Sign out
+        </Button>
+      </div>
+    </div>
+  )
 }
 
 function RequireAdmin({ children }: { children: ReactNode }) {

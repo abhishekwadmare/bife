@@ -1,0 +1,95 @@
+{
+  "_about": "Corrections the site makes to bank questions (the bank folders are read-only here). Applied by scripts/build-data.mjs; each should also be made in the bank. Review of 12 Dec 2026.",
+  "ita.3.B1b": {
+    "why": "Standard (OM3) multimode reaches only 300 m at 10 Gbps; 400 m needs OM4 or single-mode.",
+    "answer": "Fibre optic cable: single-mode, or OM4 multimode, which reaches 400 m at 10 Gbps. Copper cannot go 400 m (100 m limit). Fibre is also immune to interference and lightning-induced surges between buildings."
+  },
+  "ni.6.B1b": {
+    "why": "Virtualisation is LO12 in the descriptor (the bank tags the whole question LO11).",
+    "lo": "LO12"
+  },
+  "csh.2.A6": {
+    "why": "\"a thread\" is on the 2025-26 paper, B1(a).",
+    "pastPaper": true
+  },
+  "csh.3.A4": {
+    "why": "\"the FSB\" is on the 2025-26 paper, B1(a).",
+    "pastPaper": true
+  },
+  "csh.1.A5": {
+    "why": "The paper asks what P.S.U. means, not its function.",
+    "pastPaper": false
+  },
+  "csh.4.S7": {
+    "why": "The paper asks only which of DRAM and SRAM needs refreshing.",
+    "pastPaper": false
+  },
+  "csh.1.S6": {
+    "why": "\"Any two\" answers: one tick box per answer, so any correct two earn both marks.",
+    "points": [
+      "First card and what it adds, e.g. graphics card: creates/improves the picture for the monitor",
+      "Second card and what it adds, e.g. sound card: better audio; network card (NIC): network connection; USB card: more ports"
+    ]
+  },
+  "csh.1.S7": {
+    "why": "As csh.1.S6.",
+    "points": [
+      "First technology with a short description, e.g. NVMe SSDs: very fast storage on PCIe/M.2",
+      "Second technology with a short description, e.g. smartphones/tablets: powerful mobile computers with touch screens; AI PCs with an NPU; USB4/Thunderbolt; Wi-Fi 6/7; 3D/4D printing; cloud storage"
+    ]
+  },
+  "csh.1.B1c": {
+    "why": "A 2-mark tick box gave all or nothing: now one tick per component.",
+    "points": [
+      "First component and its function, e.g. CPU socket: holds the processor",
+      "Second component and its function, e.g. RAM slots: hold the memory",
+      "Third component and its function, e.g. chipset: controls data flow; PCIe slot: expansion cards; CMOS battery: keeps settings; SATA ports: drives"
+    ]
+  },
+  "csh.2.B2c": {
+    "why": "As csh.1.B1c.",
+    "points": [
+      "The CPU produces a lot of heat; too much heat makes it slow down (throttle), become unstable or be damaged",
+      "First part, e.g. heatsink or fan",
+      "Second part, e.g. fan, thermal paste or liquid cooler/radiator"
+    ]
+  },
+  "csh.3.B2b": {
+    "why": "As csh.1.B1c.",
+    "points": [
+      "Universal Serial Bus",
+      "First advantage, e.g. plug and play / hot-swappable",
+      "Second advantage, e.g. supplies power to devices; one standard for many devices; fast (up to 40 Gb/s USB4); many devices per controller"
+    ]
+  },
+  "csh.4.S1": {
+    "why": "As csh.1.S6.",
+    "points": [
+      "First difference, e.g. HDD has moving parts (platters, arm), SSD has none",
+      "Second difference, e.g. SSD is much faster; HDD is cheaper per GB; SSD is silent, uses less power and is more shock-resistant"
+    ]
+  },
+  "csh.5.S1": {
+    "why": "As csh.1.S6.",
+    "points": [
+      "First advantage, e.g. user-friendly graphical interface with mouse support",
+      "Second advantage, e.g. supports boot drives over 2 TB (GPT); faster boot; Secure Boot; more features for managing hardware"
+    ]
+  },
+  "csh.6.A1": {
+    "why": "The 2025-26 marking scheme gives only \"Defrag\". It is for mechanical disks only, and is not the clearest example of hardware maintenance, so the hardware jobs come first.",
+    "answer": "Any reasonable example, e.g. clean out dust with compressed air, check the fans and cables, or defragment a mechanical hard disk (never an SSD).",
+    "points": [
+      "Any reasonable example, e.g. clean out dust with compressed air, check the fans and cables, or defragment a mechanical hard disk (never an SSD)."
+    ]
+  },
+  "ita.5.A3": {
+    "why": "R.A.I.D. inside the same server is not a backup (ita.4.A11); a separate device that uses R.A.I.D., such as a NAS, is.",
+    "accept": [
+      "Backup to a separate storage device that uses R.A.I.D. (R.A.I.D. inside the same server is not a backup)",
+      "Backup to a dedicated backup server",
+      "Server imaging",
+      "Full / incremental / differential backups"
+    ]
+  }
+}

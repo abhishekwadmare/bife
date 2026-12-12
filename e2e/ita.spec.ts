@@ -79,6 +79,7 @@ test('IT Admin past paper: 2 hours, 10 × 2 marks and 2 × 10, marked and banded
 test('the result screen stays put when the page re-checks a pending request (window focus)', async ({ page }) => {
   // NC learners usually have Network Infrastructure still pending, so the site re-checks on focus and every 30 s.
   await signIn(page, await ncLearner('itafocus'))
+  await expect(page.getByRole('heading', { name: 'IT Administration', level: 1 })).toBeVisible() // signed in before the next address
   await page.goto('#/ita/lesson/1/A')
   await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()

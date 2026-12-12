@@ -150,7 +150,11 @@ function QuestionScreen({
 }) {
   // Closing the tab resumes at the same question, in the same step.
   const [d, setD] = useState<Draft>(
-    () => loadDraft<Draft>(userId, q.id, round) ?? { phase: 'answer', text: '', hints: 0, ticks: q.points.map(() => false), shown: false },
+    () => {
+      const saved = loadDraft<Draft>(userId, q.id, round)
+      // One tick per marking point, even if the question's points changed since the draft was saved.
+      return { phase: 'answer', text: '', hints: 0, shown: false, ...saved, ticks: q.points.map((_, i) => !!saved?.ticks?.[i]) }
+    },
   )
   const [pausing, setPausing] = useState(false)
   const [pauseLeft, setPauseLeft] = useState(0) // seconds until the hint appears (shown as a countdown)
@@ -181,7 +185,8 @@ function QuestionScreen({
     setTimeout(() => {
       clearInterval(tick)
       setPausing(false)
-      setD((x) => ({ ...x, hints: Math.min(x.hints + 1, steps.length) }))
+      // Pressed "I'm done" during the wait? Then the hint was never seen, so it doesn't count.
+      setD((x) => (x.phase === 'answer' ? { ...x, hints: Math.min(x.hints + 1, steps.length) } : x))
     }, 5000)
   }
 

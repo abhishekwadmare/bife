@@ -1,7 +1,7 @@
 // A practice exam in real exam conditions: one timer, no hints, answers autosave. Then the learner
 // self-marks in the same two steps as lesson practice (tick the points, then check with the model answers).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useAuth } from '../lib/auth'
 import { useModuleAccess, useModuleContent } from '../lib/access'
 import { MODULES } from '../lib/modules'
@@ -56,7 +56,8 @@ export default function PaperPage() {
   const { profile } = useAuth()
   const [rows, setRows] = useState<PaperRow[] | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<PaperRow | null>(null)
+  // ?result=<id>: a marked paper. In the address, so Back from a model answer returns to it, and old results open again.
+  const [search, setSearch] = useSearchParams()
   const navigate = useNavigate()
 
   // Depends on the learner's id, not the profile object, so a background refresh doesn't reload the page's data.
@@ -78,6 +79,7 @@ export default function PaperPage() {
   const byId = new Map(data.content.questions.map((q) => [q.id, q]))
   const mine = rows.filter((r) => r.answers?.paper === paper.id)
   const open = mine.find((r) => !r.submitted_at) ?? null
+  const result = mine.find((r) => r.submitted_at && String(r.id) === search.get('result')) ?? null
   const update = (row: PaperRow) => setRows((xs) => [...(xs ?? []).filter((r) => r.id !== row.id), row])
   // Stop the open paper: leave without marking, or start a fresh copy. Throws if it couldn't be saved.
   const stop = async (row: PaperRow, why: 'left' | 'restarted') => {
@@ -85,11 +87,13 @@ export default function PaperPage() {
     localStorage.removeItem(`bife-paper-draft:${row.id}`)
     localStorage.removeItem(`bife-paper-ticks:${row.id}`)
     sessionStorage.removeItem('bife-paper-timeup')
+    const without = (xs: PaperRow[] | null) => (xs ?? []).filter((r) => r.id !== row.id)
     if (why === 'restarted') {
-      const fresh = await startPaper(profile.id, module, paper.id)
-      setRows((xs) => [...(xs ?? []).filter((r) => r.id !== row.id), fresh])
+      // If the fresh copy can't be made (connection lost), show the start page: the old paper is closed and no longer saves.
+      const fresh = await startPaper(profile.id, module, paper.id).catch(() => null)
+      setRows((xs) => (fresh ? [...without(xs), fresh] : without(xs)))
     } else {
-      setRows((xs) => (xs ?? []).filter((r) => r.id !== row.id))
+      setRows(without)
       navigate(`/${module}`)
     }
   }
@@ -110,7 +114,7 @@ export default function PaperPage() {
         onChange={update}
         onStop={(why) => stop(open!, why)}
         onSubmitted={(r) => {
-          setResult(r)
+          setSearch({ result: String(r.id) }, { replace: true })
           // The submitted row may be a new copy (before migration 0003): drop the old draft too.
           setRows((xs) => [...(xs ?? []).filter((x) => x.id !== open?.id && x.id !== r.id), r])
         }}
@@ -221,7 +225,8 @@ function Sitting({
               {latest.map((r) => {
                 const b = band(r.score ?? 0, r.max_score ?? paper.max)
                 return (
-                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface p-3 ring-1 ring-line/10">
+                  <li key={r.id} className="rounded-xl bg-surface ring-1 ring-line/10">
+                    <Link to={`?result=${r.id}`} className="flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl p-3 hover:bg-mod-tint">
                     <span>
                       <strong>
                         {r.score} / {r.max_score}
@@ -229,8 +234,11 @@ function Sitting({
                       · {b.pct}% · <BandChip name={b.name} />
                       {extraText(r) && <span className="ml-1 text-sm text-ink-soft">· {extraText(r)}</span>}
                     </span>
-                    <span className="text-sm text-ink-soft">{new Date(r.submitted_at!).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })}</span>
-                    {r.admin_comment && <p className="w-full rounded-lg bg-mod-tint p-2 text-sm">Your lecturer: {r.admin_comment}</p>}
+                    <span className="text-sm text-ink-soft">
+                      {new Date(r.submitted_at!).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })} · <span className="font-semibold text-mod">Open →</span>
+                    </span>
+                    </Link>
+                    {r.admin_comment && <p className="mx-3 mb-3 rounded-lg bg-mod-tint p-2 text-sm">Your lecturer: {r.admin_comment}</p>}
                   </li>
                 )
               })}
@@ -478,14 +486,23 @@ function Writing({
   // Autosave a second after typing stops (and keep a copy in this browser in case the connection drops).
   useEffect(() => {
     localStorage.setItem(`bife-paper-draft:${row.id}`, JSON.stringify(text))
-    if (text === row.answers.text) return
+    if (text === row.answers.text) return setStatus('saved')
     setStatus('saving')
-    const t = setTimeout(() => {
+    let t: ReturnType<typeof setTimeout>
+    let old = false // the learner typed more: a newer save has taken over
+    const save = () =>
       savePaperAnswers(module, { ...row, answers: { ...row.answers, text } })
-        .then(() => setStatus('saved'))
-        .catch(() => setStatus('offline'))
-    }, 1000)
-    return () => clearTimeout(t)
+        .then(() => !old && setStatus('saved'))
+        .catch(() => {
+          if (old) return
+          setStatus('offline')
+          t = setTimeout(save, 10_000) // the connection dropped: try again by itself
+        })
+    t = setTimeout(save, 1000)
+    return () => {
+      old = true
+      clearTimeout(t)
+    }
   }, [text, row, module])
 
   const low = left <= 5 * 60
@@ -789,7 +806,8 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
   const counted = countedGroups(paper, items, scoreOf, text)
   // A Section B question the learner chose not to answer isn't a question to go over.
   const skipped = (it: Item) => it.section === 'B' && !counted.has(it.group!) && items.filter((x) => x.group === it.group).every((x) => !text[x.q.id]?.trim())
-  const lost = items.filter((it) => scoreOf(it) < it.q.marks && !skipped(it))
+  // `it.q.id in row.ticks`: a paper whose questions were changed after this sitting only lists what the learner was asked.
+  const lost = items.filter((it) => it.q.id in row.ticks && scoreOf(it) < it.q.marks && !skipped(it))
   const sec = (s: 'A' | 'B') => {
     const xs = items.filter((it) => it.section === s && (s === 'A' || counted.has(it.group!)))
     const aMax = items.filter((it) => it.section === 'A').reduce((t, it) => t + it.q.marks, 0)
@@ -798,7 +816,7 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
   useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [])
-  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with the flash cards in Revision.' : 'Go over the questions below, then try the other paper.'
+  const next = b.name === 'Distinction' ? 'Excellent. Keep it fresh with the flash cards in Revision.' : 'Go over the questions below, then try another paper.'
   return (
     <div className="bg-grid min-h-screen">
       <main className="fade-up mx-auto max-w-3xl space-y-5 px-4 py-8">
@@ -818,6 +836,7 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
               You took {row.answers.extraMinutes} extra minutes. In the real exam you’d have {paper.minutes} minutes in all.
             </p>
           ) : null}
+          {row.admin_comment && <p className="mt-3 rounded-lg bg-mod-tint p-3 text-left">Your lecturer: {row.admin_comment}</p>}
           <p className="mt-3">{next}</p>
           <p className="mt-1 text-xs text-ink-soft">Bands: Distinction 80%+, Merit 65–79%, Pass 50–64%.</p>
         </Card>

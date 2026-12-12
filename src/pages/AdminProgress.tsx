@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import type { Enrolment, Profile } from '../lib/auth'
 import { MODULE_IDS, MODULES, loadModule, type ModuleData } from '../lib/modules'
-import { ago, firstPerRound, lastActive, loadModuleProgress, totals, type AdminAttempt, type AdminPaper } from '../lib/adminData'
+import { ago, firstPerRound, lastActive, latestRounds, loadModuleProgress, mostMissed, toCsv, totals, type AdminAttempt, type AdminPaper } from '../lib/adminData'
 import { band } from '../lib/practice'
 import type { ModuleId } from '../content/types'
-import { Alert, Spinner, cx } from '../components/ui'
+import { Alert, Button, Spinner, cx } from '../components/ui'
 import { Bar } from './AdminLearner'
 
 type SortKey = 'name' | 'done' | 'score' | 'shown' | 'active'
@@ -46,8 +46,9 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
           }
           return { n: l.n, A: part('A'), B: part('B') }
         })
-        const best = papers.filter((x) => x.submitted_at).reduce<AdminPaper | null>((b, x) => (!b || (x.score ?? 0) > (b.score ?? 0) ? x : b), null)
-        const t = totals(mine)
+        const pct = (x: AdminPaper) => (x.score ?? 0) / (x.max_score || 1)
+        const best = papers.filter((x) => x.submitted_at).reduce<AdminPaper | null>((b, x) => (!b || pct(x) > pct(b) ? x : b), null)
+        const t = totals(latestRounds(mine))
         return { p, t, lessons, distinct: new Set(mine.map((a) => a.question_id)).size, best, papers: papers.length, active: lastActive([...mine, ...papers]) }
       })
       .sort((x, y) => {
@@ -61,12 +62,26 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
 
   if (!module) return null
   const total = content?.content.questions.length ?? 0
+  const exportCsv = () => {
+    const ls = content!.content.lessons
+    const head = ['Last name', 'First name', 'Group', 'Email', `Questions tried (of ${total})`, ...ls.flatMap((l) => [`L${l.n} A done (of ${l.A.length})`, `L${l.n} B done (of ${l.B.length})`]), 'Score %', 'Hints', 'Shown answers', 'Best paper', 'Best paper max', 'Band', 'Papers started', 'Last active']
+    const body = rows.map((r) => [
+      r.p.last_name, r.p.first_name, r.p.group_code ?? '', r.p.email, r.distinct, ...r.lessons.flatMap((l) => [l.A.done, l.B.done]), r.t.pct ?? '', r.t.hints, r.t.shown,
+      r.best?.score ?? '', r.best?.max_score ?? '', r.best ? band(r.best.score ?? 0, r.best.max_score ?? 0).name : '', r.papers, r.active ? new Date(r.active).toLocaleString('en-IE') : '',
+    ])
+    const url = URL.createObjectURL(new Blob([toCsv([head, ...body])], { type: 'text/csv;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `bife-${module}-progress-${new Date().toISOString().slice(0, 10)}.csv`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
   const sel = 'mt-1 block min-h-12 rounded-xl bg-surface px-3 ring-1 ring-line/25'
 
   return (
     <section aria-labelledby="progress">
       <h2 id="progress" className="text-2xl font-bold">Progress</h2>
-      <p className="text-sm text-ink-soft">Approved learners, latest round of each part. Click a name for every answer, round and mock paper.</p>
+      <p className="text-sm text-ink-soft">Approved learners, latest round of each part. Click a name for every answer, round and practice paper.</p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="text-sm font-semibold">
           Module
@@ -93,6 +108,11 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
             <option value="active">Last active</option>
           </select>
         </label>
+        {rows.length > 0 && (
+          <Button variant="secondary" onClick={exportCsv}>
+            ⬇ Export CSV
+          </Button>
+        )}
       </div>
       {error && <Alert kind="error">{error}</Alert>}
       {!data || !content ? (
@@ -112,7 +132,7 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
                 <th className="p-3">Score</th>
                 <th className="p-3">Hints</th>
                 <th className="p-3">Shown</th>
-                <th className="p-3">Mock best</th>
+                <th className="p-3">Best paper</th>
                 <th className="p-3">Last active</th>
               </tr>
             </thead>
@@ -144,6 +164,71 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
             <Dot done={1} of={1} /> finished · <Dot done={1} of={2} /> started · <Dot done={0} of={1} /> not started
           </p>
         </div>
+      )}
+      {data && content && rows.length > 0 && <MostMissed data={content} attempts={data.attempts.filter((a) => rows.some((r) => r.p.id === a.user_id))} />}
+    </section>
+  )
+}
+
+/** The questions to go over in class: lowest scores and most "shown answers", for one lesson or all. */
+function MostMissed({ data, attempts }: { data: ModuleData; attempts: AdminAttempt[] }) {
+  const [lesson, setLesson] = useState(0)
+  const byId = useMemo(() => new Map(data.content.questions.map((q) => [q.id, q])), [data])
+  const list = useMemo(
+    () => mostMissed(firstPerRound(attempts).filter((a) => byId.has(a.question_id) && (lesson === 0 || a.lesson === lesson))).slice(0, 10),
+    [attempts, byId, lesson],
+  )
+  return (
+    <section aria-labelledby="missed" className="mt-8">
+      <h3 id="missed" className="text-xl font-bold">Most-missed questions</h3>
+      <p className="text-sm text-ink-soft">
+        For the module and group chosen above: the 10 questions with the lowest marks, to go over in class. Each learner’s latest answer counts; a shown answer is 0.
+      </p>
+      <label className="mt-3 inline-block max-w-full text-sm font-semibold">
+        Lesson
+        <select className="mt-1 block min-h-12 max-w-full rounded-xl bg-surface px-3 ring-1 ring-line/25" value={lesson} onChange={(e) => setLesson(Number(e.target.value))}>
+          <option value={0}>All lessons</option>
+          {data.content.lessons.map((l) => (
+            <option key={l.n} value={l.n}>
+              Lesson {l.n} · {l.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      {list.length === 0 ? (
+        <p className="mt-3 text-ink-soft">No missed questions here yet.</p>
+      ) : (
+        <ol className="mt-3 space-y-2">
+          {list.map((x) => {
+            const q = byId.get(x.question_id)!
+            return (
+              <li key={q.id}>
+                <details className="rounded-xl bg-surface ring-1 ring-line/10">
+                  <summary className="flex min-h-12 cursor-pointer items-start justify-between gap-3 p-3">
+                    <span>
+                      <span className="block text-xs font-semibold text-ink-soft">
+                        Lesson {q.lesson} · Part {q.part} · {q.marks} mark{q.marks === 1 ? '' : 's'}
+                        {q.pastPaper && ' · ★ past paper'}
+                      </span>
+                      <span className="font-semibold">{q.q}</span>
+                    </span>
+                    <span className="shrink-0 text-right text-sm">
+                      <strong>{x.pct}%</strong> average
+                      <span className="block text-ink-soft">
+                        {x.learners} learner{x.learners === 1 ? '' : 's'}
+                        {x.shown > 0 && ` · ${x.shown} shown`}
+                      </span>
+                    </span>
+                  </summary>
+                  <div className="border-t border-line/10 p-3">
+                    <p className="text-sm font-semibold text-ink-soft">Model answer</p>
+                    <p className="whitespace-pre-wrap">{q.answer}</p>
+                  </div>
+                </details>
+              </li>
+            )
+          })}
+        </ol>
       )}
     </section>
   )

@@ -79,7 +79,8 @@ export function buildItaPapers(questions) {
 // 2 hours, 40 marks. Past paper: the January 2026 paper as rebuilt at the back of the bank booklet (2025 asked the same
 // questions). Its B3(b) asks about N.A.T. and routing protocols; routing protocols are a skills topic (LO8, not in the
 // theory bank), so only the N.A.T. part is here and B3 is out of 5. The two mocks use bank questions that are not on
-// the past paper, two per lesson in Section A, so each lesson is covered.
+// the past paper. The descriptor (11c) says Section A must cover all nine exam learning outcomes, so each mock's Section A
+// is chosen by hand to do that (checked in scripts/check-content.mjs), without repeating its own Section B topics.
 const NI_PAST = {
   id: 'past2026',
   title: 'Past paper · January 2026',
@@ -88,6 +89,12 @@ const NI_PAST = {
   A: ['1.A1', '1.A2', '3.A1', '3.A2', '4.A1', '5.A1', '4.A2', '6.A1', '6.A2', '5.A2', '5.A3', '2.A1'],
   B: [['5.A4', '5.A5'], ['2.A2', '5.A6', '6.A3'], ['2.A3', '5.A7', '4.A3']],
   bLabels: [['a', 'b'], ['a', 'b(i)', 'b(ii)–(iv)'], ['a(i)–(iii)', 'a(iv)', 'b']],
+}
+
+// LO1 LO2 | LO1 | LO3 LO4 | LO5 LO5 | LO6 LO6 | LO7 LO11 LO12, in lesson order.
+const NI_MOCK_A = {
+  2: ['1.A3', '1.A11', '2.A4', '3.A3', '3.A6', '4.A4', '4.A5', '5.A8', '5.A9', '6.A4', '6.A11', '6.A13'],
+  3: ['1.A5', '1.A10', '2.A6', '3.A5', '3.A9', '4.A7', '4.A12', '5.A11', '5.A15', '6.A5', '6.A8', '6.A14'],
 }
 
 /** @param {{ id: string, marks: number, lesson: number, part: string, pastPaper: boolean, group?: string, partLabel?: string }[]} questions */
@@ -105,16 +112,14 @@ export function buildNiPapers(questions) {
   }
   const past = paper(NI_PAST, NI_PAST.A.map((n) => need(NI_PAST.title, n)), NI_PAST.B.map((g) => g.map((n) => need(NI_PAST.title, n))), NI_PAST.bLabels)
 
-  // Mocks: Section A takes the next two new 2-mark questions of each lesson; Section B the lessons' structured questions.
-  const fresh = (lesson) => questions.filter((q) => q.lesson === lesson && q.part === 'A' && !q.pastPaper && q.marks === 2).map((q) => q.id)
   const groupOf = (lesson) => [...new Set(questions.filter((q) => q.lesson === lesson && q.part === 'B').map((q) => q.group))]
   const parts = (g) => questions.filter((q) => q.group === g).map((q) => q.id)
-  const mock = (n, from, bLessons) =>
+  const mock = (n, A, bLessons) =>
     paper(
       { id: `mock${n}`, title: `Mock paper ${n} · new questions`, source: '(questions from your bank that weren’t on the past paper)' },
-      [1, 2, 3, 4, 5, 6].flatMap((l) => fresh(l).slice(from, from + 2)),
+      A.map((id) => need(`Mock paper ${n}`, id)),
       bLessons.map((l) => parts(groupOf(l)[0])),
       undefined,
     )
-  return [past, mock(2, 0, [1, 3, 6]), mock(3, 2, [2, 4, 5])]
+  return [past, mock(2, NI_MOCK_A[2], [1, 3, 6]), mock(3, NI_MOCK_A[3], [2, 4, 5])]
 }

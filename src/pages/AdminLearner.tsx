@@ -5,10 +5,10 @@ import { fullName, type Enrolment, type Profile } from '../lib/auth'
 import { MODULES, loadModule, type ModuleData } from '../lib/modules'
 import { ago, firstPerRound, lastActive, loadLearnerProgress, saveAdminComment, totals, type AdminAttempt, type AdminPaper } from '../lib/adminData'
 import { band } from '../lib/practice'
-import type { ModuleId, Question } from '../content/types'
+import type { ModuleId, Paper, Question } from '../content/types'
 import { Alert, Button, Card, Spinner, cx } from '../components/ui'
 
-/** Admin: one learner's progress in detail (lessons, rounds, every answer, mock papers). */
+/** Admin: one learner's progress in detail (lessons, rounds, every answer, practice papers). */
 export default function AdminLearner() {
   const { id } = useParams()
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -92,7 +92,7 @@ function ModuleDetail({ module, attempts, papers, onPaper }: { module: ModuleId;
         <Tile label="Full marks" value={String(t.full)} sub={`of ${t.answered} answers`} />
         <Tile label="Hints used" value={String(t.hints)} />
         <Tile label="Shown answers" value={String(t.shown)} warn={t.shown > 0} />
-        <Tile label="Mock papers" value={`${submitted.length} done`} sub={bestPaper ? `best ${bestPaper.score}/${bestPaper.max_score} · ${band(bestPaper.score ?? 0, bestPaper.max_score ?? 0).name}` : papers.length ? 'in progress' : 'not started'} />
+        <Tile label="Practice papers" value={`${submitted.length} done`} sub={bestPaper ? `best ${bestPaper.score}/${bestPaper.max_score} · ${band(bestPaper.score ?? 0, bestPaper.max_score ?? 0).name}` : papers.length ? 'in progress' : 'not started'} />
       </div>
 
       <Card>
@@ -187,17 +187,22 @@ export function Bar({ n, of }: { n: number; of: number }) {
   )
 }
 
-function Papers({ papers, byId, defs, onPaper }: { module: ModuleId; papers: AdminPaper[]; byId: Map<string, Question>; defs: { id: string; title: string; A: string[]; B: string[][] }[]; onPaper: (p: AdminPaper) => void }) {
+function Papers({ papers, byId, defs, onPaper }: { module: ModuleId; papers: AdminPaper[]; byId: Map<string, Question>; defs: Paper[]; onPaper: (p: AdminPaper) => void }) {
   return (
     <Card>
-      <h3 className="text-lg font-bold">Mock papers</h3>
+      <h3 className="text-lg font-bold">Practice papers</h3>
       {papers.length === 0 ? (
-        <p className="text-ink-soft">No mock papers started.</p>
+        <p className="text-ink-soft">No practice papers started.</p>
       ) : (
         <ul className="mt-2 space-y-2">
           {[...papers].reverse().map((p) => {
             const def = defs.find((d) => d.id === p.answers?.paper)
             const ids = def ? [...def.A, ...def.B.flat()] : Object.keys(p.answers?.text ?? {})
+            // As printed on the paper: A3, B2(b)(i).
+            const labels = def && [
+              ...def.A.map((_, i) => `A${i + 1}`),
+              ...def.B.flatMap((g, i) => g.map((id, j) => `B${i + 1}${(def.bLabels?.[i]?.[j] ?? byId.get(id)?.partLabel ?? 'abcdef'[j]).replace(/^([a-f])/, '($1)')}`)),
+            ]
             const b = p.submitted_at ? band(p.score ?? 0, p.max_score ?? 0) : null
             return (
               <li key={p.id}>
@@ -219,7 +224,7 @@ function Papers({ papers, byId, defs, onPaper }: { module: ModuleId; papers: Adm
                         return (
                           <li key={qid} className="rounded-lg bg-surface p-3 ring-1 ring-line/10">
                             <p className="text-sm font-semibold text-ink-soft">
-                              {i < (def?.A.length ?? 0) ? `A${i + 1}` : 'B'} · {q?.marks ?? '?'} mark{q?.marks === 1 ? '' : 's'}
+                              {labels?.[i] ?? `Question ${i + 1}`} · {q?.marks ?? '?'} mark{q?.marks === 1 ? '' : 's'}
                               {p.submitted_at && ` · ticked ${q ? ticks.reduce((s, t) => s + (q.points[t]?.marks ?? 0), 0) : ticks.length}`}
                             </p>
                             <p className="font-semibold">{q?.q ?? qid}</p>

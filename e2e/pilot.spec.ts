@@ -224,9 +224,10 @@ test('practice exam: timed, autosaved, self-marked, then a band', async ({ page 
   await page.getByRole('button', { name: 'I’ve finished: mark my paper' }).click()
   await expect(page.getByText('15 questions are still blank')).toBeVisible()
   await page.getByRole('button', { name: 'Finish and mark' }).click()
-  await expect(page.getByRole('heading', { name: 'Mark your paper: tick each point you made' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Step 1: tick each point you made' })).toBeVisible()
   await expect(page.locator('input[type=checkbox]:not([disabled])')).toHaveCount(1) // blank answers can't earn ticks
   await page.locator('input[type=checkbox]:not([disabled])').first().check()
+  await page.getByRole('button', { name: 'Next: see the model answers' }).click()
   await page.getByRole('button', { name: 'Save my marks: 1 / 30' }).click()
   await expect(page.getByRole('status').filter({ hasText: '1 / 30' })).toBeVisible()
   await expect(page.getByText('Not yet a pass').first()).toBeVisible()

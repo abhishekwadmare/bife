@@ -10,7 +10,8 @@ const ATTEMPT_COLS = 'user_id,module,question_id,lesson,part,round,answer,ticks,
 const PAPER_COLS = 'id,user_id,module,kind,answers,ticks,score,max_score,started_at,submitted_at,admin_comment'
 const PAGE = 1000 // Supabase returns at most 1000 rows per request
 
-async function all<T>(query: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T[]> {
+/** Reads every row, page by page. The query must have a fixed order, or rows could repeat or go missing between pages. */
+export async function allRows<T>(query: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<T[]> {
   const out: T[] = []
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await query(from, from + PAGE - 1)
@@ -24,8 +25,8 @@ async function all<T>(query: (from: number, to: number) => PromiseLike<{ data: u
 /** Every learner's attempts and papers for one module (for the progress table). */
 export async function loadModuleProgress(module: ModuleId) {
   const [attempts, papers] = await Promise.all([
-    all<AdminAttempt>((a, b) => supabase.from('attempts').select(ATTEMPT_COLS).eq('module', module).order('created_at').range(a, b)),
-    all<AdminPaper>((a, b) => supabase.from('papers').select(PAPER_COLS).eq('module', module).order('started_at').range(a, b)),
+    allRows<AdminAttempt>((a, b) => supabase.from('attempts').select(ATTEMPT_COLS).eq('module', module).order('created_at').order('id').range(a, b)),
+    allRows<AdminPaper>((a, b) => supabase.from('papers').select(PAPER_COLS).eq('module', module).order('started_at').order('id').range(a, b)),
   ])
   return { attempts, papers: papers.filter((p) => !p.answers?.closed) }
 }
@@ -33,8 +34,8 @@ export async function loadModuleProgress(module: ModuleId) {
 /** One learner's attempts and papers, every module. */
 export async function loadLearnerProgress(userId: string) {
   const [attempts, papers] = await Promise.all([
-    all<AdminAttempt>((a, b) => supabase.from('attempts').select(ATTEMPT_COLS).eq('user_id', userId).order('created_at').range(a, b)),
-    all<AdminPaper>((a, b) => supabase.from('papers').select(PAPER_COLS).eq('user_id', userId).order('started_at').range(a, b)),
+    allRows<AdminAttempt>((a, b) => supabase.from('attempts').select(ATTEMPT_COLS).eq('user_id', userId).order('created_at').order('id').range(a, b)),
+    allRows<AdminPaper>((a, b) => supabase.from('papers').select(PAPER_COLS).eq('user_id', userId).order('started_at').order('id').range(a, b)),
   ])
   return { attempts, papers: papers.filter((p) => !p.answers?.closed) }
 }
@@ -44,31 +45,7 @@ export async function saveAdminComment(paperId: number, comment: string) {
   if (error) throw new Error(error.message)
 }
 
-/** First answer per question per round counts (same rule as the learner's own summary). */
-export function firstPerRound<T extends Attempt>(xs: T[]): T[] {
-  const seen = new Set<string>()
-  return xs.filter((a) => {
-    const k = `${a.part}:${a.lesson}:${a.round}:${a.question_id}`
-    if (seen.has(k)) return false
-    seen.add(k)
-    return true
-  })
-}
-
-/** Totals over a set of attempts. */
-export function totals(xs: Attempt[]) {
-  const score = xs.reduce((s, a) => s + a.score, 0)
-  const max = xs.reduce((s, a) => s + a.max_score, 0)
-  return {
-    answered: xs.length,
-    score,
-    max,
-    pct: max ? Math.round((score / max) * 100) : null,
-    hints: xs.reduce((s, a) => s + a.hints_used, 0),
-    shown: xs.filter((a) => a.shown_answer).length,
-    full: xs.filter((a) => !a.shown_answer && a.score >= a.max_score).length,
-  }
-}
+export { firstPerRound, latestRounds, mostMissed, toCsv, totals } from './progress'
 
 export const lastActive = (xs: { created_at?: string; started_at?: string; submitted_at?: string | null }[]) =>
   xs.reduce<string | null>((m, x) => {

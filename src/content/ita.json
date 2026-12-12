@@ -1769,7 +1769,7 @@
     }
    ],
    "accept": [],
-   "answer": "Fibre optic cable (multimode is enough for 400 m at 10 Gbps; single-mode for longer). Copper cannot go 400 m (100 m limit). Fibre is also immune to interference and lightning-induced surges between buildings.",
+   "answer": "Fibre optic cable: single-mode, or OM4 multimode, which reaches 400 m at 10 Gbps. Copper cannot go 400 m (100 m limit). Fibre is also immune to interference and lightning-induced surges between buildings.",
    "pastPaper": false
   },
   {
@@ -2608,7 +2608,7 @@
     }
    ],
    "accept": [
-    "Backup to a RAID array",
+    "Backup to a separate storage device that uses R.A.I.D. (R.A.I.D. inside the same server is not a backup)",
     "Backup to a dedicated backup server",
     "Server imaging",
     "Full / incremental / differential backups"

@@ -203,7 +203,9 @@ function FlashCard({ q, data, at, total, onGo }: { q: Question | undefined; data
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
-      if (['INPUT', 'TEXTAREA', 'SELECT', 'AUDIO'].includes(t.tagName) || t.tagName === 'BUTTON') return
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'AUDIO'].includes(t.tagName)) return
+      // On a button or link, space and Enter press it; the arrows still change card.
+      if (['BUTTON', 'A'].includes(t.tagName) && !e.key.startsWith('Arrow')) return
       if (e.key === 'ArrowRight' && at < total - 1) onGo(at + 1)
       else if (e.key === 'ArrowLeft' && at > 0) onGo(at - 1)
       else if (e.key === ' ' || e.key === 'Enter') {
