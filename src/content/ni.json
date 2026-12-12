@@ -2660,7 +2660,7 @@
    "module": "ni",
    "lesson": 6,
    "part": "B",
-   "lo": "LO11",
+   "lo": "LO12",
    "type": "structured",
    "marks": 4,
    "q": "The company is thinking about virtualising its four servers onto one host. Describe two benefits and two challenges of doing this.",
@@ -2754,17 +2754,17 @@
    "minutes": 120,
    "A": [
     "ni.1.A3",
-    "ni.1.A4",
+    "ni.1.A11",
     "ni.2.A4",
-    "ni.2.A5",
     "ni.3.A3",
-    "ni.3.A4",
+    "ni.3.A6",
     "ni.4.A4",
     "ni.4.A5",
     "ni.5.A8",
     "ni.5.A9",
     "ni.6.A4",
-    "ni.6.A5"
+    "ni.6.A11",
+    "ni.6.A13"
    ],
    "B": [
     [
@@ -2791,17 +2791,17 @@
    "minutes": 120,
    "A": [
     "ni.1.A5",
-    "ni.1.A6",
+    "ni.1.A10",
     "ni.2.A6",
-    "ni.2.A7",
     "ni.3.A5",
-    "ni.3.A6",
-    "ni.4.A6",
+    "ni.3.A9",
     "ni.4.A7",
-    "ni.5.A10",
+    "ni.4.A12",
     "ni.5.A11",
-    "ni.6.A6",
-    "ni.6.A7"
+    "ni.5.A15",
+    "ni.6.A5",
+    "ni.6.A8",
+    "ni.6.A14"
    ],
    "B": [
     [

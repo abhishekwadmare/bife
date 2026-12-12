@@ -25,6 +25,8 @@ type AuthState = {
   loading: boolean
   signedIn: boolean
   profile: Profile | null
+  /** The account could not be loaded: no connection ('offline'), or it was removed ('gone'). */
+  problem: 'offline' | 'gone' | null
   enrolments: Enrolment[]
   refresh: () => Promise<void>
   requestModule: (m: ModuleId) => Promise<void>
@@ -51,8 +53,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     demoMode ? [{ user_id: 'demo', module: 'csh', status: 'approved', requested_at: '', decided_at: null }] : [],
   )
 
+  const [problem, setProblem] = useState<AuthState['problem']>(null)
+
   const load = useCallback(async (s: Session | null) => {
     if (!s) {
+      setProblem(null)
       setProfile(null)
       setEnrolments([])
       return
@@ -61,6 +66,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       supabase.from('profiles').select('*').eq('id', s.user.id).maybeSingle(),
       supabase.from('enrolments').select('*').eq('user_id', s.user.id),
     ])
+    // This also runs when the sign-in is renewed (about every hour). If the connection drops just then, keep what we
+    // have: clearing it would replace the page a learner is working on (even a timed paper) with a spinner.
+    if (p.error || e.error) return setProblem('offline')
+    setProblem(p.data ? null : 'gone')
     // Keep the same objects when nothing changed: this re-runs every 30 s while a request is pending, and a new
     // object would make open pages reload (a practice screen would skip past the answer the learner is reading).
     const same = <T,>(next: T) => (prev: T) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next)
@@ -71,12 +80,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!supabaseConfigured) return
     let active = true
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return
-      setSession(data.session)
-      await load(data.session)
-      if (active) setLoading(false)
-    })
+    supabase.auth
+      .getSession()
+      .then(async ({ data }) => {
+        if (!active) return
+        setSession(data.session)
+        await load(data.session)
+      })
+      .catch(() => setProblem('offline'))
+      .finally(() => active && setLoading(false))
     const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
       setSession(s)
       // Supabase recommends not awaiting inside this callback.
@@ -120,7 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ loading, signedIn: demoMode || !!session, profile, enrolments, refresh, requestModule, signOut }}>
+    <AuthContext.Provider value={{ loading, signedIn: demoMode || !!session, profile, problem, enrolments, refresh, requestModule, signOut }}>
       {children}
     </AuthContext.Provider>
   )

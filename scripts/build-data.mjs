@@ -11,6 +11,22 @@ const ITA_DIR = process.env.ITA_DIR ?? 'D:/Projects/it admin'
 const NI_DIR = process.env.NI_DIR ?? 'D:/Projects/Net infra'
 const OUT = 'src/content'
 
+// Corrections the site makes to the banks, which are read-only here. `points` are one mark each.
+const CORRECTIONS = JSON.parse(readFileSync('scripts/reviews/corrections.json', 'utf8'))
+const usedCorrections = new Set(['_about'])
+function corrected(q) {
+  const c = CORRECTIONS[q.id]
+  if (!c) return q
+  usedCorrections.add(q.id)
+  const { answer = q.answer, accept = q.accept, lo = q.lo, pastPaper = q.pastPaper, points } = c
+  return { ...q, answer, accept, lo, pastPaper, points: points ? points.map((text) => ({ text, marks: 1 })) : q.points }
+}
+/** Every correction for a module must match a question in its bank. */
+function checkCorrections(mod) {
+  const unused = Object.keys(CORRECTIONS).filter((id) => id.startsWith(`${mod}.`) && !usedCorrections.has(id))
+  if (unused.length) throw new Error(`corrections.json: not in the ${mod} bank: ${unused.join(', ')}`)
+}
+
 function buildCsh() {
   const bankFile = join(CSH_DIR, 'source/question_bank/data_aligned.json')
   if (!existsSync(bankFile)) {
@@ -55,7 +71,7 @@ function buildCsh() {
   const questions = []
   const lessons = bank.map((s, i) => {
     const n = i + 1
-    const A = s.A.map(([q, answer, lo], j) => ({
+    const A = s.A.map(([q, answer, lo], j) => corrected({
       id: `csh.${n}.A${j + 1}`,
       module: 'csh',
       lesson: n,
@@ -69,7 +85,7 @@ function buildCsh() {
       answer,
       pastPaper: isPast(q),
     }))
-    const S = s.S.map((x, j) => ({
+    const S = s.S.map((x, j) => corrected({
       id: `csh.${n}.S${j + 1}`,
       module: 'csh',
       lesson: n,
@@ -84,7 +100,7 @@ function buildCsh() {
       pastPaper: isPast(x.q),
     }))
     const B = s.B.flatMap((b, j) =>
-      b.parts.map((p, k) => ({
+      b.parts.map((p, k) => corrected({
         id: `csh.${n}.B${j + 1}${'abcdef'[k]}`,
         module: 'csh',
         lesson: n,
@@ -119,6 +135,7 @@ function buildCsh() {
     }
   })
 
+  checkCorrections('csh')
   const out = {
     module: 'csh',
     code: '5N0548',
@@ -161,7 +178,7 @@ function buildBank({ mod, dir, code, title, exam, buildPapers }) {
   const questions = []
   const lessons = bank.map((s) => {
     const n = s.section
-    const A = s.A.map((q) => ({
+    const A = s.A.map((q) => corrected({
       id: `${mod}.${q.id}`,
       module: mod,
       lesson: n,
@@ -177,7 +194,7 @@ function buildBank({ mod, dir, code, title, exam, buildPapers }) {
     }))
     // Skip the past-paper rebuilds (parts_from): their parts are Part A questions already, and they are the past papers.
     const B = s.B.filter((b) => !b.parts_from && b.parts.every((p) => p.points)).flatMap((b) =>
-      b.parts.map((p) => ({
+      b.parts.map((p) => corrected({
         id: `${mod}.${b.id}${p.label}`,
         module: mod,
         lesson: n,
@@ -207,6 +224,7 @@ function buildBank({ mod, dir, code, title, exam, buildPapers }) {
       B: B.map((x) => x.id),
     }
   })
+  checkCorrections(mod)
   const out = {
     module: mod,
     code,

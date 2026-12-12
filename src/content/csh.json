@@ -67,11 +67,11 @@
    },
    "A": [
     "csh.2.A5",
+    "csh.2.A6",
     "csh.2.A1",
     "csh.2.A2",
     "csh.2.A3",
     "csh.2.A4",
-    "csh.2.A6",
     "csh.2.A7",
     "csh.2.A8",
     "csh.2.A9",
@@ -112,8 +112,8 @@
    "A": [
     "csh.3.A1",
     "csh.3.A3",
-    "csh.3.A2",
     "csh.3.A4",
+    "csh.3.A2",
     "csh.3.A5",
     "csh.3.A6",
     "csh.3.A7",
@@ -166,7 +166,6 @@
     "csh.4.S1",
     "csh.4.S2",
     "csh.4.S3",
-    "csh.4.S7",
     "csh.4.A4",
     "csh.4.A7",
     "csh.4.A8",
@@ -179,6 +178,7 @@
     "csh.4.S4",
     "csh.4.S5",
     "csh.4.S6",
+    "csh.4.S7",
     "csh.4.S8",
     "csh.4.S9"
    ],
@@ -373,7 +373,7 @@
    ],
    "accept": [],
    "answer": "It converts AC mains electricity into the low-voltage DC power needed by the components.",
-   "pastPaper": true
+   "pastPaper": false
   },
   {
    "id": "csh.1.A6",
@@ -703,11 +703,11 @@
    "q": "Name two types of expansion card and state what each one adds to a computer.",
    "points": [
     {
-     "text": "Any two, e.g. graphics card: creates/improves the picture for the monitor",
+     "text": "First card and what it adds, e.g. graphics card: creates/improves the picture for the monitor",
      "marks": 1
     },
     {
-     "text": "Sound card: better audio; network card (NIC): network connection; USB card: more ports",
+     "text": "Second card and what it adds, e.g. sound card: better audio; network card (NIC): network connection; USB card: more ports",
      "marks": 1
     }
    ],
@@ -726,11 +726,11 @@
    "q": "Describe two current technologies in computer hardware or mobile computing.",
    "points": [
     {
-     "text": "Any two with a short description, e.g. NVMe SSDs: very fast storage on PCIe/M.2; smartphones/tablets: powerful mobile computers with touch screens",
+     "text": "First technology with a short description, e.g. NVMe SSDs: very fast storage on PCIe/M.2",
      "marks": 1
     },
     {
-     "text": "AI PCs with an NPU; USB4/Thunderbolt; Wi-Fi 6/7; 3D/4D printing; cloud storage",
+     "text": "Second technology with a short description, e.g. smartphones/tablets: powerful mobile computers with touch screens; AI PCs with an NPU; USB4/Thunderbolt; Wi-Fi 6/7; 3D/4D printing; cloud storage",
      "marks": 1
     }
    ],
@@ -836,11 +836,15 @@
    "partLabel": "c",
    "points": [
     {
-     "text": "Any three with function (1 each): CPU socket: holds the processor; RAM slots: hold the memory",
-     "marks": 2
+     "text": "First component and its function, e.g. CPU socket: holds the processor",
+     "marks": 1
     },
     {
-     "text": "Chipset: controls data flow; PCIe slot: expansion cards; CMOS battery: keeps settings; SATA ports: drives",
+     "text": "Second component and its function, e.g. RAM slots: hold the memory",
+     "marks": 1
+    },
+    {
+     "text": "Third component and its function, e.g. chipset: controls data flow; PCIe slot: expansion cards; CMOS battery: keeps settings; SATA ports: drives",
      "marks": 1
     }
    ],
@@ -959,6 +963,25 @@
    "pastPaper": true
   },
   {
+   "id": "csh.2.A6",
+   "module": "csh",
+   "lesson": 2,
+   "part": "A",
+   "lo": "LO1",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a thread?",
+   "points": [
+    {
+     "text": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
+   "pastPaper": true
+  },
+  {
    "id": "csh.2.A1",
    "module": "csh",
    "lesson": 2,
@@ -1032,25 +1055,6 @@
    ],
    "accept": [],
    "answer": "It fetches and decodes instructions and sends control signals to manage the other parts of the CPU.",
-   "pastPaper": false
-  },
-  {
-   "id": "csh.2.A6",
-   "module": "csh",
-   "lesson": 2,
-   "part": "A",
-   "lo": "LO1",
-   "type": "term",
-   "marks": 1,
-   "q": "What is a thread?",
-   "points": [
-    {
-     "text": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
-     "marks": 1
-    }
-   ],
-   "accept": [],
-   "answer": "A small part of a task/program that can be given to a core to run; tasks are split into threads so cores can share the work.",
    "pastPaper": false
   },
   {
@@ -1590,8 +1594,12 @@
      "marks": 1
     },
     {
-     "text": "Any two: heatsink, fan, thermal paste, liquid cooler/radiator",
-     "marks": 2
+     "text": "First part, e.g. heatsink or fan",
+     "marks": 1
+    },
+    {
+     "text": "Second part, e.g. fan, thermal paste or liquid cooler/radiator",
+     "marks": 1
     }
    ],
    "accept": [],
@@ -1637,25 +1645,6 @@
    "pastPaper": true
   },
   {
-   "id": "csh.3.A2",
-   "module": "csh",
-   "lesson": 3,
-   "part": "A",
-   "lo": "LO2",
-   "type": "term",
-   "marks": 1,
-   "q": "What is a bus in a computer system?",
-   "points": [
-    {
-     "text": "A set of wires/paths that carries data, addresses and control signals between components.",
-     "marks": 1
-    }
-   ],
-   "accept": [],
-   "answer": "A set of wires/paths that carries data, addresses and control signals between components.",
-   "pastPaper": false
-  },
-  {
    "id": "csh.3.A4",
    "module": "csh",
    "lesson": 3,
@@ -1672,6 +1661,25 @@
    ],
    "accept": [],
    "answer": "Front-Side Bus: the bus that connects the CPU to the northbridge and main memory (RAM).",
+   "pastPaper": true
+  },
+  {
+   "id": "csh.3.A2",
+   "module": "csh",
+   "lesson": 3,
+   "part": "A",
+   "lo": "LO2",
+   "type": "term",
+   "marks": 1,
+   "q": "What is a bus in a computer system?",
+   "points": [
+    {
+     "text": "A set of wires/paths that carries data, addresses and control signals between components.",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "A set of wires/paths that carries data, addresses and control signals between components.",
    "pastPaper": false
   },
   {
@@ -2231,8 +2239,12 @@
      "marks": 1
     },
     {
-     "text": "Any two: plug and play / hot-swappable; supplies power to devices; one standard for many devices; fast (up to 40 Gb/s USB4); many devices per controller",
-     "marks": 2
+     "text": "First advantage, e.g. plug and play / hot-swappable",
+     "marks": 1
+    },
+    {
+     "text": "Second advantage, e.g. supplies power to devices; one standard for many devices; fast (up to 40 Gb/s USB4); many devices per controller",
+     "marks": 1
     }
    ],
    "accept": [],
@@ -2431,11 +2443,11 @@
    "q": "Describe two differences between a mechanical hard drive (HDD) and a solid-state drive (SSD).",
    "points": [
     {
-     "text": "Any two (1 each): HDD has moving parts (platters, arm), SSD has none",
+     "text": "First difference, e.g. HDD has moving parts (platters, arm), SSD has none",
      "marks": 1
     },
     {
-     "text": "SSD is much faster; HDD is cheaper per GB; SSD is silent, uses less power and is more shock-resistant",
+     "text": "Second difference, e.g. SSD is much faster; HDD is cheaper per GB; SSD is silent, uses less power and is more shock-resistant",
      "marks": 1
     }
    ],
@@ -2491,29 +2503,6 @@
    ],
    "accept": [],
    "answer": "SODIMM: a small, low-profile RAM stick used in laptops\nCMOS: a chip that stores BIOS settings (date/time, boot order), kept alive by a battery\nEEPROM: re-writable non-volatile (flash) memory with no moving parts, e.g. holds the BIOS",
-   "pastPaper": true
-  },
-  {
-   "id": "csh.4.S7",
-   "module": "csh",
-   "lesson": 4,
-   "part": "A",
-   "lo": "LO1",
-   "type": "short",
-   "marks": 2,
-   "q": "Give two differences between DRAM and SRAM.",
-   "points": [
-    {
-     "text": "DRAM must be constantly refreshed; SRAM does not need refreshing",
-     "marks": 1
-    },
-    {
-     "text": "SRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
-     "marks": 1
-    }
-   ],
-   "accept": [],
-   "answer": "DRAM must be constantly refreshed; SRAM does not need refreshing\nSRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
    "pastPaper": true
   },
   {
@@ -2758,6 +2747,29 @@
    ],
    "accept": [],
    "answer": "Each address line carries one bit, so n lines give 2ⁿ different addresses\nMore address lines = more memory can be used\n32 lines: 2³² = 4,294,967,296 locations (4 GB)",
+   "pastPaper": false
+  },
+  {
+   "id": "csh.4.S7",
+   "module": "csh",
+   "lesson": 4,
+   "part": "A",
+   "lo": "LO1",
+   "type": "short",
+   "marks": 2,
+   "q": "Give two differences between DRAM and SRAM.",
+   "points": [
+    {
+     "text": "DRAM must be constantly refreshed; SRAM does not need refreshing",
+     "marks": 1
+    },
+    {
+     "text": "SRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
+     "marks": 1
+    }
+   ],
+   "accept": [],
+   "answer": "DRAM must be constantly refreshed; SRAM does not need refreshing\nSRAM is faster but more expensive; DRAM is used for main RAM, SRAM for cache",
    "pastPaper": false
   },
   {
@@ -3098,11 +3110,11 @@
    "q": "Give two advantages of UEFI over BIOS.",
    "points": [
     {
-     "text": "Any two (1 each): user-friendly graphical interface with mouse support",
+     "text": "First advantage, e.g. user-friendly graphical interface with mouse support",
      "marks": 1
     },
     {
-     "text": "Supports boot drives over 2 TB (GPT); faster boot; Secure Boot; more features for managing hardware",
+     "text": "Second advantage, e.g. supports boot drives over 2 TB (GPT); faster boot; Secure Boot; more features for managing hardware",
      "marks": 1
     }
    ],
@@ -3666,12 +3678,12 @@
    "q": "Give one example of a routine hardware maintenance procedure.",
    "points": [
     {
-     "text": "Any reasonable example, e.g. defragment the hard disk, clean dust with compressed air, check fans and cables.",
+     "text": "Any reasonable example, e.g. clean out dust with compressed air, check the fans and cables, or defragment a mechanical hard disk (never an SSD).",
      "marks": 1
     }
    ],
    "accept": [],
-   "answer": "Any reasonable example, e.g. defragment the hard disk, clean dust with compressed air, check fans and cables.",
+   "answer": "Any reasonable example, e.g. clean out dust with compressed air, check the fans and cables, or defragment a mechanical hard disk (never an SSD).",
    "pastPaper": true
   },
   {

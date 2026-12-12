@@ -29,14 +29,22 @@ const local = () => demoMode || localOnly
 
 export async function loadAttempts(userId: string, module: ModuleId): Promise<Attempt[]> {
   if (local()) return JSON.parse(localStorage.getItem(demoKey(module)) ?? '[]')
-  const { data, error } = await supabase
-    .from('attempts')
-    .select('question_id,lesson,part,round,answer,ticks,score,max_score,hints_used,shown_answer,created_at')
-    .eq('user_id', userId)
-    .eq('module', module)
-    .order('created_at')
-  if (error) throw error
-  return data as Attempt[]
+  // Supabase returns at most 1000 rows per request: read page by page, or a keen learner's newest answers go missing.
+  const PAGE = 1000
+  const out: Attempt[] = []
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from('attempts')
+      .select('question_id,lesson,part,round,answer,ticks,score,max_score,hints_used,shown_answer,created_at')
+      .eq('user_id', userId)
+      .eq('module', module)
+      .order('created_at')
+      .order('id')
+      .range(from, from + PAGE - 1)
+    if (error) throw error
+    out.push(...(data as Attempt[]))
+    if (data.length < PAGE) return out
+  }
 }
 
 export async function saveAttempt(userId: string, module: ModuleId, a: Omit<Attempt, 'created_at'>): Promise<Attempt> {
