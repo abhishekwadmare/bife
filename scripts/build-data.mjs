@@ -199,7 +199,7 @@ function buildBank({ mod, dir, code, title, exam, buildPapers }) {
         module: mod,
         lesson: n,
         part: 'B',
-        lo: b.lo,
+        lo: p.lo ?? b.lo, // a part can have its own (NI 6.B1: LO11 and LO12)
         type: 'structured',
         marks: p.marks,
         q: p.q,

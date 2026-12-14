@@ -1,9 +1,9 @@
 # Mistakes found in the review of 12 December 2026
 
-The website is already correct: it applies the fixes in `scripts/reviews/corrections.json` when it is built.
-The module folders are read-only for this project, so the originals below still have the mistakes.
+Section 1 was corrected in the banks and booklets on 14 December 2026 (with Abhi's approval); the originals are kept in
+`_before_corrections_14Dec2026` beside each bank. The old marking schemes in section 2 are unchanged.
 
-## 1. Question banks (fix in each `data_aligned.json` and booklet)
+## 1. Question banks: corrected
 
 | Question | Mistake | Correction |
 |---|---|---|
