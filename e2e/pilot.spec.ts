@@ -181,7 +181,7 @@ test('reset starts a new round and keeps the best', async ({ page }) => {
   await expect(card).toContainText(`1 of ${total} done`)
 })
 
-test('a structured question is marked point by point, and the model answer stays after a miss', async ({ page }) => {
+test('after a miss, the result shows each point ✓ or ✗, and does not ask for the answer again', async ({ page }) => {
   const email = await newLearner('steps', true)
   await signIn(page, email)
   await page.goto('#/csh/lesson/1/B')
@@ -192,7 +192,30 @@ test('a structured question is marked point by point, and the model answer stays
   await expect(page.locator('input[type=checkbox].accent-emerald-700')).toHaveCount(4)
   await page.getByRole('button', { name: 'Save my result' }).click()
   await expect(page.getByRole('status').filter({ hasText: '0 / 4' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'The marking points' })).toBeVisible()
+  await expect(page.getByText('To learn:')).toHaveCount(4)
+  await expect(page.locator('textarea')).toHaveCount(0) // marked already: no second answer box
+  await expect(page.getByText(/own words|from memory/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Next question' }).click()
+  await expect(page.getByText('Question 2 of')).toBeVisible()
+})
+
+test('a partly right answer: the ticked point shows ✓, the rest ✗, and the model answer is one tap away', async ({ page }) => {
+  const email = await newLearner('partly', true)
+  await signIn(page, email)
+  await page.goto('#/csh/lesson/2/B')
+  await typeAnswer(page, 'some of it')
+  await page.getByRole('button', { name: 'I’m done' }).click()
+  await page.locator('input[type=checkbox].accent-emerald-700').first().check()
+  const next = page.getByRole('button', { name: 'Next: see the model answer' })
+  if (await next.isVisible()) {
+    await next.click()
+    await expect(page.getByText('once')).toHaveCount(0) // ticks can be changed any number of times
+  }
+  await page.getByRole('button', { name: 'Save my result' }).click()
+  await expect(page.getByRole('status')).toContainText('Learn the points marked ✗')
+  await expect(page.getByText('You made this point:')).toHaveCount(1)
+  await expect(page.locator('textarea')).toHaveCount(0)
 })
 
 test('a waiting learner sees the module open after approval, without signing out', async ({ page }) => {
@@ -231,6 +254,11 @@ test('practice exam: timed, autosaved, self-marked, then a band', async ({ page 
   await page.getByRole('button', { name: 'Save my marks: 1 / 30' }).click()
   await expect(page.getByRole('status').filter({ hasText: '1 / 30' })).toBeVisible()
   await expect(page.getByText('Not yet a pass').first()).toBeVisible()
+  // "Go over these" opens in place: their answer, ✓/✗ points and the model answer.
+  const item = page.locator('details').filter({ hasText: 'A2' }).first() // A1 got full marks, so A2 is the first to go over
+  await item.locator('summary').click()
+  await expect(item.getByText('Your answer')).toBeVisible()
+  await expect(item.getByText('To learn:').first()).toBeAttached()
   expect(sql(`select score || '/' || max_score || ',' || (submitted_at is not null) from public.papers where user_id = (select id from public.profiles where email = '${email}') and not coalesce((answers->>'closed')::boolean, false);`)).toBe('1/30,true')
 
   await page.getByRole('link', { name: 'Back to the module' }).click()
@@ -253,17 +281,19 @@ test('after a hint, the learner still types their own answer and moves on', asyn
   await expect(page.getByText('Question 2 of')).toBeVisible()
 })
 
-test('after "I\'m stuck", the learner writes the answer in their own words, then goes on', async ({ page }) => {
+test('after "I\'m stuck", writing it from memory is optional, hides the answer, then checks it', async ({ page }) => {
   const email = await newLearner('ownwords', true)
   await signIn(page, email)
   await page.goto('#/csh/lesson/1/A')
   await page.getByRole('button', { name: 'I’m stuck, show me' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
-  await page.getByRole('button', { name: 'Cover the model answer' }).click()
+  await expect(page.locator('textarea')).toHaveCount(0) // nothing to fill in unless they choose to
+  await page.getByRole('button', { name: /Practise writing it from memory/ }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toHaveCount(0)
-  await page.getByLabel(/in your own words/).fill('It is the power supply unit')
-  await expect(page.getByText('✓ Well done.')).toBeVisible()
-  await page.getByRole('button', { name: 'Show the model answer' }).click()
+  await expect(page.getByText('not marked or saved')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Check with the model answer' })).toBeDisabled()
+  await page.getByLabel(/Write it from memory/).fill('It is the power supply unit')
+  await page.getByRole('button', { name: 'Check with the model answer' }).click()
   await expect(page.getByRole('heading', { name: 'Model answer' })).toBeVisible()
   await page.getByRole('button', { name: 'Next question' }).click()
   await expect(page.getByText('Question 2 of')).toBeVisible()

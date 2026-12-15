@@ -160,9 +160,10 @@ function QuestionScreen({
   const [pauseLeft, setPauseLeft] = useState(0) // seconds until the hint appears (shown as a countdown)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState<Attempt | null>(null)
-  // After help (a shown answer or a miss): the learner writes it in their own words before moving on.
-  const [ownWords, setOwnWords] = useState('')
-  const [covered, setCovered] = useState(false)
+  // After "I'm stuck" only: an optional go at writing it from memory (not marked, not saved).
+  const [practising, setPractising] = useState(false)
+  const [practice, setPractice] = useState('')
+  const [checked, setChecked] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
@@ -175,6 +176,7 @@ function QuestionScreen({
 
   const steps = ladder(hint, audio)
   const score = d.shown ? 0 : q.points.reduce((s, p, i) => s + (d.ticks[i] ? p.marks : 0), 0)
+  const full = !d.shown && score === q.marks
   const set = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }))
 
   const askHint = () => {
@@ -428,7 +430,7 @@ function QuestionScreen({
               </ul>
             </>
           )}
-          {!d.shown && !oneStep && <p className="mt-3 text-sm text-ink-soft">You can change your ticks now, once, before saving.</p>}
+          {!d.shown && !oneStep && <p className="mt-3 text-sm text-ink-soft">Change any tick if the model answer shows you made (or missed) a point.</p>}
         </Card>
       )}
 
@@ -453,103 +455,132 @@ function QuestionScreen({
 
       {d.phase === 'result' && (
         <div className="fade-up space-y-4">
-          <p
+          <div
             className={cx(
-              'rounded-xl p-4 text-xl font-bold ring-1',
-              d.shown
-                ? 'bg-amber-50 text-amber-900 ring-amber-200'
-                : score === q.marks
-                  ? 'bg-emerald-50 text-emerald-900 ring-emerald-200'
-                  : 'bg-surface text-ink ring-line/15',
+              'rounded-xl p-4 ring-1',
+              d.shown ? 'bg-amber-50 text-amber-900 ring-amber-200' : full ? 'bg-emerald-50 text-emerald-900 ring-emerald-200' : 'bg-surface text-ink ring-line/15',
             )}
             role="status"
           >
-            {d.shown ? '📖 Here’s the answer' : <>{score === q.marks ? '✓ ' : ''}{resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}</>}
-            {d.shown && (
-              <span className="mt-1 block text-base font-normal">Getting stuck is part of learning. Read it now and you’ll know it next time.</span>
-            )}
-          </p>
-          {/* The model answer stays on screen: the moment after a miss is the best time to learn it. */}
-          {score < q.marks || d.shown ? (
-            <>
-              {covered ? (
-                <Card className="border-l-8 border-mod bg-page">
-                  <p className="font-semibold">Model answer covered. Write it from memory.</p>
-                  <Button variant="ghost" size="sm" onClick={() => setCovered(false)}>
-                    Show the model answer
-                  </Button>
-                </Card>
-              ) : (
-                <Card className="border-l-8 border-mod">
-                  {d.shown && q.points.length > 1 && (
-                    <>
-                      <h2 className="text-lg font-bold">The points that earn marks</h2>
-                      <ul className="mt-1 mb-3 list-disc space-y-0.5 pl-6">
-                        {q.points.map((p, i) => (
-                          <li key={i}>
-                            {p.text} <span className="text-sm text-ink-soft">({p.marks} mark{p.marks === 1 ? '' : 's'})</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                  <h2 className="text-lg font-bold">Model answer</h2>
+            <p className="text-xl font-bold">
+              {d.shown ? '📖 Here’s the answer' : <>{full ? '✓ ' : ''}{resultText(saved?.score ?? score, q.marks, d.hints, d.shown)}</>}
+            </p>
+            <p className="mt-1">
+              {d.shown
+                ? 'Getting stuck is part of learning. Read it now and you’ll know it next time.'
+                : full
+                  ? 'Saved. Well done.'
+                  : score === 0
+                    ? 'Saved. Below are the points that earn the marks: learn them for next time.'
+                    : 'Saved. Learn the points marked ✗ below for next time.'}
+            </p>
+          </div>
+
+          {/* A miss: one look at what earned the marks. No rewriting: the learner has just compared with the model answer. */}
+          {!d.shown && !full && (
+            <Card className="border-l-8 border-mod">
+              <h2 className="text-lg font-bold">The marking points</h2>
+              <ul className="mt-2 space-y-1.5">
+                {q.points.map((p, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span aria-hidden="true" className={cx('w-5 shrink-0 text-center font-bold', d.ticks[i] ? 'text-emerald-700' : 'text-rose-700')}>
+                      {d.ticks[i] ? '✓' : '✗'}
+                    </span>
+                    <span className={cx(!d.ticks[i] && 'font-semibold')}>
+                      <span className="sr-only">{d.ticks[i] ? 'You made this point: ' : 'To learn: '}</span>
+                      {p.text} <span className="text-sm font-normal text-ink-soft">({p.marks} mark{p.marks === 1 ? '' : 's'})</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {!answerIsPoints(q) && (
+                <details className="mt-3 border-t border-line/10 pt-2">
+                  <summary className="flex min-h-10 cursor-pointer items-center font-semibold text-mod">See the model answer again</summary>
                   <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
-                  {d.shown && q.accept.length > 0 && (
-                    <>
-                      <h3 className="mt-3 font-semibold">Also accept</h3>
-                      <ul className="list-disc pl-6">
-                        {q.accept.map((a) => (
-                          <li key={a}>{a}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </Card>
+                </details>
               )}
-              <section className="space-y-2">
-                <label htmlFor={`own-${q.id}`} className="block">
-                  <span className="block text-lg font-bold">
-                    {d.shown ? 'Your turn: try it in your own words' : 'Want it to stick? Write it in your own words'}{' '}
-                    <span className="text-base font-normal text-ink-soft">(optional)</span>
-                  </span>
-                  <span className="block text-sm text-ink-soft">
-                    Not marked. Cover the answer and write it your way: it’s the quickest way to remember it. Or go straight on.
-                  </span>
-                </label>
-                <textarea
-                  id={`own-${q.id}`}
-                  value={ownWords}
-                  onChange={(e) => setOwnWords(e.target.value)}
-                  rows={q.marks <= 1 ? 2 : Math.min(8, 2 + q.marks)}
-                  maxLength={5000}
-                  placeholder="Write the answer in your own words"
-                  className="w-full rounded-xl bg-surface p-4 shadow-inner outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
-                />
-                {!covered && (
-                  <Button variant="secondary" size="sm" onClick={() => setCovered(true)}>
-                    Cover the model answer
-                  </Button>
-                )}
-                {ownWords.trim() && (
-                  <p className="text-sm font-semibold text-emerald-800" role="status">
-                    ✓ Well done. {covered ? 'Show the model answer to check it, or go on.' : 'Press Next question when you’re ready.'}
-                  </p>
-                )}
-              </section>
-            </>
-          ) : (
+            </Card>
+          )}
+          {!d.shown && full && !answerIsPoints(q) && (
             <details className="rounded-xl bg-surface p-3 ring-1 ring-line/10">
-              <summary className="cursor-pointer font-semibold">See the model answer</summary>
+              <summary className="flex min-h-10 cursor-pointer items-center font-semibold">See the model answer</summary>
               <p className="mt-2 whitespace-pre-wrap">{q.answer}</p>
             </details>
           )}
-          <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus={score === q.marks && !d.shown}>
+
+          {d.shown &&
+            (practising ? (
+              <section className="space-y-3 rounded-2xl bg-surface p-4 ring-1 ring-mod-accent/50">
+                <label htmlFor={`practise-${q.id}`} className="block">
+                  <span className="block text-lg font-bold">Write it from memory</span>
+                  <span className="block text-sm text-ink-soft">The answer is hidden. Write what you remember, then check. Just for you: not marked or saved.</span>
+                </label>
+                <textarea
+                  id={`practise-${q.id}`}
+                  value={practice}
+                  onChange={(e) => setPractice(e.target.value)}
+                  rows={q.marks <= 1 ? 2 : Math.min(8, 2 + q.marks)}
+                  maxLength={5000}
+                  className="w-full rounded-xl bg-page p-4 shadow-inner outline-none ring-1 ring-line/25 focus:ring-2 focus:ring-mod-accent"
+                  autoFocus
+                />
+                {checked ? (
+                  <ShownAnswer q={q} />
+                ) : (
+                  <Button variant="secondary" disabled={!practice.trim()} onClick={() => setChecked(true)}>
+                    Check with the model answer
+                  </Button>
+                )}
+              </section>
+            ) : (
+              <>
+                <ShownAnswer q={q} />
+                <div>
+                  <Button variant="secondary" size="sm" onClick={() => setPractising(true)}>
+                    ✍️ Practise writing it from memory
+                  </Button>
+                  <p className="mt-1 text-sm text-ink-soft">Optional, and not marked: the quickest way to remember it. Or go straight on.</p>
+                </div>
+              </>
+            ))}
+          <Button size="lg" className="w-full sm:w-auto" onClick={() => saved && onSaved(saved)} autoFocus={full}>
             Next question
           </Button>
         </div>
       )}
     </div>
+  )
+}
+
+/** After "I'm stuck": the points that earn marks, the model answer and what else is accepted. */
+function ShownAnswer({ q }: { q: Question }) {
+  return (
+    <Card className="border-l-8 border-mod">
+      {q.points.length > 1 && (
+        <>
+          <h2 className="text-lg font-bold">The points that earn marks</h2>
+          <ul className="mt-1 mb-3 list-disc space-y-0.5 pl-6">
+            {q.points.map((p, i) => (
+              <li key={i}>
+                {p.text} <span className="text-sm text-ink-soft">({p.marks} mark{p.marks === 1 ? '' : 's'})</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 className="text-lg font-bold">Model answer</h2>
+      <p className="mt-1 whitespace-pre-wrap">{q.answer}</p>
+      {q.accept.length > 0 && (
+        <>
+          <h3 className="mt-3 font-semibold">Also accept</h3>
+          <ul className="list-disc pl-6">
+            {q.accept.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Card>
   )
 }
 
@@ -691,10 +722,30 @@ function AnswerCard({ a, q }: { a: Attempt; q: Question | undefined }) {
           <p className="text-sm font-semibold text-ink-soft">Your answer</p>
           <p className="whitespace-pre-wrap">{a.answer?.trim() ? a.answer : <em className="text-ink-soft">No answer typed</em>}</p>
         </div>
-        <div className="rounded-lg border-l-4 border-mod bg-page p-3">
-          <p className="text-sm font-semibold text-ink-soft">Model answer</p>
-          <p className="whitespace-pre-wrap">{q.answer}</p>
-        </div>
+        {!a.shown_answer && (
+          <ul className="space-y-1">
+            {q.points.map((p, i) => {
+              const got = a.ticks?.includes(i)
+              return (
+                <li key={i} className="flex items-start gap-2">
+                  <span aria-hidden="true" className={cx('w-5 shrink-0 text-center font-bold', got ? 'text-emerald-700' : 'text-rose-700')}>
+                    {got ? '✓' : '✗'}
+                  </span>
+                  <span className={cx(!got && 'font-semibold')}>
+                    <span className="sr-only">{got ? 'You made this point: ' : 'To learn: '}</span>
+                    {p.text} <span className="text-sm font-normal text-ink-soft">({p.marks})</span>
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+        {(a.shown_answer || !answerIsPoints(q)) && (
+          <div className="rounded-lg border-l-4 border-mod bg-page p-3">
+            <p className="text-sm font-semibold text-ink-soft">Model answer</p>
+            <p className="whitespace-pre-wrap">{q.answer}</p>
+          </div>
+        )}
       </div>
     </details>
   )

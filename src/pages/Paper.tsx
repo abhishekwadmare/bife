@@ -689,7 +689,7 @@ function Marking({
           <ul className="mt-1 space-y-0.5 text-sm text-ink-soft">
             <li>✓ Tick a point if your answer gives the same idea, even in different words.</li>
             <li>✗ Don’t tick it for a matching word on its own, or an answer that is too vague.</li>
-            {state.step === 2 && <li>You can change your ticks now, once, before saving.</li>}
+            {state.step === 2 && <li>Change any tick if the model answer shows you made (or missed) a point.</li>}
           </ul>
         </div>
         {(['A', 'B'] as const).map((s) => (
@@ -843,19 +843,54 @@ function Result({ module, paper, items, row }: { module: ModuleId; paper: Paper;
         {lost.length > 0 && (
           <section>
             <h2 className="text-lg font-bold">Go over these ({lost.length})</h2>
+            <p className="text-sm text-ink-soft">Questions where you lost marks. Tap one to see your answer, the points you missed (✗) and the model answer.</p>
             <ul className="mt-2 space-y-2">
               {lost.map((it) => (
                 <li key={it.q.id}>
-                  <Link to={`/${module}/review/${it.q.id}`} className="flex items-start justify-between gap-3 rounded-xl bg-surface p-3 ring-1 ring-line/15 hover:bg-mod-tint">
-                    <span>
-                      <span className="mr-2 font-mono text-mod">{it.section === 'A' ? `A${it.no}` : `B${it.no}`}</span>
-                      {it.q.q}
-                    </span>
-                    <span className="shrink-0 text-right text-sm font-semibold text-mod">
-                      {scoreOf(it)} / {it.q.marks}
-                      <span className="block font-normal">Model answer →</span>
-                    </span>
-                  </Link>
+                  {/* Opens here, with what the learner wrote and ticked: the review page showed only the model answer. */}
+                  <details className="group rounded-xl bg-surface ring-1 ring-line/15 open:ring-mod-accent">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-3 p-3 hover:bg-mod-tint">
+                      <span>
+                        <span className="mr-2 font-mono text-mod">{it.section === 'A' ? `A${it.no}` : `B${it.no}`}</span>
+                        {it.q.q}
+                      </span>
+                      <span className="shrink-0 text-right text-sm font-semibold text-mod">
+                        {scoreOf(it)} / {it.q.marks}
+                        <span className="block font-normal">
+                          <span className="group-open:hidden">Model answer ▾</span>
+                          <span className="hidden group-open:inline">Hide ▴</span>
+                        </span>
+                      </span>
+                    </summary>
+                    <div className="space-y-3 border-t border-line/10 p-3">
+                      <div>
+                        <p className="text-sm font-semibold text-ink-soft">Your answer</p>
+                        <p className="whitespace-pre-wrap">{text[it.q.id]?.trim() ? text[it.q.id] : <em className="text-ink-soft">No answer</em>}</p>
+                      </div>
+                      <ul className="space-y-1">
+                        {it.q.points.map((p, i) => {
+                          const got = (row.ticks[it.q.id] ?? []).includes(i)
+                          return (
+                            <li key={i} className="flex items-start gap-2">
+                              <span aria-hidden="true" className={cx('w-5 shrink-0 text-center font-bold', got ? 'text-emerald-700' : 'text-rose-700')}>
+                                {got ? '✓' : '✗'}
+                              </span>
+                              <span className={cx(!got && 'font-semibold')}>
+                                <span className="sr-only">{got ? 'You made this point: ' : 'To learn: '}</span>
+                                {p.text} <span className="text-sm font-normal text-ink-soft">({p.marks})</span>
+                              </span>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                      {!answerIsPoints(it.q) && (
+                        <div className="rounded-lg border-l-4 border-mod bg-page p-3">
+                          <p className="text-sm font-semibold text-ink-soft">Model answer</p>
+                          <p className="whitespace-pre-wrap">{it.q.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  </details>
                 </li>
               ))}
             </ul>
