@@ -11,6 +11,9 @@ const ITA_DIR = process.env.ITA_DIR ?? 'D:/Projects/it admin'
 const NI_DIR = process.env.NI_DIR ?? 'D:/Projects/Net infra'
 const OUT = 'src/content'
 
+// CSH lesson practice: a core set of 100 (scripts/reviews/core-csh.json). The rest stay in the content for Revision.
+const NOT_IN_PRACTICE = new Set(Object.keys(JSON.parse(readFileSync('scripts/reviews/core-csh.json', 'utf8')).notInLessonPractice))
+
 // Corrections the site makes to the banks, which are read-only here. `points` are one mark each.
 const CORRECTIONS = JSON.parse(readFileSync('scripts/reviews/corrections.json', 'utf8'))
 const usedCorrections = new Set(['_about'])
@@ -130,8 +133,8 @@ function buildCsh() {
       lo: s.lo,
       intro: s.intro,
       theme: themes[n] ?? null,
-      A: partA.map((x) => x.id),
-      B: orderedB.map((x) => x.id),
+      A: partA.map((x) => x.id).filter((id) => !NOT_IN_PRACTICE.has(id)),
+      B: orderedB.map((x) => x.id).filter((id) => !NOT_IN_PRACTICE.has(id.replace(/[a-c]$/, ''))),
     }
   })
 

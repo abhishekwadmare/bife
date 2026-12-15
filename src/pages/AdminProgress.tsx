@@ -30,6 +30,7 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
       .catch((e: Error) => setError(e.message))
   }, [module])
 
+  const practiced = useMemo(() => new Set(content?.content.lessons.flatMap((l) => [...l.A, ...l.B]) ?? []), [content])
   const rows = useMemo(() => {
     if (!data || !content) return []
     const approved = new Set(enrolments.filter((e) => e.module === module && e.status === 'approved').map((e) => e.user_id))
@@ -40,7 +41,8 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
         const papers = data.papers.filter((x) => x.user_id === p.id)
         const lessons = content.content.lessons.map((l) => {
           const part = (k: 'A' | 'B') => {
-            const xs = mine.filter((a) => a.part === k && a.lesson === l.n)
+            const inPart = new Set(k === 'A' ? l.A : l.B)
+            const xs = mine.filter((a) => a.part === k && a.lesson === l.n && inPart.has(a.question_id))
             const latest = xs.length ? Math.max(...xs.map((a) => a.round)) : 0
             return { done: xs.filter((a) => a.round === latest).length, of: (k === 'A' ? l.A : l.B).length }
           }
@@ -49,7 +51,7 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
         const pct = (x: AdminPaper) => (x.score ?? 0) / (x.max_score || 1)
         const best = papers.filter((x) => x.submitted_at).reduce<AdminPaper | null>((b, x) => (!b || pct(x) > pct(b) ? x : b), null)
         const t = totals(latestRounds(mine))
-        return { p, t, lessons, distinct: new Set(mine.map((a) => a.question_id)).size, best, papers: papers.length, active: lastActive([...mine, ...papers]) }
+        return { p, t, lessons, distinct: new Set(mine.map((a) => a.question_id).filter((id) => practiced.has(id))).size, best, papers: papers.length, active: lastActive([...mine, ...papers]) }
       })
       .sort((x, y) => {
         if (sort === 'done') return y.distinct - x.distinct
@@ -58,10 +60,11 @@ export function ProgressTable({ learners, enrolments }: { learners: Profile[]; e
         if (sort === 'active') return (y.active ?? '').localeCompare(x.active ?? '')
         return `${x.p.last_name} ${x.p.first_name}`.localeCompare(`${y.p.last_name} ${y.p.first_name}`)
       })
-  }, [data, content, learners, enrolments, module, group, sort])
+  }, [data, content, learners, enrolments, module, group, sort, practiced])
 
   if (!module) return null
-  const total = content?.content.questions.length ?? 0
+  // Lesson-practice questions (CSH uses a core set; the rest are in Revision only).
+  const total = practiced.size
   const exportCsv = () => {
     const ls = content!.content.lessons
     const head = ['Last name', 'First name', 'Group', 'Email', `Questions tried (of ${total})`, ...ls.flatMap((l) => [`L${l.n} A done (of ${l.A.length})`, `L${l.n} B done (of ${l.B.length})`]), 'Score %', 'Hints', 'Shown answers', 'Best paper', 'Best paper max', 'Band', 'Papers started', 'Last active']

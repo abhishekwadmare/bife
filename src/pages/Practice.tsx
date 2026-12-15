@@ -59,7 +59,9 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
   void roundBump
   const round = currentRound(attempts, profile.id, module, lessonN, part)
   const inThisPart = (a: Attempt) => a.part === part && (part === 'M' || a.lesson === lessonN) && a.round === round
-  const done = attempts.filter(inThisPart)
+  // Only the questions in this part now (a question taken out of lesson practice no longer counts).
+  const idSet = new Set(ids)
+  const done = attempts.filter((a) => inThisPart(a) && idSet.has(a.question_id))
   const answered = new Set(done.map((a) => a.question_id))
   const next = ids.find((id) => !answered.has(id))
   const byId = new Map(data.content.questions.map((q) => [q.id, q]))
@@ -106,7 +108,7 @@ export default function Practice({ mixed }: { mixed?: boolean }) {
               module={module}
               attempts={attempts}
               done={done}
-              total={ids.length}
+              ids={ids}
               lesson={lessonN}
               part={part}
               byId={byId}
@@ -620,7 +622,7 @@ function Summary({
   module,
   attempts,
   done,
-  total,
+  ids,
   lesson,
   part,
   byId,
@@ -629,14 +631,14 @@ function Summary({
   module: ModuleId
   attempts: Attempt[]
   done: Attempt[]
-  total: number
+  ids: string[]
   lesson: number
   part: PartKey
   byId: Map<string, Question>
   onReset: () => void
 }) {
-  const r =roundsFor(done, lesson, part, total)[0]
-  const all = roundsFor(attempts, lesson, part, total).filter((x) => x.complete)
+  const r = roundsFor(done, lesson, part, ids)[0]
+  const all = roundsFor(attempts, lesson, part, ids).filter((x) => x.complete)
   const best = all.reduce((b, x) => Math.max(b, x.score), 0)
   const shown = done.filter((a) => a.shown_answer)
   const withHints = done.filter((a) => a.hints_used > 0 && !a.shown_answer)

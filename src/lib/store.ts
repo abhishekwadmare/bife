@@ -83,9 +83,12 @@ export function startNewRound(attempts: Attempt[], userId: string, m: ModuleId, 
 export type RoundSummary = { round: number; score: number; max: number; hints: number; shown: number; answered: number; complete: boolean }
 
 /** Every round of one part, oldest first. */
-export function roundsFor(attempts: Attempt[], lesson: number, part: PartKey, total: number): RoundSummary[] {
+/** `ids`: the questions in this part now. Answers to questions taken out of lesson practice since are not counted. */
+export function roundsFor(attempts: Attempt[], lesson: number, part: PartKey, ids: string[]): RoundSummary[] {
+  const total = ids.length
+  const inIds = new Set(ids)
   const by = new Map<number, Attempt[]>()
-  for (const a of attempts) if (inPart(a, lesson, part)) by.set(a.round, [...(by.get(a.round) ?? []), a])
+  for (const a of attempts) if (inPart(a, lesson, part) && inIds.has(a.question_id)) by.set(a.round, [...(by.get(a.round) ?? []), a])
   return [...by.entries()]
     .sort(([x], [y]) => x - y)
     .map(([round, xs]) => {
