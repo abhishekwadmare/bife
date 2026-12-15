@@ -79,7 +79,9 @@ function ModuleDetail({ module, attempts, papers, onPaper }: { module: ModuleId;
   const c = content.content
   const byId = new Map(c.questions.map((q) => [q.id, q]))
   const t = totals(counted)
-  const distinct = new Set(counted.map((a) => a.question_id)).size
+  // Lesson-practice questions only (CSH uses a core set; the rest are in Revision only).
+  const practiced = new Set(c.lessons.flatMap((l) => [...l.A, ...l.B]))
+  const distinct = new Set(counted.map((a) => a.question_id).filter((id) => practiced.has(id))).size
   const submitted = papers.filter((p) => p.submitted_at)
   const bestPaper = submitted.reduce<AdminPaper | null>((b, p) => (!b || (p.score ?? 0) / (p.max_score || 1) > (b.score ?? 0) / (b.max_score || 1) ? p : b), null)
 
@@ -87,7 +89,7 @@ function ModuleDetail({ module, attempts, papers, onPaper }: { module: ModuleId;
     <section className="space-y-4" aria-label={MODULES[module].title}>
       <h2 className="text-2xl font-bold">{MODULES[module].title}</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <Tile label="Questions tried" value={`${distinct} / ${c.questions.length}`} />
+        <Tile label="Questions tried" value={`${distinct} / ${practiced.size}`} />
         <Tile label="Self-marked score" value={t.pct === null ? '–' : `${t.pct}%`} sub={`${t.score} / ${t.max} marks`} />
         <Tile label="Full marks" value={String(t.full)} sub={`of ${t.answered} answers`} />
         <Tile label="Hints used" value={String(t.hints)} />
@@ -116,7 +118,7 @@ function ModuleDetail({ module, attempts, papers, onPaper }: { module: ModuleId;
               {c.lessons.flatMap((l) =>
                 (['A', 'B'] as const).map((part) => {
                   const ids = part === 'A' ? l.A : l.B
-                  const xs = counted.filter((a) => a.part === part && a.lesson === l.n)
+                  const xs = counted.filter((a) => a.part === part && a.lesson === l.n && ids.includes(a.question_id))
                   const rounds = [...new Set(xs.map((a) => a.round))].sort((a, b) => a - b)
                   const latest = rounds.length ? xs.filter((a) => a.round === rounds[rounds.length - 1]) : []
                   const lt = totals(latest)

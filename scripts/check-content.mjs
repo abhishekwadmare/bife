@@ -38,6 +38,12 @@ for (const mod of ['csh', 'ita', 'ni']) {
     if (!los(q).length || los(q).some((n) => !EXAM_LOS[mod].includes(n))) errors.push(`${at}: ${q.lo} is not a theory-exam learning outcome`)
   }
   const covered = new Set(data.questions.flatMap(los))
+  // Lesson practice (CSH: a core set) must still cover every exam outcome and keep every ★ and practice-paper question.
+  const inPractice = new Set(data.lessons.flatMap((l) => [...l.A, ...l.B]))
+  const practiceLos = new Set(data.questions.filter((q) => inPractice.has(q.id)).flatMap(los))
+  for (const n of EXAM_LOS[mod]) if (!practiceLos.has(n)) errors.push(`${mod}: lesson practice has no question for LO${n}`)
+  for (const q of data.questions) if (q.pastPaper && !inPractice.has(q.id)) errors.push(`${q.id}: ★ past-paper question left out of lesson practice`)
+  for (const p of data.papers ?? []) for (const id of [...p.A, ...p.B.flat()]) if (!inPractice.has(id)) errors.push(`${p.id}: ${id} is not in lesson practice`)
   for (const n of EXAM_LOS[mod]) if (!covered.has(n)) errors.push(`${mod}: no question for LO${n}`)
   for (const l of data.lessons)
     for (const id of [...l.A, ...l.B]) if (!seen.has(id)) errors.push(`${mod} lesson ${l.n}: lists unknown question ${id}`)

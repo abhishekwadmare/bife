@@ -99,9 +99,10 @@ export default function ModulePage() {
   )
 }
 
-function progressText(attempts: Attempt[] | null, lesson: number, part: PartKey, total: number) {
+function progressText(attempts: Attempt[] | null, lesson: number, part: PartKey, ids: string[]) {
+  const total = ids.length
   if (!attempts) return '…'
-  const rounds = roundsFor(attempts, lesson, part, total)
+  const rounds = roundsFor(attempts, lesson, part, ids)
   if (!rounds.length) return `${total} questions`
   const last = rounds[rounds.length - 1]
   const complete = rounds.filter((r) => r.complete)
@@ -148,7 +149,7 @@ function LessonCard({
       </div>
       <div className="mt-3 grid gap-3">
         {parts.map((p) => {
-          const rounds = attempts ? roundsFor(attempts, lesson.n, p.id, p.ids.length) : []
+          const rounds = attempts ? roundsFor(attempts, lesson.n, p.id, p.ids) : []
           const round = attempts ? currentRound(attempts, userId, module, lesson.n, p.id) : 1
           const started = rounds.some((r) => r.round === round && r.answered > 0)
           return (
@@ -164,7 +165,7 @@ function LessonCard({
                 <span aria-hidden="true" className="font-mono">→</span>
               </Link>
               <p className="px-1 text-sm text-ink-soft">
-                {progressText(attempts, lesson.n, p.id, p.ids.length)}
+                {progressText(attempts, lesson.n, p.id, p.ids)}
                 {stars(p.ids) > 0 && ` · ★ ${stars(p.ids)}`}
               </p>
               {started && attempts && (
